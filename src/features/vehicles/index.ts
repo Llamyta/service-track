@@ -7,3 +7,4 @@ export {
   getVehicleDescription,
   getVehicleTitle,
 } from './vehicleLabels.ts'
+export { getDueLines } from './dueLabels.ts'

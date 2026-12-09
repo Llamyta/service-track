@@ -4,6 +4,7 @@ import {
   countByStatus,
   countHeaderAlerts,
   countPendingForVehicle,
+  filterNotifications,
 } from './notifications.ts'
 import type { Catalog, ServiceRecord, Vehicle } from './types.ts'
 
@@ -169,5 +170,36 @@ describe('notification counters', () => {
       upcoming: 0,
     })
     expect(countHeaderAlerts([])).toBe(0)
+  })
+})
+
+describe('filterNotifications', () => {
+  const notifications = notificationsFor([hilux, corolla])
+
+  function summary(filtered: ReturnType<typeof filterNotifications>) {
+    return filtered.map((notification) => [notification.vehicle.id, notification.status])
+  }
+
+  it('keeps everything, in the same order, without filters', () => {
+    expect(filterNotifications(notifications, {})).toEqual(notifications)
+  })
+
+  it('keeps only the chosen status', () => {
+    expect(summary(filterNotifications(notifications, { status: 'urgent' }))).toEqual([
+      ['hilux', 'urgent'],
+    ])
+  })
+
+  it('keeps only the chosen vehicle', () => {
+    expect(summary(filterNotifications(notifications, { vehicleId: 'corolla' }))).toEqual([
+      ['corolla', 'overdue'],
+      ['corolla', 'done'],
+    ])
+  })
+
+  it('combines both filters', () => {
+    expect(
+      filterNotifications(notifications, { status: 'urgent', vehicleId: 'corolla' }),
+    ).toEqual([])
   })
 })
