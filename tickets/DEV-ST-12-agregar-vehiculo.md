@@ -2,7 +2,7 @@
 id: DEV-ST-12
 title: Construir el formulario para agregar un vehículo
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,12 +13,12 @@ Depende de: DEV-ST-11.
 
 ## Tareas
 
-- [ ] Instalar React Hook Form (está en el stack).
-- [ ] Construir `VehicleFormPage` en modo alta con React Hook Form y los esquemas de `domain/validation.ts`: marca, modelo y año en cascada (el año ofrece el rango del modelo), apodo, placa y km actual.
-- [ ] Mostrar los errores junto a cada campo, en español.
-- [ ] Desactivar el botón mientras se guarda y evitar envíos dobles.
-- [ ] Al guardar, ir al detalle del vehículo nuevo; "Cancelar" vuelve a la lista.
-- [ ] Escribir el test del flujo "registrar vehículo" (`CLAUDE.md` → Tests).
+- [x] Instalar React Hook Form (está en el stack).
+- [x] Construir `VehicleFormPage` en modo alta con React Hook Form y los esquemas de `domain/validation.ts`: marca, modelo y año en cascada (el año ofrece el rango del modelo), apodo, placa y km actual.
+- [x] Mostrar los errores junto a cada campo, en español.
+- [x] Desactivar el botón mientras se guarda y evitar envíos dobles.
+- [x] Al guardar, ir al detalle del vehículo nuevo; "Cancelar" vuelve a la lista.
+- [x] Escribir el test del flujo "registrar vehículo" (`CLAUDE.md` → Tests).
 
 ## Criterios de aceptación
 

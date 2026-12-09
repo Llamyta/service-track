@@ -36,3 +36,13 @@ export function formatBs(cents: number): string {
 export function formatDate(date: IsoDate): string {
   return dateFormat.format(parseISO(date))
 }
+
+/**
+ * Reads a whole number the user typed, with or without es-BO thousands
+ * separators ("44.600"). An empty field or anything else gives NaN, which
+ * the domain validation reports next to the field.
+ */
+export function parseWholeNumber(text: string): number {
+  const digits = text.replace(/[.\s]/g, '')
+  return /^\d+$/.test(digits) ? Number(digits) : Number.NaN
+}
