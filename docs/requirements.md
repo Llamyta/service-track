@@ -30,7 +30,7 @@ El sistema tiene un solo tipo de usuario: el dueño de los vehículos. No hay lo
 
 ### Gestión de vehículos
 
-- **RF-01** El usuario puede registrar varios vehículos indicando marca, modelo, año, apodo (opcional) y kilometraje actual.
+- **RF-01** El usuario puede registrar varios vehículos indicando marca, modelo, año, apodo (opcional), placa (opcional) y kilometraje actual.
 - **RF-02** La marca, el modelo y el año se eligen del catálogo definido en el JSON.
 - **RF-03** El usuario puede ver la lista de sus vehículos con un indicador de mantenimientos pendientes: la cantidad de tareas vencidas, urgentes y próximas de cada vehículo.
 - **RF-04** El usuario puede editar y eliminar un vehículo. Eliminar pide confirmación y borra también su historial. Al editar, el km actual sigue las mismas reglas que RF-05. Además, el formulario de edición muestra un campo aparte, "Km al registrar en la app" (el punto de partida de RF-08), que se puede editar solo mientras el vehículo no tenga registros en su historial y no puede ser mayor que el km actual. Sirve para corregir un km mal escrito al registrar el vehículo.
@@ -41,7 +41,7 @@ El sistema tiene un solo tipo de usuario: el dueño de los vehículos. No hay lo
 - **RF-06** Cada modelo tiene un plan de mantenimiento en el JSON: una lista de tareas con su intervalo en km, en meses o en ambos (por ejemplo, cambio de aceite cada 5.000 km o 6 meses, lo que ocurra primero).
 - **RF-07** Para cada tarea, el próximo mantenimiento se calcula desde su último registro: km del registro más el intervalo en km, y fecha del registro más el intervalo en meses. Vence con lo que ocurra primero. El último registro de una tarea es el de fecha más reciente que la incluye; si hay dos con la misma fecha, el de mayor km.
 - **RF-08** Si una tarea nunca se registró, el vencimiento por km es el primer múltiplo de su intervalo **mayor** que el km con que se registró el vehículo en la aplicación (por ejemplo, registrado con 44.600 km y aceite cada 5.000 km: toca a los 45.000; registrado con 45.000 km: toca a los 50.000). Ese vencimiento queda fijo aunque el km actual cambie, así que la tarea puede llegar a vencer. El vencimiento por tiempo se cuenta desde la fecha en que el vehículo se registró en la aplicación.
-- **RF-09** El sistema muestra, por vehículo, cada tarea con el km y la fecha en que toca, y lo que falta (o el atraso) en km y en días. Las tareas sin estado (ver Reglas de negocio) también se muestran, en gris y con el texto "Sin registro". Las tareas se ordenan igual que las notificaciones (por estado y por porcentaje consumido) y las que no tienen estado van al final.
+- **RF-09** El sistema muestra, por vehículo, cada tarea activa (RF-23) con el km y la fecha en que toca, y lo que falta (o el atraso) en km y en días. Las tareas sin estado (ver Reglas de negocio) también se muestran, en gris y con el texto "Sin registro". Las tareas se ordenan igual que las notificaciones (por estado y por porcentaje consumido) y las que no tienen estado van al final.
 
 ### Historial de mantenimientos
 
@@ -61,6 +61,10 @@ El sistema tiene un solo tipo de usuario: el dueño de los vehículos. No hay lo
 - **RF-20** La vista permite filtrar por estado y por vehículo, y muestra la cantidad de notificaciones de cada estado.
 - **RF-21** Las notificaciones vencidas, urgentes y próximas tienen una acción "Marcar como realizado" que abre el formulario de RF-10.
 - **RF-22** El encabezado muestra un contador con la suma de notificaciones vencidas y urgentes.
+
+### Tareas por vehículo
+
+- **RF-23** El usuario puede desactivar tareas del plan para un vehículo concreto (por ejemplo, "Bujías" en un motor diésel) y volver a activarlas, desde el formulario de edición del vehículo. Una tarea desactivada no aparece en el detalle del vehículo ni en el formulario de registro, no genera notificaciones y no cuenta en los indicadores ni en el contador. Sus registros anteriores se conservan en el historial. Al reactivarla, su vencimiento se calcula como siempre: desde su último registro o, si no tiene, según RF-08.
 
 ## Reglas de negocio
 
@@ -111,7 +115,7 @@ Se toma el más urgente, así que la tarea aparece como **Urgente** (naranja).
 ### Catálogo
 
 - Si el modelo de un vehículo ya no existe en el catálogo, el vehículo se muestra como "Modelo no disponible", usa el plan base y se puede editar para elegir otro modelo.
-- Si una tarea deja de estar en el plan de un vehículo (porque se editó el vehículo y se eligió otro modelo, o porque cambió el JSON), sus registros anteriores se conservan. Siguen apareciendo en el historial con el nombre de la tarea del catálogo, o con su id si la tarea ya no existe, pero esa tarea ya no genera notificaciones. Esos registros se pueden editar sin perder esa tarea; lo que no se puede es agregar a un registro una tarea que no está en el plan.
+- Si una tarea deja de estar en el plan de un vehículo (porque se editó el vehículo y se eligió otro modelo, porque cambió el JSON o porque el usuario la desactivó, RF-23), sus registros anteriores se conservan. Siguen apareciendo en el historial con el nombre de la tarea del catálogo, o con su id si la tarea ya no existe, pero esa tarea ya no genera notificaciones. Esos registros se pueden editar sin perder esa tarea; lo que no se puede es agregar a un registro una tarea que no está en el plan.
 - El rango de años de cada modelo va desde el año en que se empezó a vender (como mínimo, 2000) hasta el año modelo más reciente a la venta, para que también se puedan registrar autos usados.
 
 ### Costo por visita
@@ -120,7 +124,7 @@ Se registra un solo costo total por visita al taller. Los talleres no cobran de 
 
 ## Plan de mantenimiento base
 
-El MVP usa un mismo plan base para todos los modelos, con intervalos conservadores para Sudamérica. Todas las tareas aplican a todos los modelos. Cada tarea vence por km o por meses, lo que ocurra primero; un guion indica que esa tarea no vence por ese criterio.
+El MVP usa un mismo plan base para todos los modelos, con intervalos conservadores para Sudamérica. Todas las tareas aplican a todos los modelos; si alguna no aplica a un vehículo concreto, el usuario la desactiva (RF-23). Cada tarea vence por km o por meses, lo que ocurra primero; un guion indica que esa tarea no vence por ese criterio.
 
 | Tarea | Cada (km) | Cada (meses) |
 | --- | --- | --- |
@@ -143,6 +147,8 @@ Referencias usadas para los intervalos:
 - Refrigerante cada 2 años o 40.000 km: [Kia Perú](https://www.kia.com/pe/util/news/cada-cuanto-realizar-mantenimiento-preventivo.html).
 - Correa de distribución cada 60.000 km o 48 meses: [Nissan Sudáfrica](https://www.nissan.co.za/content/dam/Nissan/za/Maintenance/new/Magnite_1.0L_Non_turbo.pdf).
 
+Rotación de llantas, filtro de aire del motor, bujías y revisión de batería usan intervalos habituales, todavía sin una referencia específica.
+
 Los fabricantes difieren entre sí: Mazda indica servicio cada 10.000 km o 12 meses para el CX-5 en Australia, y algunos refrigerantes de larga duración duran 10 años. El JSON permite que cada modelo sobrescriba un intervalo o quite una tarea, así que estos valores se pueden ajustar por modelo sin cambiar el código.
 
 ## Catálogo inicial (MVP)
@@ -162,9 +168,9 @@ Suzuki, Toyota y Nissan son históricamente las marcas líderes en Bolivia; la H
 
 | Vista | Contenido | Acciones |
 | --- | --- | --- |
-| Mis vehículos | Tarjetas con apodo, marca y modelo, km actual e indicador de pendientes | Agregar vehículo, abrir detalle |
-| Agregar / editar vehículo | Formulario: marca, modelo, año, apodo, km actual. Al editar, también "Km al registrar en la app" (solo editable si el vehículo no tiene registros) | Guardar, cancelar, eliminar |
-| Detalle del vehículo | Datos del vehículo y lista de tareas con estado, km y fecha en que tocan, y lo que falta | Actualizar km, marcar como realizado, registrar mantenimiento, ver historial |
+| Mis vehículos | Tarjetas con apodo, marca y modelo, placa (si tiene), km actual e indicador de pendientes | Agregar vehículo, abrir detalle |
+| Agregar / editar vehículo | Formulario: marca, modelo, año, apodo, placa, km actual. Al editar, también "Km al registrar en la app" (solo editable si el vehículo no tiene registros) y la lista de tareas del plan para activarlas o desactivarlas (RF-23) | Guardar, cancelar, eliminar |
+| Detalle del vehículo | Datos del vehículo (incluida la placa, si tiene) y lista de tareas activas con estado, km y fecha en que tocan, y lo que falta | Actualizar km, marcar como realizado, registrar mantenimiento, activar o desactivar tareas (lleva al formulario de edición), ver historial |
 | Registrar / editar mantenimiento | Formulario: fecha, km, costo total, taller, tareas realizadas (incluido "Otro"), notas | Guardar, cancelar |
 | Historial del vehículo | Resumen (total gastado, cantidad de visitas, última visita) y lista de registros | Registrar mantenimiento, ver detalle (se expande en la lista), editar, eliminar |
 | Notificaciones | Tarjetas con color por estado y filtros por estado y vehículo, con contador | Filtrar, marcar como realizado, ir al vehículo |

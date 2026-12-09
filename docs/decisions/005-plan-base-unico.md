@@ -16,4 +16,4 @@ El JSON admite `planOverrides` por modelo para cambiar un intervalo o quitar una
 
 - Cargar el catálogo es rápido y cada modelo nuevo es una línea en el JSON.
 - Los intervalos son referenciales y pueden ser más frecuentes que los del fabricante.
-- En motores diésel la tarea "Bujías" se refiere en la práctica a las bujías de precalentamiento.
+- En motores diésel la tarea "Bujías" se refiere en la práctica a las bujías de precalentamiento. Si una tarea no aplica a un vehículo concreto, el usuario puede desactivarla para ese vehículo (RF-23), sin cambiar el plan del modelo.

@@ -7,7 +7,7 @@ status: TODO
 
 ## Descripción
 
-Configurar React Router con las ocho rutas de `docs/architecture.md` → Vistas y rutas. Cada ruta muestra por ahora una página vacía con su título, para construir las vistas después sobre una navegación que ya funciona.
+Configurar React Router con las ocho rutas de `docs/architecture.md` → Vistas y rutas. Cada ruta muestra por ahora una página vacía con su título, para construir las vistas después sobre una navegación que ya funciona. El layout y el encabezado siguen `docs/design.md` (usar también la skill `frontend-design`).
 
 Depende de: SETUP-03 y SETUP-05.
 
@@ -26,6 +26,7 @@ Depende de: SETUP-03 y SETUP-05.
 - Se puede navegar a las ocho rutas y cada una muestra su título en español; una ruta inexistente muestra la página de "no encontrado".
 - El encabezado aparece en todas las vistas.
 - Un error lanzado a propósito dentro de una página muestra la pantalla de respaldo en lugar de una pantalla en blanco.
-- El layout es mobile first y se ve bien en celular y en computadora (RNF-04).
+- El layout es mobile first y se ve bien en celular y en computadora (RNF-04), con los colores, la tipografía y la alineación de `docs/design.md`.
+- Los textos de la pantalla de error y de "no encontrado" siguen `docs/design.md` → Textos: dicen qué pasó y qué hacer, sin disculpas.
 - La navegación se puede usar con teclado, con foco visible, y los enlaces miden al menos 44×44 px.
 - `pnpm lint`, `pnpm typecheck` y `pnpm build` pasan.

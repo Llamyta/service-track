@@ -9,7 +9,7 @@ ServiceTrack es una aplicación web estática (SPA) que corre solo en el navegad
 | Build y dev server | Vite | Simple y rápido para una SPA sin backend ([ADR 002](decisions/002-vite-react-sin-nextjs.md)) |
 | UI | React + TypeScript | Stack conocido por el equipo; tipos para el modelo de datos |
 | Navegación | React Router | Seis vistas (ocho rutas, más la página de "no encontrado") con URLs propias |
-| Estilos | Tailwind CSS | Rapidez para un MVP y colores de estado consistentes |
+| Estilos | Tailwind CSS | Rapidez para un MVP y colores de estado consistentes; la dirección visual está en [design.md](design.md) |
 | Tests | Vitest + React Testing Library | Integrado con Vite |
 | Validación | Zod | Valida en el borde los datos externos (`localStorage`, catálogo) y los formularios |
 | Formularios | React Hook Form | Formularios con validación de Zod |
@@ -52,7 +52,7 @@ src/
 ├── domain/
 │   ├── types.ts            tipos del modelo (Vehicle, ServiceRecord, Task, ...)
 │   ├── config.ts           umbrales: 500/2.000 km y 15/45 días
-│   ├── catalog.ts          carga y valida el JSON; plan efectivo por modelo
+│   ├── catalog.ts          carga y valida el JSON; plan efectivo de cada vehículo (modelo, overrides y tareas desactivadas)
 │   ├── dueDates.ts         próximo vencimiento por km y por fecha
 │   ├── status.ts           estado de cada tarea (vencido, urgente, próximo, realizado)
 │   ├── notifications.ts    lista de notificaciones de todos los vehículos
@@ -118,4 +118,6 @@ El detalle de las reglas está en `docs/requirements.md`. Resumen:
 
 ## Despliegue
 
-`pnpm build` genera un sitio estático en `dist/` que se puede publicar en cualquier hosting estático (Netlify, Vercel, GitHub Pages). No hay variables de entorno ni secretos.
+`pnpm build` genera un sitio estático en `dist/`. No hay variables de entorno ni secretos.
+
+Las rutas son URLs normales (`/vehicles/:id`), no con `#`. Por eso el hosting tiene que devolver `index.html` para cualquier ruta; si no, abrir o recargar una URL interna da error 404. Netlify y Vercel lo permiten con una regla de reescritura. GitHub Pages no lo permite de forma nativa, así que no se recomienda para esta app.

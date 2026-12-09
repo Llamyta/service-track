@@ -15,10 +15,12 @@ Depende de: SETUP-01.
 
 - [ ] Instalar Tailwind CSS con su integración para Vite.
 - [ ] Importar Tailwind en el CSS principal.
-- [ ] Definir los colores de estado como tokens del tema, con los mismos nombres que los estados del dominio: `status-overdue` (rojo, vencido), `status-urgent` (naranja, urgente), `status-upcoming` (amarillo, próximo), `status-done` (verde, realizado) y `status-none` (gris, sin estado).
+- [ ] Definir como tokens del tema los colores de `docs/design.md` → Color, con sus nombres y valores hex: la base (`ink`, `muted`, `background`, `surface`, `line`, `primary`, `primary-soft`) y, por cada estado, su color y su fondo suave (`status-overdue` y `status-overdue-soft`, y así con `urgent`, `upcoming`, `done` y `none`), más `status-upcoming-accent`.
+- [ ] Definir los radios de `docs/design.md` → Formas y espacios (16 px para tarjetas y 12 px para botones y campos) y la sombra suave de las tarjetas.
+- [ ] Usar la fuente del sistema (`font-sans`), sin cargar fuentes web (`docs/design.md` → Tipografía).
 
 ## Criterios de aceptación
 
 - Una clase de Tailwind aplicada en la página de prueba se ve en `pnpm dev` y en `pnpm build`.
-- Los cinco colores de estado se pueden usar como clases (por ejemplo, `bg-status-overdue`).
+- Todos los colores de `docs/design.md` se pueden usar como clases (por ejemplo, `bg-background`, `bg-primary-soft`, `text-status-overdue`, `bg-status-overdue-soft`), con sus valores exactos.
 - Los tokens se definen solo aquí. Más adelante, los componentes no usan estas clases directamente: las toman del mapeo único de estados de `shared/ui` (`CLAUDE.md` → Estilos).

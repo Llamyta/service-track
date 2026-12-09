@@ -28,6 +28,8 @@ Talk to the user in the language they use (this project's user writes in Spanish
 
 Read `CLAUDE.md` and `tickets/README.md` in full, then the docs the ticket references (`docs/requirements.md`, `docs/architecture.md`, `docs/data-model.md`, the relevant ADRs in `docs/decisions/`). Read the existing code the ticket touches before changing it, so new code matches what is already there.
 
+If the ticket creates or changes any interface (pages, components, styles, copy), also read `docs/design.md` and load the `frontend-design` skill. `docs/design.md` is the project's fixed design direction: where the skill and the document disagree, the document wins, because it is the brief.
+
 If something in the ticket is unclear, or contradicts the docs, ask before writing code. `CLAUDE.md` forbids inventing business rules, and a wrong guess costs more than a question.
 
 ## 3. Prepare the branch
@@ -55,6 +57,7 @@ Work through the ticket's tasks in order and tick each checkbox (`- [x]`) in the
 Before running any tool, review your own diff (`git diff main...HEAD` plus uncommitted changes) against `CLAUDE.md`, section by section:
 
 - Architecture rules and the layer import table in `docs/architecture.md` (who may import what).
+- For interface work, `docs/design.md`: colors only from the tokens, status always with its text, layout, copy, and the "Qué evitar" list.
 - Every subsection of Convenciones and the sections Tests, Qué no hacer and Git.
 - The ticket's acceptance criteria, one by one.
 

@@ -90,9 +90,11 @@ Clave principal: `service-track:data`. Si los datos están corruptos, se guarda 
       "modelId": "hilux",
       "year": 2020,
       "nickname": "La camioneta",
+      "plate": "2345ABC",
       "initialKm": 44600,
       "currentKm": 44600,
-      "createdAt": "2026-12-08"
+      "createdAt": "2026-12-08",
+      "disabledTaskIds": ["sparkPlugs"]
     }
   ],
   "services": [
@@ -101,7 +103,7 @@ Clave principal: `service-track:data`. Si los datos están corruptos, se guarda 
       "vehicleId": "b3f1c2e0-...",
       "date": "2026-10-15",
       "km": 40000,
-      "cost": 650,
+      "costCents": 65000,
       "workshop": "Taller Rodríguez",
       "taskIds": ["oil", "tireRotation"],
       "customTasks": ["Cambio de plumillas"],
@@ -120,9 +122,13 @@ Clave principal: `service-track:data`. Si los datos están corruptos, se guarda 
 | `modelId` | string | id de modelo del catálogo |
 | `year` | number | dentro del rango `years` del modelo |
 | `nickname` | string? | opcional |
+| `plate` | string? | opcional; placa del vehículo. Se guarda sin espacios al inicio ni al final y en mayúsculas, máximo 10 caracteres. No se valida el formato ni que sea única |
 | `initialKm` | number | entero ≥ 0; km con que se registró el vehículo (al crearlo, igual a `currentKm`). Punto de partida del vencimiento por km si una tarea nunca se registró. Solo se cambia desde su propio campo del formulario de edición, mientras el vehículo no tiene registros (RF-04), y no puede ser mayor que `currentKm`. Cambiar el km actual (RF-05 o formulario de edición) nunca lo modifica |
 | `currentKm` | number | entero ≥ 0; no puede ser menor que `initialKm` ni que el km del registro más alto del vehículo |
 | `createdAt` | string | fecha ISO (`YYYY-MM-DD`); punto de partida del vencimiento por tiempo si una tarea nunca se registró |
+| `disabledTaskIds` | string[] | tareas del plan que el usuario desactivó para este vehículo (RF-23), sin repetir; vacío por defecto |
+
+**Plan efectivo de un vehículo:** el `basePlan`, con los `planOverrides` de su modelo aplicados, menos las tareas de `disabledTaskIds`. Es la lista de tareas que se calculan, se muestran y se pueden marcar al registrar un mantenimiento.
 
 Si `brandId` o `modelId` ya no existen en el catálogo, el vehículo se muestra como "Modelo no disponible", usa el `basePlan` y se puede editar para elegir otro modelo.
 
@@ -136,9 +142,9 @@ Un registro representa **una visita al taller** ([ADR 003](decisions/003-costo-p
 | `vehicleId` | string | vehículo al que pertenece |
 | `date` | string | fecha ISO; no puede ser futura |
 | `km` | number | entero ≥ 0; si es mayor que `currentKm`, se actualiza el vehículo. Editar o eliminar el registro no baja `currentKm` |
-| `cost` | number | total de la visita en Bs, ≥ 0 |
+| `costCents` | number | total de la visita en centavos de boliviano, entero ≥ 0 (Bs 650,00 = `65000`). Se guarda en centavos para que las sumas del total gastado no tengan errores de decimales; el formulario lo pide y lo muestra en Bs |
 | `workshop` | string | obligatorio |
-| `taskIds` | string[] | tareas realizadas, sin repetir. Al crear un registro, solo se aceptan ids del plan efectivo del vehículo. Al editarlo, se aceptan los ids del plan más los que el registro ya tenía, aunque hayan salido del plan. Al cargar los datos no se vuelve a validar contra el plan: si el plan cambia después (otro modelo o cambio en el JSON), el registro conserva sus ids |
+| `taskIds` | string[] | tareas realizadas, sin repetir. Al crear un registro, solo se aceptan ids del plan efectivo del vehículo. Al editarlo, se aceptan los ids del plan más los que el registro ya tenía, aunque hayan salido del plan. Al cargar los datos no se vuelve a validar contra el plan: si el plan cambia después (otro modelo, cambio en el JSON o tarea desactivada), el registro conserva sus ids |
 | `customTasks` | string[] | mantenimientos tipo "Otro", con nombre libre (no vacío); no generan notificaciones ni cambian el estado de ninguna tarea |
 | `notes` | string? | opcional |
 
@@ -158,7 +164,7 @@ Todas las fechas (`createdAt`, `date`, `dueDate`) son fechas de calendario local
 
 ## Datos calculados (no se guardan)
 
-Para cada vehículo y cada tarea de su plan, `domain/` calcula:
+Para cada vehículo y cada tarea de su plan efectivo, `domain/` calcula:
 
 | Dato | Descripción |
 | --- | --- |

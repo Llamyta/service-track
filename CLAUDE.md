@@ -7,7 +7,7 @@ Es un MVP: sin backend, sin base de datos, sin login.
 ## Antes de implementar
 
 1. Lee `docs/requirements.md`: es la fuente de verdad de qué hace la app.
-2. Lee `docs/architecture.md` y `docs/data-model.md` antes de crear archivos o tipos nuevos.
+2. Lee `docs/architecture.md` y `docs/data-model.md` antes de crear archivos o tipos nuevos, y `docs/design.md` antes de crear o cambiar cualquier interfaz.
 3. Revisa `docs/decisions/` antes de proponer cambios de stack o de enfoque: esas decisiones ya están tomadas.
 4. Para tareas que tocan más de un módulo, propón un plan y espera aprobación antes de escribir código.
 
@@ -72,7 +72,7 @@ Detalle y reglas de dependencia en `docs/architecture.md`.
 - Código, nombres de archivos, tipos y variables en inglés. Textos de la UI en español.
 - Componentes en PascalCase (`VehicleCard.tsx`), resto de archivos en camelCase (`dueDates.ts`).
 - Componentes funcionales con hooks. Sin `any`; si un tipo no se conoce, usa `unknown` y valídalo.
-- Montos en bolivianos (Bs) y números con formato `es-BO` (45.000 km, Bs 350,00). Usa las utilidades de `shared/format`.
+- Montos en bolivianos (Bs) y números con formato `es-BO` (45.000 km, Bs 350,00). Usa las utilidades de `shared/format`. Los montos se guardan y se suman en centavos (enteros); se convierten a Bs solo para mostrarlos o al leer el formulario.
 - Las fechas son strings `YYYY-MM-DD` de calendario local. Nunca uses `new Date("YYYY-MM-DD")` (se interpreta en UTC); ver `docs/data-model.md`.
 - Los colores de estado siempre van acompañados de texto o ícono (accesibilidad).
 
@@ -134,6 +134,7 @@ Detalle y reglas de dependencia en `docs/architecture.md`.
 
 ### Estilos
 
+- La dirección visual (colores, tipografía, layout, movimiento y textos) está en `docs/design.md`. Para trabajo de interfaz, usa también la skill `frontend-design`, respetando lo que fija ese documento.
 - Solo clases utilitarias de Tailwind; nada de estilos inline ni archivos CSS aparte, salvo que sea necesario.
 - Los colores de estado salen de un único mapeo en `shared/ui`: nunca los escribas a mano en los componentes.
 - Mobile first: diseña para pantallas pequeñas y después agrega breakpoints.
