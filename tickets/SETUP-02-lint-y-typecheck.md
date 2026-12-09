@@ -2,7 +2,7 @@
 id: SETUP-02
 title: Configurar ESLint y el chequeo de tipos
 assignee: Llamyta
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,13 +13,13 @@ Depende de: SETUP-01.
 
 ## Tareas
 
-- [ ] Revisar la configuración de ESLint que trae la plantilla de Vite (TypeScript + React Hooks).
-- [ ] Activar la regla que prohíbe `any` (`@typescript-eslint/no-explicit-any` como error), según las convenciones de `CLAUDE.md`.
-- [ ] Activar `@typescript-eslint/no-non-null-assertion` (evitar `!`, `CLAUDE.md` → TypeScript).
-- [ ] Exigir tipos de retorno explícitos en las funciones exportadas de `src/domain/` y `src/storage/` (`@typescript-eslint/explicit-module-boundary-types`, solo para esas carpetas).
-- [ ] Confirmar que las reglas de imports sin usar y de hooks de React estén activas.
-- [ ] Agregar el script `lint` en `package.json`.
-- [ ] Agregar el script `typecheck` (`tsc --noEmit`, o el equivalente para la configuración de TypeScript de la plantilla).
+- [x] Revisar la configuración de ESLint que trae la plantilla de Vite (TypeScript + React Hooks).
+- [x] Activar la regla que prohíbe `any` (`@typescript-eslint/no-explicit-any` como error), según las convenciones de `CLAUDE.md`.
+- [x] Activar `@typescript-eslint/no-non-null-assertion` (evitar `!`, `CLAUDE.md` → TypeScript).
+- [x] Exigir tipos de retorno explícitos en las funciones exportadas de `src/domain/` y `src/storage/` (`@typescript-eslint/explicit-module-boundary-types`, solo para esas carpetas).
+- [x] Confirmar que las reglas de imports sin usar y de hooks de React estén activas.
+- [x] Agregar el script `lint` en `package.json`.
+- [x] Agregar el script `typecheck` (`tsc --noEmit`, o el equivalente para la configuración de TypeScript de la plantilla).
 
 ## Criterios de aceptación
 
