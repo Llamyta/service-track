@@ -117,7 +117,7 @@ Clave principal: `service-track:data`. Si los datos están corruptos, se guarda 
 
 | Campo | Tipo | Notas |
 | --- | --- | --- |
-| `id` | string | UUID (`crypto.randomUUID()`) |
+| `id` | string | UUID v4, creado con `state/createId.ts` (`crypto.randomUUID()` o, fuera de HTTPS, `crypto.getRandomValues`) |
 | `brandId` | string | id de marca del catálogo |
 | `modelId` | string | id de modelo del catálogo |
 | `year` | number | dentro del rango `years` del modelo |

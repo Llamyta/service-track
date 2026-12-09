@@ -67,6 +67,7 @@ src/
 │   ├── StoreProvider.tsx   contexto con vehículos y registros
 │   ├── useStore.ts         hook que expone los datos y las acciones
 │   ├── useToday.ts         fecha local de hoy; cambia a medianoche y al volver a la pestaña
+│   ├── createId.ts         UUID de los vehículos y registros nuevos, también fuera de HTTPS
 │   └── index.ts
 ├── features/
 │   ├── vehicles/
