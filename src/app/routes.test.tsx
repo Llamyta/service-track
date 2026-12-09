@@ -57,7 +57,7 @@ describe('app routes', () => {
   it.each([
     ['/', 'Mis vehículos'],
     ['/vehicles/new', 'Agregar vehículo'],
-    ['/vehicles/v1', 'Detalle del vehículo'],
+    ['/vehicles/v1', 'Toyota Hilux 2020'],
     ['/vehicles/v1/edit', 'Editar vehículo'],
     ['/vehicles/v1/history', 'Historial del vehículo'],
     ['/vehicles/v1/services/new?task=oil-change', 'Registrar mantenimiento'],

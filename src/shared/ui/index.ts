@@ -1,3 +1,4 @@
+export { ArrowRightIcon } from './ArrowRightIcon.tsx'
 export { BellIcon } from './BellIcon.tsx'
 export { Button } from './Button.tsx'
 export {
