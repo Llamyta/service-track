@@ -4,6 +4,71 @@ Página web personal para llevar el mantenimiento de tus vehículos. Registras c
 
 Es un MVP sin backend, sin base de datos y sin cuentas de usuario.
 
+## Problema y usuario
+
+**Usuario:** el dueño de uno o varios vehículos particulares que no lleva un control formal del mantenimiento. No es mecánico ni administra una flota.
+
+**Problema:** hoy el mantenimiento se recuerda con el sticker del parabrisas, la libreta de la guantera, la memoria o lo que diga el taller. Cada tarea tiene su propio intervalo en km, en meses o en ambos (aceite cada 5.000 km o 6 meses, refrigerante cada 2 años...), y con más de un vehículo es fácil perder la cuenta. La consecuencia es que los mantenimientos se pasan de fecha, el vehículo se desgasta más, las reparaciones salen más caras y no queda registro de cuánto se gastó ni dónde.
+
+**Tarea principal:** registrar un vehículo, ver qué mantenimiento le toca y cuánto falta, y registrar el mantenimiento cuando se hace para que el vencimiento se recalcule.
+
+## Flujo principal
+
+1. **Mis vehículos** → "Agregar vehículo": elegir marca, modelo y año del catálogo e ingresar el km actual.
+2. **Detalle del vehículo**: la app muestra cada tarea del plan con el km y la fecha en que toca, lo que falta y su estado por color y texto (Vencido, Urgente, Próximo, Al día).
+3. **Registrar mantenimiento** desde una tarea: fecha, km, costo, taller y tareas hechas. Al guardar, la tarea pasa a "Al día", su próximo vencimiento se calcula desde ese registro y el km del vehículo se actualiza si el registro tiene más.
+4. **Historial**: lista de visitas al taller con el total gastado.
+5. **Notificaciones**: todas las tareas de todos los vehículos, con filtros por estado y por vehículo. El header muestra un contador con las vencidas y urgentes.
+
+## Arquitectura
+
+ServiceTrack es una aplicación de una sola página (SPA) que corre entera en el navegador. No hay servidor de aplicación: el hosting solo entrega archivos estáticos.
+
+```mermaid
+flowchart LR
+    subgraph Hosting["Hosting estático (dist/)"]
+        HTML["index.html"]
+        JS["JS + CSS del build<br/>(incluye maintenance.json)"]
+    end
+
+    subgraph Navegador
+        UI["Interfaz React<br/>(features/ y app/)"]
+        STATE["Store en memoria<br/>(state/ · useStore)"]
+        DOMAIN["Reglas de negocio<br/>(domain/: vencimientos,<br/>estados, validaciones)"]
+        STORAGE["storage/<br/>loadData · saveData"]
+        LS[("localStorage<br/>service-track:data")]
+    end
+
+    HTML -- "(1) el navegador pide la página" --> UI
+    JS -- "(2) carga el código y el catálogo" --> DOMAIN
+    STORAGE -- "(3) lee y valida los datos guardados" --> STATE
+    LS <--> STORAGE
+    UI -- "(4) acción del usuario" --> STATE
+    STATE -- "(5) valida y aplica la regla" --> DOMAIN
+    STATE -- "(6) guarda el nuevo estado" --> STORAGE
+    DOMAIN -- "(7) vencimientos y estados calculados" --> UI
+```
+
+1. **Cómo se carga la interfaz:** el navegador descarga `index.html` y el JavaScript y el CSS que genera `pnpm build`. React Router decide qué vista mostrar según la URL, sin volver a pedir páginas al servidor.
+2. **De dónde vienen los datos:**
+   - El **catálogo** (marcas, modelos, años y plan de mantenimiento) es el archivo `src/data/maintenance.json`, que viene incluido en el build. Es de solo lectura y se valida con Zod al cargarlo.
+   - Los **datos del usuario** (vehículos e historial) se leen del `localStorage` al abrir la app. Si están vacíos, la app arranca vacía; si están corruptos, guarda una copia aparte y arranca vacía sin romperse.
+3. **Dónde se guardan los cambios:** cada acción (agregar un vehículo, registrar un mantenimiento) pasa por `domain/`, que valida los datos y devuelve el nuevo estado. `state/` lo guarda en memoria y lo escribe en el `localStorage` con `storage/`. Si el navegador no deja guardar (por ejemplo, porque el almacenamiento está lleno), la app avisa con un mensaje.
+4. **Lo que no se guarda:** los vencimientos, los estados y las notificaciones se calculan cada vez a partir de los datos, el catálogo y la fecha de hoy.
+
+El detalle de capas y reglas de dependencia está en [docs/architecture.md](docs/architecture.md).
+
+### Qué haría un backend
+
+Hoy no hace falta porque cada persona usa la app en su propio dispositivo. Si la app agregara cuentas de usuario o datos compartidos (por ejemplo, una familia o una empresa con varios autos), un backend se encargaría de:
+
+- **Autenticación y autorización:** crear cuentas, iniciar sesión y asegurar que cada usuario vea solo sus vehículos o los que comparte con otros.
+- **Base de datos central:** guardar vehículos e historial en el servidor para tenerlos en cualquier dispositivo y no perderlos al borrar el navegador. Reemplazaría al `localStorage` en `storage/`.
+- **Validación en el servidor:** volver a validar cada dato recibido, porque el navegador no es confiable. Las reglas de `domain/` son TypeScript puro y se podrían reutilizar ahí ([ADR 006](docs/decisions/006-dominio-puro.md)).
+- **Catálogo administrable:** servir el plan de mantenimiento desde una API en lugar de editar el JSON a mano.
+- **Notificaciones reales:** avisar por correo o push cuando una tarea está por vencer, aunque la app esté cerrada.
+- **Concurrencia y respaldos:** resolver ediciones simultáneas de varias personas y hacer copias de seguridad.
+
 ## Tus datos se quedan en tu navegador
 
 Los vehículos y el historial se guardan solo en el `localStorage` del navegador donde usas la app ([ADR 001](docs/decisions/001-sin-backend-localstorage.md)). No se envían a ningún servidor. Por eso:
@@ -61,6 +126,9 @@ Vite, React y TypeScript (modo `strict`), React Router, Tailwind CSS, Vitest con
 | [docs/data-model.md](docs/data-model.md) | Tipos, formato del `localStorage` y validaciones |
 | [docs/design.md](docs/design.md) | Dirección visual: colores, tipografía, layout y textos |
 | [docs/decisions/](docs/decisions/) | Decisiones de arquitectura (ADR) ya tomadas |
+| [docs/ai-log.md](docs/ai-log.md) | Registro de uso de IA: prompts, propuestas, decisiones y verificación |
+| [docs/testing.md](docs/testing.md) | Pruebas del flujo principal: caso correcto, entrada inválida y teclado |
+| [docs/informe-final.md](docs/informe-final.md) | Informe final del proyecto |
 | [tickets/](tickets/) | Tickets de trabajo y flujo de ramas ([tickets/README.md](tickets/README.md)) |
 | [CLAUDE.md](CLAUDE.md) | Convenciones de código y reglas del proyecto |
 
