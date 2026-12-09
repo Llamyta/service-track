@@ -1,18 +1,21 @@
 import { useFormContext } from 'react-hook-form'
 import { getTaskName } from '../../domain/catalog.ts'
-import type { Catalog, PlanItem } from '../../domain/types.ts'
+import type { Catalog, TaskId } from '../../domain/types.ts'
 import { CheckboxField, TaskIcon } from '../../shared/ui/index.ts'
 import { CustomTaskList } from './CustomTaskList.tsx'
 import type { ServiceFormFields } from './serviceFormFields.ts'
 
 type ServiceTaskPickerProps = {
   catalog: Catalog
-  /** The vehicle's effective plan: disabled tasks are not offered (RF-23). */
-  plan: PlanItem[]
+  /**
+   * The tasks that can be marked: the vehicle's effective plan (disabled
+   * tasks are not offered, RF-23) plus, when editing, the record's own.
+   */
+  taskIds: TaskId[]
 }
 
 /** The tasks done in this visit: several plan tasks and "Otro" ones (RF-12, RF-17). */
-export function ServiceTaskPicker({ catalog, plan }: ServiceTaskPickerProps) {
+export function ServiceTaskPicker({ catalog, taskIds }: ServiceTaskPickerProps) {
   const {
     register,
     formState: { errors },
@@ -23,14 +26,14 @@ export function ServiceTaskPicker({ catalog, plan }: ServiceTaskPickerProps) {
     <fieldset className="flex flex-col gap-2" aria-describedby={error ? 'task-error' : undefined}>
       <legend className="font-medium">Tareas realizadas</legend>
       <p className="mb-1 text-sm text-muted">Marca todo lo que se hizo en esta visita.</p>
-      {plan.map((item) => (
+      {taskIds.map((taskId) => (
         <CheckboxField
-          key={item.task}
-          value={item.task}
+          key={taskId}
+          value={taskId}
           label={
             <span className="flex items-center gap-3">
-              <TaskIcon taskId={item.task} />
-              <span>{getTaskName(catalog, item.task)}</span>
+              <TaskIcon taskId={taskId} />
+              <span>{getTaskName(catalog, taskId)}</span>
             </span>
           }
           {...register('taskIds')}

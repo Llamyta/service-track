@@ -2,6 +2,7 @@ import { getTaskName } from '../../domain/catalog.ts'
 import type { Catalog, ServiceRecord } from '../../domain/types.ts'
 import { formatBs, formatDate, formatKm } from '../../shared/format.ts'
 import { TaskIcon } from '../../shared/ui/index.ts'
+import { ServiceRecordActions } from './ServiceRecordActions.tsx'
 
 type ServiceRecordItemProps = {
   service: ServiceRecord
@@ -57,6 +58,7 @@ export function ServiceRecordItem({ service, catalog }: ServiceRecordItemProps) 
             <p className="break-words whitespace-pre-line">{service.notes}</p>
           </div>
         )}
+        <ServiceRecordActions service={service} />
       </div>
     </details>
   )

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { formatBs, formatDate, formatKm, parseBsToCents, parseWholeNumber } from './format.ts'
+import {
+  formatAmount,
+  formatBs,
+  formatDate,
+  formatKm,
+  parseBsToCents,
+  parseWholeNumber,
+} from './format.ts'
 
 describe('formatKm', () => {
   it('shows 45000 as "45.000 km"', () => {
@@ -19,6 +26,11 @@ describe('formatKm', () => {
 describe('formatBs', () => {
   it('shows 35000 cents as "Bs 350,00"', () => {
     expect(formatBs(35000)).toBe('Bs 350,00')
+  })
+
+  it('gives the amount without the symbol, ready to read back into cents', () => {
+    expect(formatAmount(115000)).toBe('1.150,00')
+    expect(parseBsToCents(formatAmount(115050))).toBe(115050)
   })
 
   it('shows thousands and cents', () => {

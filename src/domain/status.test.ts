@@ -210,6 +210,21 @@ describe('calculateVehicleTasks', () => {
     })
   })
 
+  it('takes a task back to its previous record, or to RF-08, when a record is deleted', () => {
+    const april = makeService({ id: 'april', date: '2026-04-15', km: 38000 })
+    const october = makeService({ id: 'october', date: '2026-10-15', km: 40000 })
+    const oilOf = (services: ServiceRecord[]) =>
+      calculateVehicleTasks({ catalog, vehicle: makeVehicle(), services, today: TODAY }).find(
+        (task) => task.planItem.task === 'oil',
+      )
+
+    // Without October, April is the last record: due at 43,000 km, already late.
+    expect(oilOf([april])).toMatchObject({ lastService: april, dueKm: 43000, status: 'overdue' })
+    // Without any record, RF-08: first multiple of 5,000 above 44,600 km.
+    expect(oilOf([])).toMatchObject({ lastService: undefined, dueKm: 45000 })
+    expect(oilOf([april, october])?.lastService).toBe(october)
+  })
+
   it('leaves out the tasks the user disabled for the vehicle', () => {
     const vehicle = makeVehicle({ disabledTaskIds: ['batteryCheck', 'oil'] })
 

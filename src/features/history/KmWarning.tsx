@@ -6,20 +6,22 @@ import type { ServiceFormFields } from './serviceFormFields.ts'
 
 type KmWarningProps = {
   vehicleId: string
+  /** The record being edited, which is not compared with itself. */
+  editingId?: string
 }
 
 /**
  * Warns, while typing, when the km does not fit the vehicle's other records.
  * It never blocks saving (docs/requirements.md → Validaciones del historial).
  */
-export function KmWarning({ vehicleId }: KmWarningProps) {
+export function KmWarning({ vehicleId, editingId }: KmWarningProps) {
   const { services } = useStore()
   const { control } = useFormContext<ServiceFormFields>()
   const [date, kmText] = useWatch({ control, name: ['date', 'km'] })
   const km = parseWholeNumber(kmText)
   const warning = Number.isNaN(km)
     ? undefined
-    : getServiceKmWarning({ vehicleId, date, km, services })
+    : getServiceKmWarning({ vehicleId, date, km, services, editingId })
 
   if (!warning) {
     return null
