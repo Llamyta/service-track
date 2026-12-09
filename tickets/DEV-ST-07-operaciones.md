@@ -2,7 +2,7 @@
 id: DEV-ST-07
 title: Crear las operaciones sobre vehículos y registros
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,13 +13,13 @@ Depende de: DEV-ST-06.
 
 ## Tareas
 
-- [ ] Escribir primero los tests.
-- [ ] Crear `domain/operations.ts` con: agregar, editar y eliminar un vehículo; actualizar su km actual; agregar, editar y eliminar un registro.
-- [ ] Al agregar un vehículo, `initialKm` es igual al km actual, `createdAt` es la fecha de hoy y `disabledTaskIds` está vacío. El id y la fecha entran como parámetros.
-- [ ] Eliminar un vehículo elimina también sus registros (RF-04).
-- [ ] Actualizar el km actual nunca cambia `initialKm` (RF-05).
-- [ ] Si el km de un registro es mayor que el km actual, actualizar el km del vehículo; editar o eliminar un registro nunca lo baja.
-- [ ] Cada operación valida con `domain/validation.ts` y devuelve el nuevo estado o los errores.
+- [x] Escribir primero los tests.
+- [x] Crear `domain/operations.ts` con: agregar, editar y eliminar un vehículo; actualizar su km actual; agregar, editar y eliminar un registro.
+- [x] Al agregar un vehículo, `initialKm` es igual al km actual, `createdAt` es la fecha de hoy y `disabledTaskIds` está vacío. El id y la fecha entran como parámetros.
+- [x] Eliminar un vehículo elimina también sus registros (RF-04).
+- [x] Actualizar el km actual nunca cambia `initialKm` (RF-05).
+- [x] Si el km de un registro es mayor que el km actual, actualizar el km del vehículo; editar o eliminar un registro nunca lo baja.
+- [x] Cada operación valida con `domain/validation.ts` y devuelve el nuevo estado o los errores.
 
 ## Criterios de aceptación
 

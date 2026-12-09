@@ -166,3 +166,14 @@ export type TaskNotification = Omit<TaskDue, 'status'> & {
 
 /** Pending tasks of a vehicle, shown on its card (RF-03). */
 export type PendingCounts = Record<Extract<TaskStatus, 'overdue' | 'urgent' | 'upcoming'>, number>
+
+// ── Operations ──────────────────────────────────────────────────────────
+
+/**
+ * Error messages by form field (`currentKm`, `taskIds`, ...). Errors that
+ * belong to no field, such as a vehicle that no longer exists, use `root`.
+ */
+export type FieldErrors = Record<string, string>
+
+/** An operation returns the new data, or the errors and leaves the data as it was. */
+export type OperationResult = { ok: true; data: UserData } | { ok: false; errors: FieldErrors }
