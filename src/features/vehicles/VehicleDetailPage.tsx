@@ -27,7 +27,10 @@ export function VehicleDetailPage() {
 
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-8">
-      <div className="flex flex-col gap-4">
+      {/* Sticky beside the task list on wide screens, but only when the window
+          is tall enough to show it whole: a sticky column taller than the
+          screen would hide its bottom (the km and the buttons). */}
+      <div className="flex flex-col gap-4 md:[@media(min-height:48rem)]:sticky md:[@media(min-height:48rem)]:top-6 md:self-start">
         <VehicleHeader vehicle={vehicle} catalog={catalog} />
         <NextServiceSticker vehicleId={vehicle.id} catalog={catalog} task={tasks[0]} />
         <CurrentKmForm key={vehicle.currentKm} vehicle={vehicle} />
