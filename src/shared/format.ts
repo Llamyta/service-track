@@ -23,8 +23,13 @@ const dateFormat = new Intl.DateTimeFormat('es-BO', {
   year: 'numeric',
 })
 
+/** A whole number with es-BO thousands separators: 1128 → "1.128". */
+export function formatInteger(value: number): string {
+  return integerFormat.format(value)
+}
+
 export function formatKm(km: number): string {
-  return `${integerFormat.format(km)} km`
+  return `${formatInteger(km)} km`
 }
 
 /** An amount stored in cents, as bolivianos without the symbol: 35000 → "350,00". */

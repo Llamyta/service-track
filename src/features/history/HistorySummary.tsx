@@ -1,5 +1,5 @@
 import type { HistorySummary as Summary } from '../../domain/types.ts'
-import { formatBs, formatDate } from '../../shared/format.ts'
+import { formatBs, formatDate, formatInteger } from '../../shared/format.ts'
 import { Card } from '../../shared/ui/index.ts'
 
 type HistorySummaryProps = {
@@ -10,7 +10,7 @@ type HistorySummaryProps = {
 export function HistorySummary({ summary }: HistorySummaryProps) {
   const items = [
     { label: 'Total gastado', value: formatBs(summary.totalCents) },
-    { label: 'Visitas al taller', value: String(summary.visitCount) },
+    { label: 'Visitas al taller', value: formatInteger(summary.visitCount) },
     {
       label: 'Última visita',
       value: summary.lastVisitDate ? formatDate(summary.lastVisitDate) : 'Sin visitas',
