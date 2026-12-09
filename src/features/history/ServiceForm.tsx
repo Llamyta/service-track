@@ -13,6 +13,7 @@ import {
 } from '../../shared/ui/index.ts'
 import { KmWarning } from './KmWarning.tsx'
 import { ServiceTaskPicker } from './ServiceTaskPicker.tsx'
+import { WorkshopField } from './WorkshopField.tsx'
 import { toServiceFieldPath, toServiceFormValues } from './serviceFormFields.ts'
 import type { ServiceFormFields } from './serviceFormFields.ts'
 
@@ -131,12 +132,7 @@ export function ServiceForm({ vehicle, editing, requestedTaskId, origin }: Servi
           error={formState.errors.cost?.message}
           {...register('cost')}
         />
-        <TextField
-          label="Taller"
-          autoComplete="off"
-          error={formState.errors.workshop?.message}
-          {...register('workshop')}
-        />
+        <WorkshopField />
         <ServiceTaskPicker catalog={catalog} taskIds={taskIds} />
         <TextAreaField
           label="Notas"

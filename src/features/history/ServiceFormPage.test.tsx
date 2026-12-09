@@ -199,6 +199,20 @@ describe('record a service', () => {
     expect(await screen.findByText('Historial')).toBeTruthy()
   })
 
+  it('suggests the workshops already entered, and still takes a new one', async () => {
+    renderForm('/vehicles/hilux/services/new?task=oil')
+
+    const workshop = asInput(screen.getByLabelText('Taller'))
+    const suggestions = document.getElementById(workshop.getAttribute('list') ?? '')
+    expect(suggestions?.querySelector('option')?.getAttribute('value')).toBe('Taller Rodríguez')
+
+    fill('Costo total (Bs)', '350')
+    fill('Taller', 'Mecánica Sur')
+    save()
+    await taskCardOnDetail(/Cambio de aceite/)
+    expect(stored().services).toContainEqual(expect.objectContaining({ workshop: 'Mecánica Sur' }))
+  })
+
   it('says so when the vehicle does not exist', () => {
     renderForm('/vehicles/unknown/services/new')
 

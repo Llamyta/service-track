@@ -2,7 +2,7 @@
 id: DEV-ST-19
 title: Sugerir los talleres ya ingresados (opcional)
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,9 +13,9 @@ Depende de: DEV-ST-15.
 
 ## Tareas
 
-- [ ] Calcular en `domain/` la lista de talleres ya usados, sin repetir y sin distinguir mayúsculas.
-- [ ] Mostrar las sugerencias en el campo taller del formulario de registro (por ejemplo, con `datalist`), sin librerías nuevas.
-- [ ] Escribir los tests de la función de `domain/`.
+- [x] Calcular en `domain/` la lista de talleres ya usados, sin repetir y sin distinguir mayúsculas.
+- [x] Mostrar las sugerencias en el campo taller del formulario de registro (por ejemplo, con `datalist`), sin librerías nuevas.
+- [x] Escribir los tests de la función de `domain/`.
 
 ## Criterios de aceptación
 
