@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { sortServicesByRecency, summarizeHistory } from './history.ts'
+import { listWorkshops, sortServicesByRecency, summarizeHistory } from './history.ts'
 import type { ServiceRecord } from './types.ts'
 
 function makeService(overrides: Partial<ServiceRecord>): ServiceRecord {
@@ -67,5 +67,43 @@ describe('summarizeHistory', () => {
 
   it('gives zero and no last visit when the vehicle has no records', () => {
     expect(summarizeHistory([], 'hilux')).toEqual({ totalCents: 0, visitCount: 0 })
+  })
+})
+
+describe('listWorkshops', () => {
+  it('lists each workshop once, ignoring upper and lower case', () => {
+    const services = [
+      makeService({ id: 'a', date: '2026-04-15', workshop: 'taller rodríguez' }),
+      makeService({ id: 'b', date: '2026-10-15', workshop: 'Taller Rodríguez' }),
+    ]
+
+    expect(listWorkshops(services)).toEqual(['Taller Rodríguez'])
+  })
+
+  it('puts the most recently used first, across every vehicle', () => {
+    const services = [
+      makeService({ id: 'a', date: '2026-04-15', workshop: 'Llantería Central' }),
+      makeService({ id: 'b', date: '2026-10-15', workshop: 'Taller Rodríguez' }),
+      makeService({ id: 'c', vehicleId: 'corolla', date: '2026-12-01', workshop: 'Mecánica Sur' }),
+    ]
+
+    expect(listWorkshops(services)).toEqual([
+      'Mecánica Sur',
+      'Taller Rodríguez',
+      'Llantería Central',
+    ])
+  })
+
+  it('trims spaces and leaves out empty names', () => {
+    const services = [
+      makeService({ id: 'a', workshop: '  Taller Rodríguez ' }),
+      makeService({ id: 'b', date: '2026-01-01', workshop: '   ' }),
+    ]
+
+    expect(listWorkshops(services)).toEqual(['Taller Rodríguez'])
+  })
+
+  it('is empty without records', () => {
+    expect(listWorkshops([])).toEqual([])
   })
 })

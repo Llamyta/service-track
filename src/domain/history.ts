@@ -34,3 +34,20 @@ export function summarizeHistory(services: ServiceRecord[], vehicleId: string): 
   }
   return summary
 }
+
+/**
+ * Workshops already entered, for suggestions (RF-13): once each, ignoring
+ * upper and lower case, most recently used first. A name keeps the spelling
+ * of its latest record.
+ */
+export function listWorkshops(services: ServiceRecord[]): string[] {
+  const workshops = new Map<string, string>()
+  for (const service of [...services].sort(compareByRecency)) {
+    const name = service.workshop.trim()
+    const key = name.toLocaleLowerCase('es')
+    if (name !== '' && !workshops.has(key)) {
+      workshops.set(key, name)
+    }
+  }
+  return [...workshops.values()]
+}
