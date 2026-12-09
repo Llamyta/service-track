@@ -2,6 +2,7 @@ import { calculateVehicleTasks, sortByUrgency } from './status.ts'
 import type {
   Catalog,
   IsoDate,
+  NotificationFilters,
   NotificationStatus,
   PendingCounts,
   ServiceRecord,
@@ -67,4 +68,16 @@ export function countPendingForVehicle(
 export function countHeaderAlerts(notifications: TaskNotification[]): number {
   const counts = countByStatus(notifications)
   return counts.overdue + counts.urgent
+}
+
+/** The notifications that match the chosen status and vehicle (RF-20). Keeps the order. */
+export function filterNotifications(
+  notifications: TaskNotification[],
+  { status, vehicleId }: NotificationFilters,
+): TaskNotification[] {
+  return notifications.filter(
+    (notification) =>
+      (status === undefined || notification.status === status) &&
+      (vehicleId === undefined || notification.vehicle.id === vehicleId),
+  )
 }

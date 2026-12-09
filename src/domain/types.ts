@@ -186,3 +186,9 @@ export type HistorySummary = {
   /** Absent while the vehicle has no records. */
   lastVisitDate?: IsoDate
 }
+
+/** Filters of the notifications view (RF-20); a missing filter shows everything. */
+export type NotificationFilters = {
+  status?: NotificationStatus
+  vehicleId?: string
+}
