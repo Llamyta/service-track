@@ -1,0 +1,103 @@
+// Domain types from docs/data-model.md. Every layer uses these; they are
+// never redefined in components.
+
+/** Local calendar date as `YYYY-MM-DD`, without time or time zone. */
+export type IsoDate = string
+
+/** Key of a task in the catalog (`oil`, `tireRotation`, ...). */
+export type TaskId = string
+
+export type TaskStatus = 'overdue' | 'urgent' | 'upcoming' | 'done' | 'none'
+
+// ── Catalog (src/data/maintenance.json, read-only) ──────────────────────
+
+export type Task = {
+  name: string
+  description: string
+}
+
+// A plan item needs `everyKm`, `everyMonths` or both; the union rejects
+// an item with neither at compile time.
+type KmInterval = { everyKm: number; everyMonths?: number }
+type MonthInterval = { everyKm?: number; everyMonths: number }
+
+export type PlanItem = { task: TaskId } & (KmInterval | MonthInterval)
+
+/** Replaces the base plan entry completely, or removes the task. */
+export type PlanOverride = PlanItem | { task: TaskId; remove: true }
+
+export type Model = {
+  id: string
+  name: string
+  /** `[from, to]`, inclusive: the years the year selector offers. */
+  years: [number, number]
+  planOverrides?: PlanOverride[]
+}
+
+export type Brand = {
+  id: string
+  name: string
+  models: Model[]
+}
+
+export type Catalog = {
+  tasks: Record<TaskId, Task>
+  basePlan: PlanItem[]
+  brands: Brand[]
+}
+
+// ── User data (localStorage) ────────────────────────────────────────────
+
+export type Vehicle = {
+  id: string
+  brandId: string
+  modelId: string
+  year: number
+  nickname?: string
+  /** Trimmed, upper case, at most 10 characters. */
+  plate?: string
+  /** Km when the vehicle was added; start of the km due date of tasks never done. */
+  initialKm: number
+  currentKm: number
+  /** Start of the time due date of tasks never done. */
+  createdAt: IsoDate
+  disabledTaskIds: TaskId[]
+}
+
+/** One visit to the workshop (docs/decisions/003-costo-por-visita.md). */
+export type ServiceRecord = {
+  id: string
+  vehicleId: string
+  date: IsoDate
+  km: number
+  /** Total of the visit in boliviano cents (Bs 650,00 = 65000). */
+  costCents: number
+  workshop: string
+  taskIds: TaskId[]
+  /** "Otro" tasks: free names, they never change any task status. */
+  customTasks: string[]
+  notes?: string
+}
+
+export type UserData = {
+  version: number
+  vehicles: Vehicle[]
+  services: ServiceRecord[]
+}
+
+// ── Calculated data (never stored) ──────────────────────────────────────
+
+/** Due date and status of one task of a vehicle's effective plan. */
+export type TaskDue = {
+  planItem: PlanItem
+  lastService?: ServiceRecord
+  /** Present when the task has `everyKm`. */
+  dueKm?: number
+  remainingKm?: number
+  /** Present when the task has `everyMonths`. */
+  dueDate?: IsoDate
+  remainingDays?: number
+  /** Share of the interval already used (0.92 = 92 %); can exceed 1 when late. */
+  consumed: number
+  status: TaskStatus
+}
