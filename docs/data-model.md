@@ -80,6 +80,8 @@ Reglas:
 
 Clave principal: `service-track:data`. Si los datos están corruptos, se guarda una copia en la clave de respaldo `service-track:data:corrupt` (ver [Versionado](#versionado)).
 
+El tema elegido (RF-24) se guarda aparte, en la clave `service-track:theme`, con el texto `"light"` o `"dark"`. No es parte de `UserData` ni tiene versión: es una preferencia de la interfaz, no un dato del usuario. Si falta o tiene otro valor, se ignora y la app usa el tema claro, que es el de por defecto. Si no se puede guardar, el tema cambia igual durante esa visita.
+
 ```json
 {
   "version": 1,

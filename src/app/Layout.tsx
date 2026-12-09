@@ -4,6 +4,7 @@ import { MainNavLinks } from './MainNavLinks.tsx'
 import { MobileNav } from './MobileNav.tsx'
 import { NoticeBanner } from './NoticeBanner.tsx'
 import { SaveErrorBanner } from './SaveErrorBanner.tsx'
+import { ThemeToggle } from './ThemeToggle.tsx'
 
 export function Layout() {
   const alertCount = useHeaderAlertCount()
@@ -18,8 +19,9 @@ export function Layout() {
           >
             ServiceTrack
           </Link>
-          <div className="hidden sm:block">
+          <div className="hidden items-center gap-1 sm:flex">
             <MainNavLinks notificationCount={alertCount} />
+            <ThemeToggle />
           </div>
           <MobileNav notificationCount={alertCount} />
         </div>
