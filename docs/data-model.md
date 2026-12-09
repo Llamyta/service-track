@@ -146,7 +146,7 @@ Debe haber al menos una tarea entre `taskIds` y `customTasks`.
 
 ### Fechas
 
-Todas las fechas (`createdAt`, `date`, `dueDate`) son fechas de calendario locales en formato `YYYY-MM-DD`, sin hora ni zona horaria. "Hoy" es la fecha local del navegador. Al convertirlas, no hay que usar `new Date("YYYY-MM-DD")`: JavaScript la interpreta como UTC y en Bolivia (UTC−4) da el día anterior. Hay que construirlas con año, mes y día (`new Date(y, m - 1, d)`) o trabajar directamente con los strings.
+Todas las fechas (`createdAt`, `date`, `dueDate`) son fechas de calendario locales en formato `YYYY-MM-DD`, sin hora ni zona horaria. "Hoy" es la fecha local del navegador. Al convertirlas, no hay que usar `new Date("YYYY-MM-DD")`: JavaScript la interpreta como UTC y en Bolivia (UTC−4) da el día anterior. Hay que convertirlas con `parseISO` de date-fns, que interpreta `YYYY-MM-DD` como fecha local, y hacer los cálculos con date-fns (por ejemplo, `addMonths` ya aplica la regla de fin de mes de `docs/requirements.md`).
 
 ### Por qué los registros van en una lista aparte
 
