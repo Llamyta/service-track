@@ -2,7 +2,7 @@
 id: SETUP-04
 title: Configurar Vitest y React Testing Library
 assignee: Llamyta
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,10 +13,10 @@ Depende de: SETUP-01.
 
 ## Tareas
 
-- [ ] Instalar Vitest, React Testing Library y jsdom como entorno DOM para los tests de componentes y de `storage/` (jsdom es parte del stack de tests, no una librería nueva de la app).
-- [ ] Configurar Vitest en la configuración de Vite.
-- [ ] Agregar los scripts `test` (modo watch) y `test:run` (una sola vez).
-- [ ] Escribir un test de ejemplo para una función pura y otro para un componente, para comprobar que los dos tipos funcionan. Los tests usan fechas fijas y nombres que describen el comportamiento (`CLAUDE.md` → Tests).
+- [x] Instalar Vitest, React Testing Library y jsdom como entorno DOM para los tests de componentes y de `storage/` (jsdom es parte del stack de tests, no una librería nueva de la app).
+- [x] Configurar Vitest en la configuración de Vite.
+- [x] Agregar los scripts `test` (modo watch) y `test:run` (una sola vez).
+- [x] Escribir un test de ejemplo para una función pura y otro para un componente, para comprobar que los dos tipos funcionan. Los tests usan fechas fijas y nombres que describen el comportamiento (`CLAUDE.md` → Tests).
 
 ## Criterios de aceptación
 

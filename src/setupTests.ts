@@ -1,0 +1,9 @@
+import { cleanup } from '@testing-library/react'
+import { afterEach } from 'vitest'
+
+// Globals are off, so Testing Library cannot register its own cleanup.
+// Clearing localStorage keeps each test independent of the previous one.
+afterEach(() => {
+  cleanup()
+  localStorage.clear()
+})
