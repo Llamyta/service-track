@@ -1,3 +1,4 @@
+import type { FormEvent } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 import { getEffectivePlan } from '../../domain/catalog.ts'
@@ -80,7 +81,16 @@ export function ServiceForm({ vehicle, editing, requestedTaskId, origin }: Servi
       isRequestedTaskInPlan && requestedTaskId ? [requestedTaskId] : [],
     ),
   })
-  const { handleSubmit, register, setError, formState } = form
+  const { handleSubmit, register, setError, clearErrors, formState } = form
+
+  // The domain validates everything again on each save, so earlier errors
+  // are cleared first. React Hook Form only clears the errors of fields with
+  // an input: without plan tasks there is no checkbox for `taskIds`, and its
+  // old error would otherwise block every later save.
+  function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
+    clearErrors()
+    return handleSubmit(handleSave)(event)
+  }
 
   function handleSave(fields: ServiceFormFields) {
     const values = toServiceFormValues(fields)
@@ -102,7 +112,7 @@ export function ServiceForm({ vehicle, editing, requestedTaskId, origin }: Servi
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={handleSubmit(handleSave)} noValidate className="flex flex-col gap-5">
+      <form onSubmit={handleFormSubmit} noValidate className="flex flex-col gap-5">
         {hasInvalidRequest && (
           <p className="rounded-control bg-primary-soft p-3 text-pretty">
             Esa tarea no está en el plan de este vehículo, así que no viene marcada.

@@ -5,6 +5,7 @@ import * as operations from '../domain/operations.ts'
 import type { OperationResult, UserData } from '../domain/types.ts'
 import { loadData, saveData } from '../storage/storage.ts'
 import type { SaveFailureReason } from '../storage/storage.ts'
+import { createId } from './createId.ts'
 import { StoreContext } from './StoreContext.ts'
 import type { ActionResult, StoreValue } from './StoreContext.ts'
 import { useToday } from './useToday.ts'
@@ -46,7 +47,7 @@ export function StoreProvider({ children }: StoreProviderProps) {
     saveError,
     dismissSaveError: () => setSaveError(undefined),
     addVehicle: (values) => {
-      const id = crypto.randomUUID()
+      const id = createId()
       return commit(operations.addVehicle(dataRef.current, { catalog, values, id, today }), id)
     },
     editVehicle: (vehicleId, values, disabledTaskIds) =>
@@ -59,7 +60,7 @@ export function StoreProvider({ children }: StoreProviderProps) {
     updateCurrentKm: (vehicleId, currentKm) =>
       commit(operations.updateCurrentKm(dataRef.current, { vehicleId, currentKm }), vehicleId),
     addService: (vehicleId, values) => {
-      const id = crypto.randomUUID()
+      const id = createId()
       return commit(
         operations.addService(dataRef.current, { catalog, vehicleId, values, id, today }),
         id,

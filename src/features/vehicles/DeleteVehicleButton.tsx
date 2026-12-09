@@ -12,13 +12,16 @@ export function DeleteVehicleButton({ vehicleId }: DeleteVehicleButtonProps) {
   const { deleteVehicle } = useStore()
   const navigate = useNavigate()
   const [isConfirming, setIsConfirming] = useState(false)
+  const [error, setError] = useState<string>()
 
   function handleConfirm() {
     const result = deleteVehicle(vehicleId)
     setIsConfirming(false)
     if (result.ok) {
       navigate('/')
+      return
     }
+    setError(result.errors.root ?? 'No se pudo eliminar el vehículo.')
   }
 
   return (
@@ -26,6 +29,11 @@ export function DeleteVehicleButton({ vehicleId }: DeleteVehicleButtonProps) {
       <Button variant="danger" onClick={() => setIsConfirming(true)}>
         Eliminar vehículo
       </Button>
+      {error && (
+        <p role="alert" className="font-medium text-danger">
+          {error}
+        </p>
+      )}
       <ConfirmDialog
         isOpen={isConfirming}
         title="¿Eliminar este vehículo?"
