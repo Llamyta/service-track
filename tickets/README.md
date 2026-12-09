@@ -1,0 +1,45 @@
+# Tickets
+
+Un archivo por ticket. El nombre del archivo empieza con el id del ticket.
+
+## Formato
+
+```markdown
+---
+id: SETUP-01
+title: Título corto del ticket
+assignee: Llamyta
+status: TODO
+---
+
+## Descripción
+
+Qué hay que hacer y por qué.
+
+## Tareas
+
+- [ ] ...
+
+## Criterios de aceptación
+
+- ...
+```
+
+| Campo | Descripción |
+| --- | --- |
+| `id` | Prefijo del grupo y número correlativo (`SETUP-01`, `SETUP-02`, ...) |
+| `title` | Título corto |
+| `assignee` | Usuario de GitHub asignado |
+| `status` | `TODO` (por defecto), `IN_PROGRESS` o `DONE` |
+
+## Flujo de trabajo
+
+- Cada ticket se hace en su propia rama, con el id en el nombre (por ejemplo, `setup-01-inicializar-proyecto`), según `CLAUDE.md` → Git y flujo de trabajo.
+- Al empezar un ticket, su `status` pasa a `IN_PROGRESS`; al terminarlo, a `DONE`, en el mismo commit que el trabajo.
+- La regla de que `typecheck`, `lint` y `test:run` deben pasar antes de cada commit aplica desde que existen esos comandos: `typecheck` y `lint` desde SETUP-02, y `test:run` desde SETUP-04.
+
+## Grupos
+
+| Prefijo | Grupo |
+| --- | --- |
+| `SETUP` | Configuración inicial del proyecto |
