@@ -2,7 +2,7 @@
 id: DEV-ST-08
 title: Leer y guardar los datos en el localStorage
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,13 +13,13 @@ Depende de: DEV-ST-06.
 
 ## Tareas
 
-- [ ] Escribir primero los tests con un `localStorage` simulado.
-- [ ] Crear `storage/storage.ts` con `loadData` y `saveData` sobre la clave `service-track:data`.
-- [ ] `loadData` valida con los esquemas de estructura de `domain/validation.ts`. Si no hay datos, devuelve un estado vacío.
-- [ ] Si los datos están corruptos, guarda el texto original en `service-track:data:corrupt`, registra una advertencia y devuelve un estado vacío (RNF-03).
-- [ ] `saveData` captura el error si no se puede escribir (cuota llena, modo privado) y lo informa sin perder el estado en memoria (RNF-08).
-- [ ] Crear `storage/migrations.ts`, que lleva los datos de versiones anteriores a la actual (por ahora, la versión 1).
-- [ ] Eliminar `src/example.test.ts`, que ya no hace falta porque `domain/` y `storage/` tienen tests reales.
+- [x] Escribir primero los tests con un `localStorage` simulado.
+- [x] Crear `storage/storage.ts` con `loadData` y `saveData` sobre la clave `service-track:data`.
+- [x] `loadData` valida con los esquemas de estructura de `domain/validation.ts`. Si no hay datos, devuelve un estado vacío.
+- [x] Si los datos están corruptos, guarda el texto original en `service-track:data:corrupt`, registra una advertencia y devuelve un estado vacío (RNF-03).
+- [x] `saveData` captura el error si no se puede escribir (cuota llena, modo privado) y lo informa sin perder el estado en memoria (RNF-08).
+- [x] Crear `storage/migrations.ts`, que lleva los datos de versiones anteriores a la actual (por ahora, la versión 1).
+- [x] Eliminar `src/example.test.ts`, que ya no hace falta porque `domain/` y `storage/` tienen tests reales.
 
 ## Criterios de aceptación
 
