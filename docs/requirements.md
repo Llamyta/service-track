@@ -68,7 +68,7 @@ El sistema tiene un solo tipo de usuario: el dueño de los vehículos. No hay lo
 
 ### Apariencia
 
-- **RF-24** El usuario puede cambiar entre el tema claro y el oscuro con un botón del encabezado, disponible en todas las vistas (en celular, dentro del menú). Por defecto, la app usa el tema claro, aunque el sistema operativo esté en oscuro; cuando el usuario elige el oscuro, la app lo recuerda en ese navegador. El cambio de tema no modifica ningún dato ni la información que se muestra: los estados mantienen su texto y su color (RNF-05), con el contraste AA en los dos temas.
+- **RF-24** El usuario puede cambiar entre el tema claro y el oscuro con un control del encabezado que muestra una luna y un sol, con el tema actual resaltado y el nombre del tema al que cambia ("Modo oscuro" o "Modo claro"), disponible en todas las vistas (en celular, dentro del menú). Por defecto, la app usa el tema claro, aunque el sistema operativo esté en oscuro; cuando el usuario elige el oscuro, la app lo recuerda en ese navegador. El cambio de tema no modifica ningún dato ni la información que se muestra: los estados mantienen su texto y su color (RNF-05), con el contraste AA en los dos temas.
 
 ## Reglas de negocio
 
