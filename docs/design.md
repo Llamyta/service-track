@@ -22,6 +22,8 @@ Dirección visual de ServiceTrack. Todo componente o vista nueva sigue este docu
 | `line` | `#E3E5EC` | Bordes de campos y separadores |
 | `primary` | `#4F46E5` | Acciones: botón principal, enlaces, pestaña activa, foco |
 | `primary-soft` | `#ECEBFD` | Fondos suaves: sticker de próximo servicio, opción seleccionada, fondo de íconos |
+| `danger` | `#B71C1C` | Mensajes de error de los formularios y acciones destructivas ("Eliminar") |
+| `danger-soft` | `#FDECEC` | Fondo de los avisos de error, como el de "No se pudo guardar" |
 
 ### Estados
 
@@ -37,6 +39,7 @@ Los tonos vienen de `docs/requirements.md` → Estados de las notificaciones (ro
 
 - El amarillo puro no se lee como texto, así que "Próximo" usa un amarillo oscuro para el texto y además `status-upcoming-accent` (`#E0B000`) para la barra lateral de la tarea.
 - Todas las combinaciones de texto sobre su fondo suave, sobre blanco y sobre el fondo de la app cumplen el contraste AA (4,5:1). El blanco sobre `primary` también (6,3:1).
+- `danger` tiene el mismo tono que "Vencido", pero es otro token: los errores y las acciones destructivas no son un estado, así que no usan los colores de estado.
 - Los colores de estado se usan solo para estados, siempre acompañados de su texto ("Vencido", "Urgente", "Próximo", "Al día", "Sin registro"), como pide RNF-05. En el código salen de un único mapeo en `shared/ui`.
 
 ## Tipografía
