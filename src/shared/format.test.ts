@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatBs, formatDate, formatKm } from './format.ts'
+import { formatBs, formatDate, formatKm, parseWholeNumber } from './format.ts'
 
 describe('formatKm', () => {
   it('shows 45000 as "45.000 km"', () => {
@@ -35,5 +35,20 @@ describe('formatDate', () => {
   it('keeps the same day in any time zone', () => {
     // new Date('2026-10-15') would be read as UTC and show the 14th in Bolivia.
     expect(formatDate('2026-10-15')).toBe('15/10/2026')
+  })
+})
+
+describe('parseWholeNumber', () => {
+  it('reads a number typed with or without thousands separators', () => {
+    expect(parseWholeNumber('44600')).toBe(44600)
+    expect(parseWholeNumber('44.600')).toBe(44600)
+    expect(parseWholeNumber(' 44 600 ')).toBe(44600)
+  })
+
+  it('gives NaN for an empty field or text that is not a whole number, so validation flags it', () => {
+    expect(parseWholeNumber('')).toBeNaN()
+    expect(parseWholeNumber('abc')).toBeNaN()
+    expect(parseWholeNumber('10,5')).toBeNaN()
+    expect(parseWholeNumber('-5')).toBeNaN()
   })
 })
