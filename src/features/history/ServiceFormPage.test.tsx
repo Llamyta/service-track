@@ -33,8 +33,12 @@ const lastOilChange: ServiceRecord = {
   customTasks: [],
 }
 
-function renderForm(path: string, services: ServiceRecord[] = [lastOilChange]) {
-  const data: UserData = { version: 1, vehicles: [hilux], services }
+function renderForm(
+  path: string,
+  services: ServiceRecord[] = [lastOilChange],
+  vehicle: Vehicle = hilux,
+) {
+  const data: UserData = { version: 1, vehicles: [vehicle], services }
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
   const router = createMemoryRouter(
     [
@@ -167,6 +171,35 @@ describe('record a service', () => {
     expect(screen.getByText('Ingresa el taller')).toBeTruthy()
     expect(screen.getByText(/Elige al menos una tarea/)).toBeTruthy()
     expect(stored().services).toHaveLength(1)
+  })
+
+  it('saves an "Otro" task after a failed try when every plan task is turned off', async () => {
+    const allTaskIds = [
+      'oil',
+      'tireRotation',
+      'engineAirFilter',
+      'cabinAirFilter',
+      'brakeFluid',
+      'coolant',
+      'sparkPlugs',
+      'timingBelt',
+      'batteryCheck',
+    ]
+    renderForm('/vehicles/hilux/services/new', [], { ...hilux, disabledTaskIds: allTaskIds })
+
+    fill('Costo total (Bs)', '120')
+    fill('Taller', 'Llantería Central')
+    save()
+    expect(await screen.findByText(/Elige al menos una tarea/)).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Agregar otro mantenimiento' }))
+    fill('Otro mantenimiento', 'Cambio de una llanta')
+    save()
+
+    expect(await screen.findByRole('heading', { name: 'Mantenimientos' })).toBeTruthy()
+    expect(stored().services).toContainEqual(
+      expect.objectContaining({ taskIds: [], customTasks: ['Cambio de una llanta'] }),
+    )
   })
 
   it('warns about a km lower than an earlier record, and still saves', async () => {
