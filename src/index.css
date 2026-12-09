@@ -52,4 +52,18 @@
       translate: 100% 0;
     }
   }
+
+  /* A task that was just recorded, when the detail shows it again (docs/design.md → Movimiento) */
+  --animate-task-updated: task-updated 1.2s ease-out;
+
+  @keyframes task-updated {
+    from {
+      outline: 3px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+    to {
+      outline: 3px solid transparent;
+      outline-offset: 2px;
+    }
+  }
 }
