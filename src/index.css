@@ -9,27 +9,27 @@
  * Tema oscuro). light-dark() picks one from `color-scheme`, set below.
  */
 @theme {
-  --color-ink: light-dark(#1f2430, #eeeffa);
-  --color-muted: light-dark(#646a7a, #a9adcb);
-  --color-background: light-dark(#f4f5f9, #161833);
-  --color-surface: light-dark(#ffffff, #20234a);
-  --color-line: light-dark(#e3e5ec, #363a66);
-  --color-primary: light-dark(#4f46e5, #a8a2ff);
-  --color-primary-soft: light-dark(#ecebfd, #2e2c66);
-  --color-danger: light-dark(#b71c1c, #ff9a9a);
-  --color-danger-soft: light-dark(#fdecec, #4a2230);
+  --color-ink: light-dark(#1f2430, #f1f1f4);
+  --color-muted: light-dark(#646a7a, #a1a1ac);
+  --color-background: light-dark(#f4f5f9, #18181d);
+  --color-surface: light-dark(#ffffff, #23232a);
+  --color-line: light-dark(#e3e5ec, #34343d);
+  --color-primary: light-dark(#4f46e5, #a88bff);
+  --color-primary-soft: light-dark(#ecebfd, #2f2945);
+  --color-danger: light-dark(#b71c1c, #ff8f8f);
+  --color-danger-soft: light-dark(#fdecec, #3d2328);
 
-  --color-status-overdue: light-dark(#b71c1c, #ff9a9a);
-  --color-status-overdue-soft: light-dark(#fdecec, #4a2230);
-  --color-status-urgent: light-dark(#a84b05, #ffb870);
-  --color-status-urgent-soft: light-dark(#fef1e2, #47301c);
-  --color-status-upcoming: light-dark(#7a5c00, #f2d266);
-  --color-status-upcoming-soft: light-dark(#fdf6d8, #403818);
+  --color-status-overdue: light-dark(#b71c1c, #ff8f8f);
+  --color-status-overdue-soft: light-dark(#fdecec, #3d2328);
+  --color-status-urgent: light-dark(#a84b05, #ffb36b);
+  --color-status-urgent-soft: light-dark(#fef1e2, #3b2d1e);
+  --color-status-upcoming: light-dark(#7a5c00, #f0cf5e);
+  --color-status-upcoming-soft: light-dark(#fdf6d8, #37321c);
   --color-status-upcoming-accent: #e0b000;
-  --color-status-done: light-dark(#2e7d32, #8fd694);
-  --color-status-done-soft: light-dark(#e8f5e9, #1f3d2a);
-  --color-status-none: light-dark(#596570, #b4bcc8);
-  --color-status-none-soft: light-dark(#eef0f3, #2c3048);
+  --color-status-done: light-dark(#2e7d32, #86d48c);
+  --color-status-done-soft: light-dark(#e8f5e9, #1e3324);
+  --color-status-none: light-dark(#596570, #b0b4be);
+  --color-status-none-soft: light-dark(#eef0f3, #2c2d35);
 
   --radius-card: 16px;
   --radius-control: 12px;

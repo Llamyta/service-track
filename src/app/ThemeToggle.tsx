@@ -1,34 +1,68 @@
+import type { ReactNode } from 'react'
 import { useTheme } from '../state/index.ts'
 import { MoonIcon, SunIcon } from '../shared/ui/index.ts'
 
 type ThemeToggleProps = {
-  /** The mobile menu shows the text; the header row shows only the icon. */
+  /** The mobile menu shows the text in a full row; the header row shows only the control. */
   hasVisibleLabel?: boolean
 }
-
-const LABEL = 'Modo oscuro'
 
 const focusClasses =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
-// A toggle button with a fixed name and aria-pressed, so screen readers say
-// "Modo oscuro" and whether it is on (RF-24, docs/design.md → Layout). The
-// icon shows the theme the button switches to.
+type ThemeSegmentProps = {
+  isActive: boolean
+  children: ReactNode
+}
+
+function ThemeSegment({ isActive, children }: ThemeSegmentProps) {
+  return (
+    <span
+      className={`inline-flex size-7 items-center justify-center rounded-full transition-colors motion-reduce:transition-none ${isActive ? 'bg-primary text-surface' : 'text-muted'}`}
+    >
+      {children}
+    </span>
+  )
+}
+
+type ThemePillProps = {
+  isDark: boolean
+}
+
+// The moon and the sun side by side; the current theme is the highlighted one.
+function ThemePill({ isDark }: ThemePillProps) {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-background p-0.5 ring-1 ring-line"
+    >
+      <ThemeSegment isActive={isDark}>
+        <MoonIcon className="size-4" />
+      </ThemeSegment>
+      <ThemeSegment isActive={!isDark}>
+        <SunIcon className="size-4" />
+      </ThemeSegment>
+    </span>
+  )
+}
+
+// The pill shows the current theme; the text names the one the button
+// switches to ("Modo claro" in the dark theme, "Modo oscuro" in the light
+// one), so the button always says what it does (RF-24, docs/design.md → Layout).
 export function ThemeToggle({ hasVisibleLabel = false }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme()
   const isDark = theme === 'dark'
-  const icon = isDark ? <SunIcon className="size-5" /> : <MoonIcon className="size-5" />
+  const label = isDark ? 'Modo claro' : 'Modo oscuro'
 
   if (hasVisibleLabel) {
     return (
       <button
         type="button"
         onClick={toggleTheme}
-        aria-pressed={isDark}
         className={`flex min-h-11 w-full items-center gap-2 rounded-control px-3 font-medium text-muted hover:text-ink ${focusClasses}`}
       >
-        {icon}
-        <span>{LABEL}</span>
+        <span className="flex-1 text-left">{label}</span>
+        <ThemePill isDark={isDark} />
       </button>
     )
   }
@@ -37,11 +71,10 @@ export function ThemeToggle({ hasVisibleLabel = false }: ThemeToggleProps) {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-pressed={isDark}
-      className={`inline-flex size-11 items-center justify-center rounded-control text-muted hover:bg-primary-soft hover:text-ink ${focusClasses}`}
+      className={`inline-flex min-h-11 items-center rounded-control px-1.5 ${focusClasses}`}
     >
-      {icon}
-      <span className="sr-only">{LABEL}</span>
+      <ThemePill isDark={isDark} />
+      <span className="sr-only">{label}</span>
     </button>
   )
 }

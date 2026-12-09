@@ -13,13 +13,12 @@ function renderApp() {
   )
 }
 
-// The header button; the mobile menu has its own, inside the drawer.
+// The header button; the mobile menu has its own, inside the drawer. Its
+// name is the theme it switches to.
 function headerToggle(): HTMLElement {
-  return within(screen.getByRole('banner')).getAllByRole('button', { name: 'Modo oscuro' })[0]
-}
-
-function isPressed(button: HTMLElement): boolean {
-  return button.getAttribute('aria-pressed') === 'true'
+  return within(screen.getByRole('banner')).getAllByRole('button', {
+    name: /^Modo (oscuro|claro)$/,
+  })[0]
 }
 
 afterEach(() => {
@@ -28,14 +27,14 @@ afterEach(() => {
 })
 
 describe('theme toggle', () => {
-  it('starts with the light theme and switches to dark', () => {
+  it('starts light and offers the dark theme, then offers the light one', () => {
     renderApp()
-    expect(isPressed(headerToggle())).toBe(false)
+    expect(headerToggle().textContent).toBe('Modo oscuro')
     expect(document.documentElement.dataset.theme).toBe('light')
 
     fireEvent.click(headerToggle())
 
-    expect(isPressed(headerToggle())).toBe(true)
+    expect(headerToggle().textContent).toBe('Modo claro')
     expect(document.documentElement.dataset.theme).toBe('dark')
   })
 
@@ -46,7 +45,7 @@ describe('theme toggle', () => {
 
     renderApp()
 
-    expect(isPressed(headerToggle())).toBe(true)
+    expect(headerToggle().textContent).toBe('Modo claro')
     expect(document.documentElement.dataset.theme).toBe('dark')
   })
 
@@ -59,7 +58,7 @@ describe('theme toggle', () => {
     )
     renderApp()
 
-    expect(isPressed(headerToggle())).toBe(false)
+    expect(headerToggle().textContent).toBe('Modo oscuro')
     expect(document.documentElement.dataset.theme).toBe('light')
   })
 
@@ -69,7 +68,7 @@ describe('theme toggle', () => {
 
     fireEvent.click(headerToggle())
 
-    expect(isPressed(headerToggle())).toBe(false)
+    expect(headerToggle().textContent).toBe('Modo oscuro')
     expect(document.documentElement.dataset.theme).toBe('light')
   })
 
@@ -80,7 +79,7 @@ describe('theme toggle', () => {
     const drawer = screen.getByRole('dialog', { name: 'Menú' })
     fireEvent.click(within(drawer).getByRole('button', { name: 'Modo oscuro' }))
 
-    expect(within(drawer).getByText('Modo oscuro')).toBeTruthy()
-    expect(isPressed(headerToggle())).toBe(true)
+    expect(within(drawer).getByText('Modo claro')).toBeTruthy()
+    expect(document.documentElement.dataset.theme).toBe('dark')
   })
 })

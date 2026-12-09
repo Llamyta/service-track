@@ -45,7 +45,7 @@ src/
 │   ├── routes.tsx          definición de rutas
 │   ├── Layout.tsx          header con navegación y contador de notificaciones
 │   ├── ErrorBoundary.tsx   captura errores de render y muestra una pantalla de respaldo
-│   ├── ThemeToggle.tsx     botón de tema claro / oscuro del encabezado y del menú (RF-24)
+│   ├── ThemeToggle.tsx     control de tema (luna y sol) del encabezado y del menú (RF-24)
 │   ├── NotFoundPage.tsx    página para rutas que no existen
 │   └── providers.tsx       monta el Router y el StoreProvider
 ├── data/
