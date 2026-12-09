@@ -34,7 +34,7 @@ Qué hay que hacer y por qué.
 
 ## Flujo de trabajo
 
-- Cada ticket se hace en su propia rama, con el id en el nombre (por ejemplo, `setup-01-inicializar-proyecto`), según `CLAUDE.md` → Git y flujo de trabajo.
+- Cada ticket se hace en su propia rama, cuyo nombre es solo el id del ticket, tal como aparece en el campo `id` (por ejemplo, `SETUP-02`), según `CLAUDE.md` → Git y flujo de trabajo.
 - Al empezar un ticket, su `status` pasa a `IN_PROGRESS`; al terminarlo, a `DONE`, en el mismo commit que el trabajo.
 - La regla de que `typecheck`, `lint` y `test:run` deben pasar antes de cada commit aplica desde que existen esos comandos: `typecheck` y `lint` desde SETUP-02, y `test:run` desde SETUP-04.
 

@@ -35,9 +35,10 @@ If something in the ticket is unclear, or contradicts the docs, ask before writi
 ## 3. Prepare the branch
 
 1. Run `git status`. If there are uncommitted changes that don't belong to this ticket, stop and ask what to do with them; never discard them.
-2. If a branch for this ticket already exists (`git branch --list '<id-lowercase>-*'`), switch to it and continue from where it was left.
-3. Otherwise update `main` (`git switch main && git pull`) and create the branch named as `tickets/README.md` describes: the lowercase id plus a short slug of the title, for example `setup-01-inicializar-proyecto`.
-4. Set the ticket's `status` to `IN_PROGRESS`. This change goes into the final commit together with the work, as `tickets/README.md` says.
+2. The branch name is the ticket id and nothing else, written exactly as in the ticket's `id` field (for example `SETUP-01`), as `tickets/README.md` describes.
+3. If that branch already exists (`git branch --list '<ID>'`), switch to it and continue from where it was left.
+4. Otherwise update `main` (`git switch main && git pull`) and create it: `git switch -c <ID>`.
+5. Set the ticket's `status` to `IN_PROGRESS`. This change goes into the final commit together with the work, as `tickets/README.md` says.
 
 ## 4. Plan
 
@@ -88,9 +89,17 @@ Stop here and show the user, in their language:
 - **Checks:** each command from step 7 and its result. Mention any command that doesn't exist yet.
 - **Open points:** questions, deviations, or things noticed outside the ticket's scope.
 
-End by asking explicitly whether they approve the changes to commit, push and open the PR.
+Then ask for approval with the `AskUserQuestion` tool, so the user answers in a prompt instead of having to type it. Write the report first, as normal text, and only then call the tool, because the dialog may cover what was written before it. Make the question self-contained, in the user's language, naming the ticket, for example:
 
-Then wait. Don't commit, push or open a PR until the user approves in their reply; a missing answer is not approval. If they ask for changes, apply them, go through steps 6 to 8 again, and ask again.
+- **Question:** "¿Apruebas los cambios de SETUP-01 para hacer commit, push y abrir el PR?"
+- **Header:** "Aprobación"
+- **Options:**
+  1. "Aprobar" - "Hago el commit, el push y abro el PR."
+  2. "Pedir cambios" - "No hago commit. Dime qué cambiar (puedes escribirlo en 'Other')."
+
+If `AskUserQuestion` is not available, ask the same question in plain text.
+
+Then wait. Don't commit, push or open a PR unless the user chose "Aprobar" or clearly approved in their reply; a missing or ambiguous answer is not approval. If they ask for changes, apply them, go through steps 6 to 8 again, and ask again with the same prompt.
 
 ## 9. After approval: commit, push and PR
 
