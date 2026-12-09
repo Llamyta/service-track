@@ -2,7 +2,7 @@
 id: DEV-ST-13
 title: Editar y eliminar un vehículo
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,12 +13,12 @@ Depende de: DEV-ST-12.
 
 ## Tareas
 
-- [ ] Reutilizar `VehicleFormPage` en modo edición con los datos del vehículo.
-- [ ] Agregar el campo "Km al registrar en la app", editable solo si el vehículo no tiene registros y nunca mayor que el km actual (RF-04).
-- [ ] Agregar la lista de tareas del plan para activarlas o desactivarlas (RF-23).
-- [ ] Si el modelo ya no existe, mostrar "Modelo no disponible" y permitir elegir otro.
-- [ ] Agregar "Eliminar vehículo" con confirmación, que borra también su historial, y vuelve a Mis vehículos.
-- [ ] Si el id de la URL no existe, mostrar un mensaje con un enlace a Mis vehículos.
+- [x] Reutilizar `VehicleFormPage` en modo edición con los datos del vehículo.
+- [x] Agregar el campo "Km al registrar en la app", editable solo si el vehículo no tiene registros y nunca mayor que el km actual (RF-04).
+- [x] Agregar la lista de tareas del plan para activarlas o desactivarlas (RF-23).
+- [x] Si el modelo ya no existe, mostrar "Modelo no disponible" y permitir elegir otro.
+- [x] Agregar "Eliminar vehículo" con confirmación, que borra también su historial, y vuelve a Mis vehículos.
+- [x] Si el id de la URL no existe, mostrar un mensaje con un enlace a Mis vehículos.
 
 ## Criterios de aceptación
 

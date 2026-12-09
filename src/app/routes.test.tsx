@@ -6,6 +6,40 @@ import { Layout } from './Layout.tsx'
 import { StoreProvider } from '../state/index.ts'
 import { routes } from './routes.tsx'
 
+// A vehicle and a record, so the screens that show them find their data.
+function storeSampleData() {
+  localStorage.setItem(
+    'service-track:data',
+    JSON.stringify({
+      version: 1,
+      vehicles: [
+        {
+          id: 'v1',
+          brandId: 'toyota',
+          modelId: 'hilux',
+          year: 2020,
+          initialKm: 40000,
+          currentKm: 44600,
+          createdAt: '2026-01-10',
+          disabledTaskIds: [],
+        },
+      ],
+      services: [
+        {
+          id: 's1',
+          vehicleId: 'v1',
+          date: '2026-10-15',
+          km: 42000,
+          costCents: 65000,
+          workshop: 'Taller Rodríguez',
+          taskIds: ['oil'],
+          customTasks: [],
+        },
+      ],
+    }),
+  )
+}
+
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   render(
@@ -30,6 +64,7 @@ describe('app routes', () => {
     ['/vehicles/v1/services/s1/edit', 'Editar mantenimiento'],
     ['/notifications', 'Notificaciones'],
   ])('shows the header and the title at %s', (path, title) => {
+    storeSampleData()
     renderAt(path)
 
     expect(screen.getByRole('navigation', { name: 'Principal' })).toBeTruthy()

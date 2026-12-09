@@ -35,3 +35,21 @@ export function toVehicleFormValues(fields: VehicleFormFields): VehicleFormValue
 export function isVehicleField(field: string): field is keyof VehicleFormFields {
   return Object.hasOwn(EMPTY_VEHICLE_FIELDS, field)
 }
+
+/** The edit form adds the km at registration and the plan tasks kept active. */
+export type EditVehicleFormFields = VehicleFormFields & {
+  /** Absent while the input is disabled: the vehicle already has records. */
+  initialKm?: string
+  activeTaskIds: string[]
+}
+
+export function toEditVehicleFormValues(fields: EditVehicleFormFields): VehicleFormValues {
+  return {
+    ...toVehicleFormValues(fields),
+    initialKm: fields.initialKm === undefined ? undefined : parseWholeNumber(fields.initialKm),
+  }
+}
+
+export function isEditVehicleField(field: string): field is keyof EditVehicleFormFields {
+  return isVehicleField(field) || field === 'initialKm'
+}
