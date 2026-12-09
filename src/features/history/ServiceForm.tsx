@@ -1,8 +1,9 @@
 import { FormProvider, useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 import { getEffectivePlan } from '../../domain/catalog.ts'
-import type { Vehicle } from '../../domain/types.ts'
+import type { ServiceRecord, Vehicle } from '../../domain/types.ts'
 import { useStore } from '../../state/index.ts'
+import { formatAmount } from '../../shared/format.ts'
 import type { NavigationNotice } from '../../shared/navigationNotice.ts'
 import {
   FormActions,
@@ -15,41 +16,79 @@ import { ServiceTaskPicker } from './ServiceTaskPicker.tsx'
 import { toServiceFieldPath, toServiceFormValues } from './serviceFormFields.ts'
 import type { ServiceFormFields } from './serviceFormFields.ts'
 
-type AddServiceFormProps = {
+type ServiceFormProps = {
   vehicle: Vehicle
+  /** The record being edited; absent when recording a new visit. */
+  editing?: ServiceRecord
   /** The `?task=` of the link; ignored, with a note, if it is not in the plan. */
-  requestedTaskId: string | null
+  requestedTaskId?: string | null
   /** Where saving and cancelling go back to. */
   origin: string
 }
 
-/** Record a visit to the workshop (RF-10 to RF-12, RF-17). */
-export function AddServiceForm({ vehicle, requestedTaskId, origin }: AddServiceFormProps) {
-  const { catalog, today, addService } = useStore()
+function getDefaultFields(
+  vehicle: Vehicle,
+  today: string,
+  editing: ServiceRecord | undefined,
+  markedTaskIds: string[],
+): ServiceFormFields {
+  if (editing) {
+    return {
+      date: editing.date,
+      km: String(editing.km),
+      // Stored in cents, shown in bolivianos.
+      cost: formatAmount(editing.costCents),
+      workshop: editing.workshop,
+      taskIds: editing.taskIds,
+      customTasks: editing.customTasks.map((name) => ({ name })),
+      notes: editing.notes ?? '',
+    }
+  }
+  // Today and the current km by default; both can be changed (RF-11).
+  return {
+    date: today,
+    km: String(vehicle.currentKm),
+    cost: '',
+    workshop: '',
+    taskIds: markedTaskIds,
+    customTasks: [],
+    notes: '',
+  }
+}
+
+/** Record a visit to the workshop (RF-10 to RF-12, RF-17), or edit one (RF-16). */
+export function ServiceForm({ vehicle, editing, requestedTaskId, origin }: ServiceFormProps) {
+  const { catalog, today, addService, editService } = useStore()
   const navigate = useNavigate()
-  const plan = getEffectivePlan(catalog, vehicle)
-  const isRequestedTaskInPlan = plan.some((item) => item.task === requestedTaskId)
+  const planTaskIds = getEffectivePlan(catalog, vehicle).map((item) => item.task)
+  // An edited record keeps the tasks it already had, even if they left the
+  // plan; no other task outside the plan can be added.
+  const taskIds = [
+    ...planTaskIds,
+    ...(editing?.taskIds.filter((taskId) => !planTaskIds.includes(taskId)) ?? []),
+  ]
+  const isRequestedTaskInPlan =
+    requestedTaskId !== undefined && requestedTaskId !== null && planTaskIds.includes(requestedTaskId)
+  const hasInvalidRequest = !editing && Boolean(requestedTaskId) && !isRequestedTaskInPlan
 
   const form = useForm<ServiceFormFields>({
-    // Today and the current km by default; both can be changed (RF-11).
-    defaultValues: {
-      date: today,
-      km: String(vehicle.currentKm),
-      cost: '',
-      workshop: '',
-      taskIds: requestedTaskId && isRequestedTaskInPlan ? [requestedTaskId] : [],
-      customTasks: [],
-      notes: '',
-    },
+    defaultValues: getDefaultFields(
+      vehicle,
+      today,
+      editing,
+      isRequestedTaskInPlan && requestedTaskId ? [requestedTaskId] : [],
+    ),
   })
   const { handleSubmit, register, setError, formState } = form
 
   function handleSave(fields: ServiceFormFields) {
     const values = toServiceFormValues(fields)
-    const result = addService(vehicle.id, values)
+    const result = editing
+      ? editService(editing.id, values)
+      : addService(vehicle.id, values)
     if (result.ok) {
       const state: NavigationNotice = {
-        notice: 'Mantenimiento registrado',
+        notice: editing ? 'Mantenimiento actualizado' : 'Mantenimiento registrado',
         updatedTaskIds: values.taskIds,
       }
       navigate(origin, { state })
@@ -63,7 +102,7 @@ export function AddServiceForm({ vehicle, requestedTaskId, origin }: AddServiceF
   return (
     <FormProvider {...form}>
       <form onSubmit={handleSubmit(handleSave)} noValidate className="flex flex-col gap-5">
-        {requestedTaskId && !isRequestedTaskInPlan && (
+        {hasInvalidRequest && (
           <p className="rounded-control bg-primary-soft p-3 text-pretty">
             Esa tarea no está en el plan de este vehículo, así que no viene marcada.
           </p>
@@ -82,7 +121,7 @@ export function AddServiceForm({ vehicle, requestedTaskId, origin }: AddServiceF
           error={formState.errors.km?.message}
           {...register('km')}
         />
-        <KmWarning vehicleId={vehicle.id} />
+        <KmWarning vehicleId={vehicle.id} editingId={editing?.id} />
         <TextField
           label="Costo total (Bs)"
           inputMode="decimal"
@@ -98,7 +137,7 @@ export function AddServiceForm({ vehicle, requestedTaskId, origin }: AddServiceF
           error={formState.errors.workshop?.message}
           {...register('workshop')}
         />
-        <ServiceTaskPicker catalog={catalog} plan={plan} />
+        <ServiceTaskPicker catalog={catalog} taskIds={taskIds} />
         <TextAreaField
           label="Notas"
           hint="Opcional. Por ejemplo, el aceite que usaron."

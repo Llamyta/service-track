@@ -27,9 +27,14 @@ export function formatKm(km: number): string {
   return `${integerFormat.format(km)} km`
 }
 
+/** An amount stored in cents, as bolivianos without the symbol: 35000 → "350,00". */
+export function formatAmount(cents: number): string {
+  return amountFormat.format(cents / CENTS_PER_BOLIVIANO)
+}
+
 /** An amount stored in cents, shown in bolivianos: 35000 → "Bs 350,00". */
 export function formatBs(cents: number): string {
-  return `Bs ${amountFormat.format(cents / CENTS_PER_BOLIVIANO)}`
+  return `Bs ${formatAmount(cents)}`
 }
 
 /** A `YYYY-MM-DD` calendar date, read as a local date (never as UTC). */

@@ -2,7 +2,7 @@
 id: DEV-ST-17
 title: Editar y eliminar registros del historial
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,10 +13,10 @@ Depende de: DEV-ST-16.
 
 ## Tareas
 
-- [ ] Reutilizar `ServiceFormPage` en modo edición con los datos del registro; el costo guardado en centavos se muestra en Bs.
-- [ ] Al editar, conservar las tareas que el registro ya tenía aunque hayan salido del plan; no permitir agregar tareas que no están en el plan.
-- [ ] Agregar "Editar" y "Eliminar" en cada registro del historial; eliminar pide confirmación.
-- [ ] Si el id del registro no existe, mostrar un mensaje con un enlace al historial.
+- [x] Reutilizar `ServiceFormPage` en modo edición con los datos del registro; el costo guardado en centavos se muestra en Bs.
+- [x] Al editar, conservar las tareas que el registro ya tenía aunque hayan salido del plan; no permitir agregar tareas que no están en el plan.
+- [x] Agregar "Editar" y "Eliminar" en cada registro del historial; eliminar pide confirmación.
+- [x] Si el id del registro no existe, mostrar un mensaje con un enlace al historial.
 
 ## Criterios de aceptación
 
