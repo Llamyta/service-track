@@ -27,9 +27,9 @@ Qué hay que hacer y por qué.
 
 | Campo | Descripción |
 | --- | --- |
-| `id` | Prefijo del grupo y número correlativo (`SETUP-01`, `SETUP-02`, ...) |
+| `id` | Prefijo del grupo y número correlativo de dos dígitos (`SETUP-01`, `DEV-ST-01`, ...) |
 | `title` | Título corto |
-| `assignee` | Usuario de GitHub asignado |
+| `assignee` | Usuario de GitHub asignado, o `-` si no tiene |
 | `status` | `TODO` (por defecto), `IN_PROGRESS` o `DONE` |
 
 ## Flujo de trabajo
@@ -43,3 +43,4 @@ Qué hay que hacer y por qué.
 | Prefijo | Grupo |
 | --- | --- |
 | `SETUP` | Configuración inicial del proyecto |
+| `DEV-ST` | Desarrollo de la app: dominio, datos, estado y pantallas |
