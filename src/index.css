@@ -31,4 +31,11 @@
 
   /* ink (#1F2430) at 6 % opacity */
   --shadow-card: 0 1px 3px rgb(31 36 48 / 0.06);
+
+  /* Vehicle name and page titles (docs/design.md → Tipografía) */
+  --text-display: 28px;
+  --text-display--line-height: 1.2;
+
+  /* Max content width on wide screens (docs/design.md → Layout) */
+  --container-content: 1040px;
 }
