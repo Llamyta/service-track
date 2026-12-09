@@ -51,7 +51,15 @@ Work through the ticket's tasks in order and tick each checkbox (`- [x]`) in the
 - For logic in `domain/`, write the tests first from the examples in `docs/requirements.md`, then the implementation. This is how `CLAUDE.md` wants domain code built, and it catches misreadings of the rules early.
 - Add only the dependencies the ticket or `CLAUDE.md` → Stack allows. For anything else, ask first and explain why it's needed.
 - Stay inside the ticket's scope. If you notice something else worth fixing, mention it in the report instead of doing it, so the PR stays reviewable.
-- Never edit `docs/requirements.md` unless the user asks.
+- Never edit `docs/requirements.md` unless the user or the ticket asks. If the change needs a requirement that isn't there, ask before writing it.
+- Keep the documentation in sync. Whenever the change makes a doc stale, update it in the same branch, and before the code when it changes how the app behaves (`CLAUDE.md` → Git y flujo de trabajo). A ticket that doesn't list doc tasks still needs this. Check at least:
+  - `docs/architecture.md`: new or moved files in the folder tree, layers, routes, data flow.
+  - `docs/data-model.md`: types, fields, `localStorage` keys, validations.
+  - `docs/design.md`: tokens, layout, components, copy and motion rules.
+  - `README.md`: features, commands, requirements, setup and deployment.
+  - `docs/testing.md`: test steps or results that the change affects.
+  - `CLAUDE.md`: the folder structure, commands or stack, if they changed.
+  - The ticket itself, and any other open ticket that the change affects.
 
 ## 6. Review against the project patterns
 
@@ -61,6 +69,7 @@ Before running any tool, review your own diff (`git diff main...HEAD` plus uncom
 - For interface work, `docs/design.md`: colors only from the tokens, status always with its text, layout, copy, and the "Qué evitar" list.
 - Every subsection of Convenciones and the sections Tests, Qué no hacer and Git.
 - The ticket's acceptance criteria, one by one.
+- The docs from step 5: search them for the names, files, texts and rules your change touched (`grep -rn` over `docs/`, `README.md` and `CLAUDE.md`), and fix anything that no longer matches the code.
 
 Fix every violation you find. Keep a short list of what you checked and what you fixed; it goes into the report. If following a rule is impossible or would make the code worse, don't silently break it: leave it, and explain why in the report so the user can decide.
 
@@ -84,6 +93,7 @@ Stop here and show the user, in their language:
 
 - **Summary:** what was implemented, in a few sentences.
 - **Files:** created, changed and deleted.
+- **Docs:** which docs you updated and why, or why none needed changes.
 - **Acceptance criteria:** each criterion from the ticket with ✅ or ❌ and a one-line note.
 - **Pattern review:** what you checked in step 6 and anything you fixed or left on purpose.
 - **Checks:** each command from step 7 and its result. Mention any command that doesn't exist yet.
@@ -117,6 +127,9 @@ Then wait. Don't commit, push or open a PR unless the user chose "Aprobar" or cl
 
      ## Changes
      - Main changes, grouped by area.
+
+     ## Docs
+     - Docs updated in this PR, or "No docs needed changes" and why.
 
      ## Acceptance criteria
      - [x] Each criterion from the ticket.
