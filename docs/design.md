@@ -74,7 +74,7 @@ Es una app web: en pantallas anchas el contenido no se estira.
 
 - Contenido centrado con un ancho máximo de 1040 px.
 - "Mis vehículos" y "Notificaciones" muestran sus tarjetas en una grilla de 2 o 3 columnas.
-- En el detalle del vehículo, el encabezado y el sticker van en una columna a la izquierda, y la lista de tareas a la derecha.
+- En el detalle del vehículo, el encabezado y el sticker van en una columna a la izquierda, y la lista de tareas a la derecha. La columna izquierda queda fija (sticky) al bajar por la lista, así el vehículo, el sticker y sus acciones siguen a la vista. Solo se fija si entra entera en la pantalla; en pantallas bajas se desplaza con el resto.
 - Los formularios mantienen un ancho de lectura cómodo (unos 560 px) en lugar de ocupar todo el ancho.
 - Áreas táctiles de al menos 44×44 px y foco visible en `primary`.
 
