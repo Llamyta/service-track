@@ -9,6 +9,8 @@ import type { NavigationNotice } from '../../shared/navigationNotice.ts'
 import {
   FormActions,
   TextAreaField,
+  formFullRowClasses,
+  formGridClasses,
   TextField,
   secondaryButtonClasses,
 } from '../../shared/ui/index.ts'
@@ -112,9 +114,9 @@ export function ServiceForm({ vehicle, editing, requestedTaskId, origin }: Servi
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={handleFormSubmit} noValidate className="flex flex-col gap-5">
+      <form onSubmit={handleFormSubmit} noValidate className={formGridClasses}>
         {hasInvalidRequest && (
-          <p className="rounded-control bg-primary-soft p-3 text-pretty">
+          <p className={`rounded-control bg-primary-soft p-3 text-pretty ${formFullRowClasses}`}>
             Esa tarea no está en el plan de este vehículo, así que no viene marcada.
           </p>
         )}
@@ -146,6 +148,7 @@ export function ServiceForm({ vehicle, editing, requestedTaskId, origin }: Servi
         <ServiceTaskPicker catalog={catalog} taskIds={taskIds} />
         <TextAreaField
           label="Notas"
+          className={formFullRowClasses}
           hint="Opcional. Por ejemplo, el aceite que usaron."
           error={formState.errors.notes?.message}
           {...register('notes')}
