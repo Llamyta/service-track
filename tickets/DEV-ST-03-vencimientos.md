@@ -2,7 +2,7 @@
 id: DEV-ST-03
 title: Calcular los vencimientos de cada tarea
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,13 +13,13 @@ Depende de: DEV-ST-02.
 
 ## Tareas
 
-- [ ] Instalar date-fns (está en el stack).
-- [ ] Escribir primero los tests a partir de los ejemplos de `docs/requirements.md`, con fechas fijas.
-- [ ] Crear `domain/dueDates.ts` con una función que encuentre el último registro de una tarea: el de fecha más reciente que la incluye y, si hay empate, el de mayor km (RF-07). Los registros de tipo "Otro" no cuentan.
-- [ ] Calcular `dueKm`: km del último registro más `everyKm`; sin registro, el primer múltiplo de `everyKm` mayor que `initialKm` (RF-08).
-- [ ] Calcular `dueDate`: fecha del último registro más `everyMonths` con `addMonths`; sin registro, desde `createdAt`. Convertir las fechas con `parseISO`, nunca con `new Date("YYYY-MM-DD")` (`docs/data-model.md` → Fechas).
-- [ ] Calcular `remainingKm`, `remainingDays` (negativos si hay atraso) y `consumed`: `1 − remainingKm ÷ everyKm` y `1 − remainingDays ÷ días del intervalo` (días entre la fecha de partida y `dueDate`); si hay los dos, el mayor. Puede superar el 100 % (`docs/data-model.md` → Datos calculados).
-- [ ] La fecha de hoy entra como parámetro; la función no llama a `new Date()` sin argumentos.
+- [x] Instalar date-fns (está en el stack).
+- [x] Escribir primero los tests a partir de los ejemplos de `docs/requirements.md`, con fechas fijas.
+- [x] Crear `domain/dueDates.ts` con una función que encuentre el último registro de una tarea: el de fecha más reciente que la incluye y, si hay empate, el de mayor km (RF-07). Los registros de tipo "Otro" no cuentan.
+- [x] Calcular `dueKm`: km del último registro más `everyKm`; sin registro, el primer múltiplo de `everyKm` mayor que `initialKm` (RF-08).
+- [x] Calcular `dueDate`: fecha del último registro más `everyMonths` con `addMonths`; sin registro, desde `createdAt`. Convertir las fechas con `parseISO`, nunca con `new Date("YYYY-MM-DD")` (`docs/data-model.md` → Fechas).
+- [x] Calcular `remainingKm`, `remainingDays` (negativos si hay atraso) y `consumed`: `1 − remainingKm ÷ everyKm` y `1 − remainingDays ÷ días del intervalo` (días entre la fecha de partida y `dueDate`); si hay los dos, el mayor. Puede superar el 100 % (`docs/data-model.md` → Datos calculados).
+- [x] La fecha de hoy entra como parámetro; la función no llama a `new Date()` sin argumentos.
 
 ## Criterios de aceptación
 

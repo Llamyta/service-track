@@ -87,8 +87,8 @@ export type UserData = {
 
 // ── Calculated data (never stored) ──────────────────────────────────────
 
-/** Due date and status of one task of a vehicle's effective plan. */
-export type TaskDue = {
+/** When one task of a vehicle's effective plan is due, before its status. */
+export type TaskDueDates = {
   planItem: PlanItem
   lastService?: ServiceRecord
   /** Present when the task has `everyKm`. */
@@ -99,5 +99,9 @@ export type TaskDue = {
   remainingDays?: number
   /** Share of the interval already used (0.92 = 92 %); can exceed 1 when late. */
   consumed: number
+}
+
+/** Due date and status of one task of a vehicle's effective plan. */
+export type TaskDue = TaskDueDates & {
   status: TaskStatus
 }
