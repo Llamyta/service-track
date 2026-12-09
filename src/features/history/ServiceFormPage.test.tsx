@@ -173,6 +173,43 @@ describe('record a service', () => {
     expect(stored().services).toHaveLength(1)
   })
 
+  it('scrolls smoothly to the first error and focuses it when saving fails', async () => {
+    const scrollIntoView = vi.spyOn(Element.prototype, 'scrollIntoView')
+    renderForm('/vehicles/hilux/services/new?task=oil')
+
+    save()
+
+    const cost = await screen.findByLabelText('Costo total (Bs)')
+    await vi.waitFor(() => expect(scrollIntoView).toHaveBeenCalledTimes(1))
+    expect(scrollIntoView.mock.contexts[0]).toBe(cost)
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'center' })
+    expect(document.activeElement).toBe(cost)
+    scrollIntoView.mockRestore()
+  })
+
+  it('jumps to the first error without animation when the user prefers reduced motion', async () => {
+    const scrollIntoView = vi.spyOn(Element.prototype, 'scrollIntoView')
+    const matchMedia = vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query) =>
+        Object.assign(new EventTarget(), {
+          matches: query === '(prefers-reduced-motion: reduce)',
+          media: query,
+          onchange: null,
+          addListener: () => {},
+          removeListener: () => {},
+        }),
+    )
+    renderForm('/vehicles/hilux/services/new?task=oil')
+
+    save()
+
+    await vi.waitFor(() =>
+      expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto', block: 'center' }),
+    )
+    matchMedia.mockRestore()
+    scrollIntoView.mockRestore()
+  })
+
   it('saves an "Otro" task after a failed try when every plan task is turned off', async () => {
     const allTaskIds = [
       'oil',

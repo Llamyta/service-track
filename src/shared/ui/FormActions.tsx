@@ -15,7 +15,7 @@ export function FormActions({ rootError, isSaving, cancel }: FormActionsProps) {
   return (
     <div className={`flex flex-col gap-5 ${formFullRowClasses}`}>
       {rootError && (
-        <p role="alert" className="font-medium text-danger">
+        <p role="alert" data-form-error className="font-medium text-danger">
           {rootError}
         </p>
       )}

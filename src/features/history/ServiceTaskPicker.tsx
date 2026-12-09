@@ -51,7 +51,7 @@ export function ServiceTaskPicker({ catalog, taskIds }: ServiceTaskPickerProps) 
       </div>
       <CustomTaskList />
       {error && (
-        <p id="task-error" className="text-sm font-medium text-danger">
+        <p id="task-error" data-form-error className="text-sm font-medium text-danger">
           {error}
         </p>
       )}

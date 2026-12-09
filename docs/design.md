@@ -123,6 +123,8 @@ Los emojis del boceto solo marcan dónde va cada ícono; los íconos reales son 
 
 Solo en respuesta a una acción del usuario: al registrar un mantenimiento, la tarjeta de la tarea cambia de estado con una transición breve. Sin animaciones al cargar la página. Se respeta `prefers-reduced-motion`.
 
+Si al guardar un formulario hay errores, la página se desplaza con suavidad hasta el primero (centrado en la pantalla) y el foco queda en ese campo, para que el error nunca quede fuera de la vista. Con `prefers-reduced-motion`, el salto es inmediato, sin animación.
+
 ## Textos
 
 - Español simple, cercano, en voz activa y tipo oración.
