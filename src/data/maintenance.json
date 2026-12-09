@@ -1,0 +1,93 @@
+{
+  "tasks": {
+    "oil": {
+      "name": "Cambio de aceite y filtro de aceite",
+      "description": "Reemplazo del aceite del motor y de su filtro, para lubricar y proteger el motor."
+    },
+    "tireRotation": {
+      "name": "Rotación de llantas",
+      "description": "Cambio de posición de las llantas para que se gasten de forma pareja."
+    },
+    "engineAirFilter": {
+      "name": "Filtro de aire del motor",
+      "description": "Reemplazo del filtro que limpia el aire que entra al motor."
+    },
+    "cabinAirFilter": {
+      "name": "Filtro de aire de cabina",
+      "description": "Reemplazo del filtro que limpia el aire que entra al interior del vehículo."
+    },
+    "brakeFluid": {
+      "name": "Líquido de frenos",
+      "description": "Cambio del líquido de frenos, que absorbe humedad con el tiempo."
+    },
+    "coolant": {
+      "name": "Refrigerante",
+      "description": "Cambio del líquido que mantiene el motor a la temperatura correcta."
+    },
+    "sparkPlugs": {
+      "name": "Bujías",
+      "description": "Reemplazo de las bujías de encendido; en motores diésel, de las bujías de precalentamiento."
+    },
+    "timingBelt": {
+      "name": "Correa de distribución",
+      "description": "Reemplazo de la correa que sincroniza las piezas del motor."
+    },
+    "batteryCheck": {
+      "name": "Revisión de batería",
+      "description": "Revisión del estado y la carga de la batería."
+    }
+  },
+  "basePlan": [
+    { "task": "oil", "everyKm": 5000, "everyMonths": 6 },
+    { "task": "tireRotation", "everyKm": 10000 },
+    { "task": "engineAirFilter", "everyKm": 20000 },
+    { "task": "cabinAirFilter", "everyKm": 40000, "everyMonths": 24 },
+    { "task": "brakeFluid", "everyKm": 40000, "everyMonths": 24 },
+    { "task": "coolant", "everyKm": 40000, "everyMonths": 24 },
+    { "task": "sparkPlugs", "everyKm": 60000 },
+    { "task": "timingBelt", "everyKm": 60000, "everyMonths": 48 },
+    { "task": "batteryCheck", "everyMonths": 12 }
+  ],
+  "brands": [
+    {
+      "id": "toyota",
+      "name": "Toyota",
+      "models": [
+        { "id": "hilux", "name": "Hilux", "years": [2000, 2027] },
+        { "id": "corolla", "name": "Corolla", "years": [2000, 2027] },
+        { "id": "rav4", "name": "RAV4", "years": [2000, 2027] },
+        { "id": "land-cruiser-prado", "name": "Land Cruiser Prado", "years": [2000, 2027] }
+      ]
+    },
+    {
+      "id": "suzuki",
+      "name": "Suzuki",
+      "models": [
+        { "id": "swift", "name": "Swift", "years": [2000, 2027] },
+        { "id": "grand-vitara", "name": "Grand Vitara", "years": [2000, 2027] },
+        { "id": "vitara", "name": "Vitara", "years": [2015, 2027] },
+        { "id": "jimny", "name": "Jimny", "years": [2000, 2027] }
+      ]
+    },
+    {
+      "id": "nissan",
+      "name": "Nissan",
+      "models": [
+        { "id": "frontier", "name": "Frontier", "years": [2000, 2027] },
+        { "id": "sentra", "name": "Sentra", "years": [2000, 2027] },
+        { "id": "kicks", "name": "Kicks", "years": [2016, 2027] },
+        { "id": "x-trail", "name": "X-Trail", "years": [2001, 2027] }
+      ]
+    },
+    {
+      "id": "mazda",
+      "name": "Mazda",
+      "models": [
+        { "id": "cx-5", "name": "CX-5", "years": [2012, 2027] },
+        { "id": "mazda3", "name": "Mazda3", "years": [2004, 2027] },
+        { "id": "cx-30", "name": "CX-30", "years": [2020, 2027] },
+        { "id": "bt-50", "name": "BT-50", "years": [2006, 2027] }
+      ]
+    }
+  ]
+}
