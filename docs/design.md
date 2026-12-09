@@ -63,7 +63,7 @@ Los tonos vienen de `docs/requirements.md` → Estados de las notificaciones (ro
 ## Layout
 
 - Mobile first, una sola columna en celular y un ancho máximo de lectura en computadora.
-- **Encabezado:** fondo `surface`, presente en todas las vistas, con el nombre de la app y la navegación: "Vehículos" y "Notificaciones", cada una con ícono y texto. "Notificaciones" lleva el contador de vencidos y urgentes en una píldora `status-overdue-soft` (RF-22). La pestaña activa se marca en `primary`.
+- **Encabezado:** fondo `surface`, presente en todas las vistas, con el nombre de la app, que lleva a "Mis vehículos", y la navegación: "Vehículos" y "Notificaciones", cada una con ícono y texto. "Notificaciones" lleva el contador de vencidos y urgentes en una píldora `status-overdue-soft` (RF-22). La pestaña activa se marca en `primary`.
 - **Navegación en celular:** el encabezado muestra solo el nombre de la app y un botón de menú, que lleva el mismo contador para que siga visible. El botón abre un menú lateral (drawer) desde la derecha con las dos opciones; se cierra con Esc, con su botón de cerrar, al tocar fuera o al elegir una opción. Desde el ancho de tablet, la navegación va visible en el encabezado.
 - **Detalle del vehículo:** arriba, un encabezado centrado con un ícono del auto en un círculo `primary-soft`, el apodo grande, debajo marca, modelo y año, y la placa (si tiene) en una píldora `surface` con borde `line`, como una pequeña placa. El resto de la pantalla va alineado a la izquierda.
 - **Listas:** cada vehículo, tarea, registro o aviso es una tarjeta. La tarjeta de un vehículo muestra también su placa, si tiene.
@@ -74,8 +74,8 @@ Es una app web: en pantallas anchas el contenido no se estira.
 
 - Contenido centrado con un ancho máximo de 1040 px.
 - "Mis vehículos" y "Notificaciones" muestran sus tarjetas en una grilla de 2 o 3 columnas.
-- En el detalle del vehículo, el encabezado y el sticker van en una columna a la izquierda, y la lista de tareas a la derecha.
-- Los formularios mantienen un ancho de lectura cómodo (unos 560 px) en lugar de ocupar todo el ancho.
+- En el detalle del vehículo, el encabezado y el sticker van en una columna a la izquierda, y la lista de tareas a la derecha. La columna izquierda queda fija (sticky) al bajar por la lista, así el vehículo, el sticker y sus acciones siguen a la vista. Solo se fija si entra entera en la pantalla; en pantallas bajas se desplaza con el resto.
+- Los formularios ocupan todo el ancho del contenido y, desde el ancho de tablet, ponen dos campos por fila, en el mismo orden que en celular. Los bloques largos (listas de tareas, notas, avisos y botones) ocupan la fila completa, y dentro de las listas de tareas las casillas y los campos "Otro mantenimiento" también van de a dos por fila. En celular todo sigue en una sola columna.
 - Áreas táctiles de al menos 44×44 px y foco visible en `primary`.
 
 ### El elemento central: el sticker de próximo servicio
@@ -122,6 +122,8 @@ Los emojis del boceto solo marcan dónde va cada ícono; los íconos reales son 
 ## Movimiento
 
 Solo en respuesta a una acción del usuario: al registrar un mantenimiento, la tarjeta de la tarea cambia de estado con una transición breve. Sin animaciones al cargar la página. Se respeta `prefers-reduced-motion`.
+
+Si al guardar un formulario hay errores, la página se desplaza con suavidad hasta el primero (centrado en la pantalla) y el foco queda en ese campo, para que el error nunca quede fuera de la vista. Con `prefers-reduced-motion`, el salto es inmediato, sin animación.
 
 ## Textos
 

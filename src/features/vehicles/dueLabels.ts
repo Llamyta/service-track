@@ -1,5 +1,5 @@
 import type { TaskDue } from '../../domain/types.ts'
-import { formatDate, formatKm } from '../../shared/format.ts'
+import { formatDate, formatInteger, formatKm } from '../../shared/format.ts'
 
 // What is left (or how late a task is) in plain words (RF-09): "Faltan 400 km",
 // "Atrasado por 30 días". Exactly 0 left is still on time: "Toca hoy".
@@ -15,7 +15,7 @@ export function describeRemainingKm(remainingKm: number): string {
 }
 
 function formatDays(days: number): string {
-  return days === 1 ? '1 día' : `${days} días`
+  return days === 1 ? '1 día' : `${formatInteger(days)} días`
 }
 
 export function describeRemainingDays(remainingDays: number): string {

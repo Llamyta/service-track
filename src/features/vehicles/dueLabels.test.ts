@@ -16,6 +16,8 @@ describe('remaining km and days in words', () => {
     expect(describeRemainingDays(1)).toBe('Falta 1 día')
     expect(describeRemainingDays(0)).toBe('Toca hoy')
     expect(describeRemainingDays(-1)).toBe('Atrasado por 1 día')
+    expect(describeRemainingDays(1128)).toBe('Faltan 1.128 días')
+    expect(describeRemainingDays(-1500)).toBe('Atrasado por 1.500 días')
   })
 })
 

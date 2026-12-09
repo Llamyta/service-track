@@ -1,9 +1,17 @@
+import { useRef } from 'react'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 import { getModelPlan, isModelAvailable } from '../../domain/catalog.ts'
 import type { Vehicle } from '../../domain/types.ts'
 import { useStore } from '../../state/index.ts'
-import { FormActions, TextField, secondaryButtonClasses } from '../../shared/ui/index.ts'
+import {
+  FormActions,
+  TextField,
+  formFullRowClasses,
+  formGridClasses,
+  secondaryButtonClasses,
+  useScrollToFirstError,
+} from '../../shared/ui/index.ts'
 import { PlanTaskToggles } from './PlanTaskToggles.tsx'
 import { VehicleFields } from './VehicleFields.tsx'
 import { isEditVehicleField, toEditVehicleFormValues } from './vehicleFormFields.ts'
@@ -38,6 +46,12 @@ export function EditVehicleForm({ vehicle }: EditVehicleFormProps) {
   })
   const { control, handleSubmit, register, setError, formState } = form
   const modelId = useWatch({ control, name: 'modelId' })
+  const formRef = useRef<HTMLFormElement>(null)
+  useScrollToFirstError({
+    formRef,
+    submitCount: formState.submitCount,
+    hasErrors: Object.keys(formState.errors).length > 0,
+  })
 
   function handleSave(fields: EditVehicleFormFields) {
     const plan = getModelPlan(catalog, fields.brandId, fields.modelId)
@@ -56,9 +70,9 @@ export function EditVehicleForm({ vehicle }: EditVehicleFormProps) {
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={handleSubmit(handleSave)} noValidate className="flex flex-col gap-5">
+      <form ref={formRef} onSubmit={handleSubmit(handleSave)} noValidate className={formGridClasses}>
         {!isAvailable && (
-          <p className="rounded-control bg-primary-soft p-3 text-pretty">
+          <p className={`rounded-control bg-primary-soft p-3 text-pretty ${formFullRowClasses}`}>
             El modelo de este vehículo ya no está en el catálogo. Elige otro modelo para guardarlo.
           </p>
         )}

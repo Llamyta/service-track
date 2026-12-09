@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import type { FormEvent } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
@@ -9,8 +10,11 @@ import type { NavigationNotice } from '../../shared/navigationNotice.ts'
 import {
   FormActions,
   TextAreaField,
+  formFullRowClasses,
+  formGridClasses,
   TextField,
   secondaryButtonClasses,
+  useScrollToFirstError,
 } from '../../shared/ui/index.ts'
 import { KmWarning } from './KmWarning.tsx'
 import { ServiceTaskPicker } from './ServiceTaskPicker.tsx'
@@ -82,6 +86,12 @@ export function ServiceForm({ vehicle, editing, requestedTaskId, origin }: Servi
     ),
   })
   const { handleSubmit, register, setError, clearErrors, formState } = form
+  const formRef = useRef<HTMLFormElement>(null)
+  useScrollToFirstError({
+    formRef,
+    submitCount: formState.submitCount,
+    hasErrors: Object.keys(formState.errors).length > 0,
+  })
 
   // The domain validates everything again on each save, so earlier errors
   // are cleared first. React Hook Form only clears the errors of fields with
@@ -112,9 +122,9 @@ export function ServiceForm({ vehicle, editing, requestedTaskId, origin }: Servi
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={handleFormSubmit} noValidate className="flex flex-col gap-5">
+      <form ref={formRef} onSubmit={handleFormSubmit} noValidate className={formGridClasses}>
         {hasInvalidRequest && (
-          <p className="rounded-control bg-primary-soft p-3 text-pretty">
+          <p className={`rounded-control bg-primary-soft p-3 text-pretty ${formFullRowClasses}`}>
             Esa tarea no está en el plan de este vehículo, así que no viene marcada.
           </p>
         )}
@@ -146,6 +156,7 @@ export function ServiceForm({ vehicle, editing, requestedTaskId, origin }: Servi
         <ServiceTaskPicker catalog={catalog} taskIds={taskIds} />
         <TextAreaField
           label="Notas"
+          className={formFullRowClasses}
           hint="Opcional. Por ejemplo, el aceite que usaron."
           error={formState.errors.notes?.message}
           {...register('notes')}

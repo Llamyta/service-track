@@ -13,7 +13,7 @@ export function VehicleFormPage() {
 
   if (!id) {
     return (
-      <section className="flex w-full max-w-form flex-col gap-6">
+      <section className="flex w-full flex-col gap-6">
         <PageTitle>Agregar vehículo</PageTitle>
         <Card className="p-5 sm:p-6">
           <AddVehicleForm />
@@ -28,7 +28,7 @@ export function VehicleFormPage() {
   }
 
   return (
-    <section className="flex w-full max-w-form flex-col gap-6">
+    <section className="flex w-full flex-col gap-6">
       <PageTitle>Editar vehículo</PageTitle>
       <Card className="p-5 sm:p-6">
         <EditVehicleForm vehicle={vehicle} />

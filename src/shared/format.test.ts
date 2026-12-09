@@ -3,6 +3,7 @@ import {
   formatAmount,
   formatBs,
   formatDate,
+  formatInteger,
   formatKm,
   parseBsToCents,
   parseWholeNumber,
@@ -20,6 +21,14 @@ describe('formatKm', () => {
   it('shows small and negative distances', () => {
     expect(formatKm(0)).toBe('0 km')
     expect(formatKm(-400)).toBe('-400 km')
+  })
+})
+
+describe('formatInteger', () => {
+  it('groups thousands with a dot, also with four digits', () => {
+    expect(formatInteger(1128)).toBe('1.128')
+    expect(formatInteger(45000)).toBe('45.000')
+    expect(formatInteger(7)).toBe('7')
   })
 })
 

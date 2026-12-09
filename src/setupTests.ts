@@ -32,6 +32,12 @@ if (typeof window.matchMedia !== 'function') {
   })
 }
 
+// jsdom does not lay out the page, so it has no scrollIntoView. Tests spy on
+// this stand-in to check that the page scrolls to the first error.
+if (typeof Element.prototype.scrollIntoView !== 'function') {
+  Element.prototype.scrollIntoView = () => {}
+}
+
 // Globals are off, so Testing Library cannot register its own cleanup.
 // Clearing localStorage keeps each test independent of the previous one.
 afterEach(() => {

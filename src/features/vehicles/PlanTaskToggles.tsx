@@ -1,7 +1,12 @@
 import { useFormContext, useWatch } from 'react-hook-form'
 import { getModelPlan, getTaskName } from '../../domain/catalog.ts'
 import { useStore } from '../../state/index.ts'
-import { CheckboxField, TaskIcon } from '../../shared/ui/index.ts'
+import {
+  CheckboxField,
+  TaskIcon,
+  formChoiceGridClasses,
+  formFullRowClasses,
+} from '../../shared/ui/index.ts'
 import { describeInterval } from './planItemLabels.ts'
 import type { EditVehicleFormFields } from './vehicleFormFields.ts'
 
@@ -18,28 +23,30 @@ export function PlanTaskToggles() {
   const plan = getModelPlan(catalog, brandId, modelId)
 
   return (
-    <fieldset className="flex flex-col gap-2">
+    <fieldset className={`flex flex-col gap-2 ${formFullRowClasses}`}>
       <legend className="font-medium">Tareas del plan</legend>
       <p className="mb-1 text-sm text-muted text-pretty">
         Desmarca las que no apliquen a este vehículo, por ejemplo Bujías en un motor diésel. Sus
         registros anteriores se conservan.
       </p>
-      {plan.map((item) => (
-        <CheckboxField
-          key={item.task}
-          value={item.task}
-          label={
-            <span className="flex items-center gap-3">
-              <TaskIcon taskId={item.task} />
-              <span>
-                <span className="block">{getTaskName(catalog, item.task)}</span>
-                <span className="block text-sm text-muted">{describeInterval(item)}</span>
+      <div className={formChoiceGridClasses}>
+        {plan.map((item) => (
+          <CheckboxField
+            key={item.task}
+            value={item.task}
+            label={
+              <span className="flex items-center gap-3">
+                <TaskIcon taskId={item.task} />
+                <span>
+                  <span className="block">{getTaskName(catalog, item.task)}</span>
+                  <span className="block text-sm text-muted">{describeInterval(item)}</span>
+                </span>
               </span>
-            </span>
-          }
-          {...register('activeTaskIds')}
-        />
-      ))}
+            }
+            {...register('activeTaskIds')}
+          />
+        ))}
+      </div>
     </fieldset>
   )
 }
