@@ -66,6 +66,10 @@ El sistema tiene un solo tipo de usuario: el dueño de los vehículos. No hay lo
 
 - **RF-23** El usuario puede desactivar tareas del plan para un vehículo concreto (por ejemplo, "Bujías" en un motor diésel) y volver a activarlas, desde el formulario de edición del vehículo. Una tarea desactivada no aparece en el detalle del vehículo ni en el formulario de registro, no genera notificaciones y no cuenta en los indicadores ni en el contador. Sus registros anteriores se conservan en el historial. Al reactivarla, su vencimiento se calcula como siempre: desde su último registro o, si no tiene, según RF-08.
 
+### Apariencia
+
+- **RF-24** El usuario puede cambiar entre el tema claro y el oscuro con un botón del encabezado, disponible en todas las vistas (en celular, dentro del menú). Por defecto, la app usa el tema claro, aunque el sistema operativo esté en oscuro; cuando el usuario elige el oscuro, la app lo recuerda en ese navegador. El cambio de tema no modifica ningún dato ni la información que se muestra: los estados mantienen su texto y su color (RNF-05), con el contraste AA en los dos temas.
+
 ## Reglas de negocio
 
 ### Estados de las notificaciones

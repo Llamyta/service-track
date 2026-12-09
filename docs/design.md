@@ -43,6 +43,35 @@ Los tonos vienen de `docs/requirements.md` → Estados de las notificaciones (ro
 - Los colores de estado se usan solo para estados, siempre acompañados de su texto ("Vencido", "Urgente", "Próximo", "Al día", "Sin registro"), como pide RNF-05. En el código salen de un único mapeo en `shared/ui`.
 - El estado que `docs/requirements.md` llama **Realizado** se muestra en la interfaz con el texto "Al día": la tarea tiene un registro y todavía no le toca. En los requerimientos y en este documento, "Realizado" y "Al día" son el mismo estado (`done`).
 
+### Tema oscuro
+
+El tema oscuro (RF-24) es el mismo sistema de tokens con otros valores: los componentes no cambian, solo los colores. La idea es el **tablero del auto de noche**: un fondo índigo profundo, nunca negro ni gris, tarjetas un tono más claro y el violeta convertido en un brillo lavanda, como las luces del tablero. Sigue siendo amable y cálido, no técnico.
+
+| Token | Claro | Oscuro |
+| --- | --- | --- |
+| `ink` | `#1F2430` | `#EEEFFA` |
+| `muted` | `#646A7A` | `#A9ADCB` |
+| `background` | `#F4F5F9` | `#161833` |
+| `surface` | `#FFFFFF` | `#20234A` |
+| `line` | `#E3E5EC` | `#363A66` |
+| `primary` | `#4F46E5` | `#A8A2FF` |
+| `primary-soft` | `#ECEBFD` | `#2E2C66` |
+| `danger` | `#B71C1C` | `#FF9A9A` |
+| `danger-soft` | `#FDECEC` | `#4A2230` |
+
+| Estado | Texto y barra (oscuro) | Fondo suave (oscuro) |
+| --- | --- | --- |
+| Vencido | `#FF9A9A` | `#4A2230` |
+| Urgente | `#FFB870` | `#47301C` |
+| Próximo | `#F2D266` (barra: `#E0B000`) | `#403818` |
+| Realizado | `#8FD694` | `#1F3D2A` |
+| Sin registro | `#B4BCC8` | `#2C3048` |
+
+- Todas las combinaciones de texto sobre su fondo suave, sobre `surface` y sobre `background` cumplen AA; la más baja es `primary` sobre `primary-soft` (5,6:1). El botón principal lleva texto `surface` sobre `primary` (6,6:1).
+- En oscuro, las tarjetas se separan del fondo por su tono, no por la sombra: la sombra suave casi no se ve sobre un fondo oscuro, y no hace falta reforzarla.
+- Los campos de fecha, las casillas y las barras de desplazamiento del navegador también se ven oscuros (`color-scheme: dark`).
+- El tema claro es el de por defecto, aunque el sistema operativo esté en oscuro: es la identidad luminosa de la app. El oscuro se usa solo si el usuario lo elige.
+
 ## Tipografía
 
 - **Familia:** la fuente del sistema (`font-sans` de Tailwind). No se carga ninguna fuente web: la app funciona igual sin conexión y no suma dependencias.
@@ -63,8 +92,8 @@ Los tonos vienen de `docs/requirements.md` → Estados de las notificaciones (ro
 ## Layout
 
 - Mobile first, una sola columna en celular y un ancho máximo de lectura en computadora.
-- **Encabezado:** fondo `surface`, presente en todas las vistas, con el nombre de la app, que lleva a "Mis vehículos", y la navegación: "Vehículos" y "Notificaciones", cada una con ícono y texto. "Notificaciones" lleva el contador de vencidos y urgentes en una píldora `status-overdue-soft` (RF-22). La pestaña activa se marca en `primary`.
-- **Navegación en celular:** el encabezado muestra solo el nombre de la app y un botón de menú, que lleva el mismo contador para que siga visible. El botón abre un menú lateral (drawer) desde la derecha con las dos opciones; se cierra con Esc, con su botón de cerrar, al tocar fuera o al elegir una opción. Desde el ancho de tablet, la navegación va visible en el encabezado.
+- **Encabezado:** fondo `surface`, presente en todas las vistas, con el nombre de la app, que lleva a "Mis vehículos", y la navegación: "Vehículos" y "Notificaciones", cada una con ícono y texto. "Notificaciones" lleva el contador de vencidos y urgentes en una píldora `status-overdue-soft` (RF-22). La pestaña activa se marca en `primary`. Al final del encabezado va el botón de tema (RF-24): un botón de ícono de 44×44 px que muestra el tema al que lleva (una luna en el tema claro, un sol en el oscuro). Para los lectores de pantalla se llama siempre "Modo oscuro" y anuncia si está activado (`aria-pressed`), en lugar de cambiar de nombre.
+- **Navegación en celular:** el encabezado muestra solo el nombre de la app y un botón de menú, que lleva el mismo contador para que siga visible. El botón abre un menú lateral (drawer) desde la derecha con las dos opciones; se cierra con Esc, con su botón de cerrar, al tocar fuera o al elegir una opción. Debajo de las dos opciones, separado por una línea, el menú tiene el mismo botón de tema con su texto visible: "Modo oscuro". Desde el ancho de tablet, la navegación va visible en el encabezado.
 - **Detalle del vehículo:** arriba, un encabezado centrado con un ícono del auto en un círculo `primary-soft`, el apodo grande, debajo marca, modelo y año, y la placa (si tiene) en una píldora `surface` con borde `line`, como una pequeña placa. El resto de la pantalla va alineado a la izquierda.
 - **Listas:** cada vehículo, tarea, registro o aviso es una tarjeta. La tarjeta de un vehículo muestra también su placa, si tiene.
 
@@ -134,7 +163,7 @@ Si al guardar un formulario hay errores, la página se desplaza con suavidad has
 
 ## Qué evitar
 
-- Colores grises y negros como base: la app tiene que sentirse luminosa y amable.
+- Colores grises y negros como base: la app tiene que sentirse luminosa y amable. El tema oscuro usa un índigo profundo, no negro (ver Tema oscuro).
 - Usar los colores de estado como decoración, o un estado indicado solo con color.
 - Más de un botón principal por pantalla.
 - Degradados, banners promocionales e ilustraciones decorativas que no informan nada.

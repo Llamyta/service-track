@@ -3,6 +3,7 @@ import type { MouseEvent } from 'react'
 import { NotificationBadge } from '../features/notifications/index.ts'
 import { CloseIcon, MenuIcon } from '../shared/ui/index.ts'
 import { MainNavLinks } from './MainNavLinks.tsx'
+import { ThemeToggle } from './ThemeToggle.tsx'
 
 type MobileNavProps = {
   notificationCount: number
@@ -85,11 +86,16 @@ export function MobileNav({ notificationCount }: MobileNavProps) {
             </button>
           </div>
           {isOpen && (
-            <MainNavLinks
-              notificationCount={notificationCount}
-              isVertical
-              onNavigate={handleClose}
-            />
+            <>
+              <MainNavLinks
+                notificationCount={notificationCount}
+                isVertical
+                onNavigate={handleClose}
+              />
+              <div className="border-t border-line pt-4">
+                <ThemeToggle hasVisibleLabel />
+              </div>
+            </>
           )}
         </div>
       </dialog>

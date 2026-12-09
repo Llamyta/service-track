@@ -45,6 +45,7 @@ src/
 │   ├── routes.tsx          definición de rutas
 │   ├── Layout.tsx          header con navegación y contador de notificaciones
 │   ├── ErrorBoundary.tsx   captura errores de render y muestra una pantalla de respaldo
+│   ├── ThemeToggle.tsx     botón de tema claro / oscuro del encabezado y del menú (RF-24)
 │   ├── NotFoundPage.tsx    página para rutas que no existen
 │   └── providers.tsx       monta el Router y el StoreProvider
 ├── data/
@@ -62,10 +63,12 @@ src/
 ├── storage/
 │   ├── storage.ts          loadData / saveData sobre el localStorage
 │   ├── migrations.ts       migraciones por versión del esquema
+│   ├── theme.ts            loadTheme / saveTheme: la preferencia de tema, en su propia clave
 │   └── storage.test.ts
 ├── state/
 │   ├── StoreProvider.tsx   contexto con vehículos y registros
 │   ├── useStore.ts         hook que expone los datos y las acciones
+│   ├── useTheme.ts         tema actual (RF-24): la elección guardada o, si no hay, el claro; lo aplica en <html> y lo guarda al cambiarlo
 │   ├── useToday.ts         fecha local de hoy; cambia a medianoche y al volver a la pestaña
 │   ├── createId.ts         UUID de los vehículos y registros nuevos, también fuera de HTTPS
 │   └── index.ts
@@ -107,7 +110,8 @@ src/
 1. Al iniciar, `StoreProvider` llama a `storage/loadData`, que lee el `localStorage` y aplica migraciones si la versión es vieja. Si los datos están vacíos, arranca con un estado vacío. Si están corruptos, primero guarda una copia del texto original en `service-track:data:corrupt` y después arranca vacío.
 2. El estado (vehículos y registros) vive en el contexto de `state/` y se expone con el hook `useStore`.
 3. Cada acción (agregar vehículo, registrar mantenimiento, etc.) llama a una operación de `domain/operations`. La operación valida con `domain/validation`, aplica las reglas (por ejemplo, actualizar el km del vehículo) y devuelve el nuevo estado o los errores. `state/` reemplaza el estado y lo persiste con `storage/saveData`. Si guardar falla, `state/` conserva el estado en memoria y muestra un error (RNF-08).
-4. Las vistas calculan lo que muestran llamando a `domain/` con el estado, el catálogo y la fecha actual: vencimientos, estados y notificaciones. Nada de eso se guarda.
+4. El tema (RF-24) va aparte de los datos del usuario. El hook `useTheme` (en `state/`) lee la elección con `storage/loadTheme`, la aplica como atributo `data-theme` en `<html>` y la guarda con `storage/saveTheme` cuando el usuario la cambia. No usa un contexto: el tema vive en el navegador (la clave guardada) y el hook lo lee con `useSyncExternalStore`, así el botón del encabezado y el del menú del celular muestran siempre el mismo. Cada token de color de `src/index.css` tiene su valor claro y su valor oscuro con `light-dark()`, y `color-scheme` elige cuál: claro por defecto, oscuro solo con `data-theme="dark"`.
+5. Las vistas calculan lo que muestran llamando a `domain/` con el estado, el catálogo y la fecha actual: vencimientos, estados y notificaciones. Nada de eso se guarda.
 
 ## Lógica de negocio principal
 

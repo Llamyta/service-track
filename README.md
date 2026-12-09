@@ -20,6 +20,8 @@ Es un MVP sin backend, sin base de datos y sin cuentas de usuario.
 4. **Historial**: lista de visitas al taller con el total gastado.
 5. **Notificaciones**: todas las tareas de todos los vehículos, con filtros por estado y por vehículo. El header muestra un contador con las vencidas y urgentes.
 
+En cualquier vista se puede cambiar entre el **tema claro y el oscuro** con el botón de luna o sol del header (en celular, dentro del menú). Por defecto se usa el tema claro, y la elección queda guardada en el navegador.
+
 ## Arquitectura
 
 ServiceTrack es una aplicación de una sola página (SPA) que corre entera en el navegador. No hay servidor de aplicación: el hosting solo entrega archivos estáticos.

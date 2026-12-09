@@ -4,29 +4,32 @@
  * Design tokens from docs/design.md. They are defined only here; components
  * take status colors from the single status mapping in shared/ui.
  * No web fonts are loaded: Tailwind's default font-sans is the system stack.
+ *
+ * Every color token carries its light and its dark value (docs/design.md →
+ * Tema oscuro). light-dark() picks one from `color-scheme`, set below.
  */
 @theme {
-  --color-ink: #1f2430;
-  --color-muted: #646a7a;
-  --color-background: #f4f5f9;
-  --color-surface: #ffffff;
-  --color-line: #e3e5ec;
-  --color-primary: #4f46e5;
-  --color-primary-soft: #ecebfd;
-  --color-danger: #b71c1c;
-  --color-danger-soft: #fdecec;
+  --color-ink: light-dark(#1f2430, #eeeffa);
+  --color-muted: light-dark(#646a7a, #a9adcb);
+  --color-background: light-dark(#f4f5f9, #161833);
+  --color-surface: light-dark(#ffffff, #20234a);
+  --color-line: light-dark(#e3e5ec, #363a66);
+  --color-primary: light-dark(#4f46e5, #a8a2ff);
+  --color-primary-soft: light-dark(#ecebfd, #2e2c66);
+  --color-danger: light-dark(#b71c1c, #ff9a9a);
+  --color-danger-soft: light-dark(#fdecec, #4a2230);
 
-  --color-status-overdue: #b71c1c;
-  --color-status-overdue-soft: #fdecec;
-  --color-status-urgent: #a84b05;
-  --color-status-urgent-soft: #fef1e2;
-  --color-status-upcoming: #7a5c00;
-  --color-status-upcoming-soft: #fdf6d8;
+  --color-status-overdue: light-dark(#b71c1c, #ff9a9a);
+  --color-status-overdue-soft: light-dark(#fdecec, #4a2230);
+  --color-status-urgent: light-dark(#a84b05, #ffb870);
+  --color-status-urgent-soft: light-dark(#fef1e2, #47301c);
+  --color-status-upcoming: light-dark(#7a5c00, #f2d266);
+  --color-status-upcoming-soft: light-dark(#fdf6d8, #403818);
   --color-status-upcoming-accent: #e0b000;
-  --color-status-done: #2e7d32;
-  --color-status-done-soft: #e8f5e9;
-  --color-status-none: #596570;
-  --color-status-none-soft: #eef0f3;
+  --color-status-done: light-dark(#2e7d32, #8fd694);
+  --color-status-done-soft: light-dark(#e8f5e9, #1f3d2a);
+  --color-status-none: light-dark(#596570, #b4bcc8);
+  --color-status-none-soft: light-dark(#eef0f3, #2c3048);
 
   --radius-card: 16px;
   --radius-control: 12px;
@@ -62,5 +65,22 @@
       outline: 3px solid transparent;
       outline-offset: 2px;
     }
+  }
+}
+
+/*
+ * Which value light-dark() uses. Light is the default, even on a dark
+ * system (RF-24); state/useTheme.ts sets data-theme="dark" on <html> when
+ * the user chooses it. color-scheme also turns the browser's own controls
+ * (date picker, checkboxes, scrollbars) dark.
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+    background-color: var(--color-background);
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
   }
 }
