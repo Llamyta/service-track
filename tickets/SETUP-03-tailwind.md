@@ -2,7 +2,7 @@
 id: SETUP-03
 title: Configurar Tailwind CSS
 assignee: Llamyta
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,11 +13,11 @@ Depende de: SETUP-01.
 
 ## Tareas
 
-- [ ] Instalar Tailwind CSS con su integración para Vite.
-- [ ] Importar Tailwind en el CSS principal.
-- [ ] Definir como tokens del tema los colores de `docs/design.md` → Color, con sus nombres y valores hex: la base (`ink`, `muted`, `background`, `surface`, `line`, `primary`, `primary-soft`) y, por cada estado, su color y su fondo suave (`status-overdue` y `status-overdue-soft`, y así con `urgent`, `upcoming`, `done` y `none`), más `status-upcoming-accent`.
-- [ ] Definir los radios de `docs/design.md` → Formas y espacios (16 px para tarjetas y 12 px para botones y campos) y la sombra suave de las tarjetas.
-- [ ] Usar la fuente del sistema (`font-sans`), sin cargar fuentes web (`docs/design.md` → Tipografía).
+- [x] Instalar Tailwind CSS con su integración para Vite.
+- [x] Importar Tailwind en el CSS principal.
+- [x] Definir como tokens del tema los colores de `docs/design.md` → Color, con sus nombres y valores hex: la base (`ink`, `muted`, `background`, `surface`, `line`, `primary`, `primary-soft`) y, por cada estado, su color y su fondo suave (`status-overdue` y `status-overdue-soft`, y así con `urgent`, `upcoming`, `done` y `none`), más `status-upcoming-accent`.
+- [x] Definir los radios de `docs/design.md` → Formas y espacios (16 px para tarjetas y 12 px para botones y campos) y la sombra suave de las tarjetas.
+- [x] Usar la fuente del sistema (`font-sans`), sin cargar fuentes web (`docs/design.md` → Tipografía).
 
 ## Criterios de aceptación
 
