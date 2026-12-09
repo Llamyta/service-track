@@ -8,9 +8,12 @@ ServiceTrack es una aplicación web estática (SPA) que corre solo en el navegad
 | --- | --- | --- |
 | Build y dev server | Vite | Simple y rápido para una SPA sin backend ([ADR 002](decisions/002-vite-react-sin-nextjs.md)) |
 | UI | React + TypeScript | Stack conocido por el equipo; tipos para el modelo de datos |
-| Navegación | React Router | Seis vistas (ocho rutas) con URLs propias |
+| Navegación | React Router | Seis vistas (ocho rutas, más la página de "no encontrado") con URLs propias |
 | Estilos | Tailwind CSS | Rapidez para un MVP y colores de estado consistentes |
 | Tests | Vitest + React Testing Library | Integrado con Vite |
+| Validación | Zod | Valida en el borde los datos externos (`localStorage`, catálogo) y los formularios |
+| Formularios | React Hook Form | Formularios con validación de Zod |
+| Fechas | date-fns | Cálculos de fechas sin errores de zona horaria ni de fin de mes |
 | Persistencia | `localStorage` | Sin backend ([ADR 001](decisions/001-sin-backend-localstorage.md)) |
 
 ## Capas y dependencias
@@ -20,15 +23,15 @@ ServiceTrack es una aplicación web estática (SPA) que corre solo en el navegad
 | `app/` | `features/`, `state/`, `shared/` |
 | `features/` | `state/`, `domain/`, `shared/` |
 | `state/` | `domain/`, `storage/` |
-| `storage/` | `domain/` (solo tipos) |
+| `storage/` | `domain/` (tipos y esquemas de validación de `domain/validation.ts`) |
 | `shared/` | `domain/` (solo tipos) |
 | `domain/` | `data/` (solo desde `domain/catalog.ts`) |
 | `data/` | nada |
 
 Lo que no aparece en la tabla no se puede importar. Reglas:
 
-- **`domain/`** es lógica pura y testeable ([ADR 006](decisions/006-dominio-puro.md)). Solo depende de sus propios tipos y del JSON de `data/`, que se importa únicamente desde `domain/catalog.ts`.
-- **`storage/`** es TypeScript sin React. Lee y escribe el `localStorage` y aplica migraciones. Conoce los tipos de `domain/`, pero no contiene reglas de negocio.
+- **`domain/`** es lógica pura y testeable ([ADR 006](decisions/006-dominio-puro.md)). Solo depende de sus propios tipos, del JSON de `data/` (que se importa únicamente desde `domain/catalog.ts`) y de las librerías puras Zod y date-fns.
+- **`storage/`** es TypeScript sin React. Lee y escribe el `localStorage` y aplica migraciones. Usa los tipos y los esquemas de estructura de `domain/` para validar los datos al cargarlos, pero no contiene reglas de negocio.
 - **`state/`** contiene el contexto de React con los datos del usuario. Ejecuta las operaciones de `domain/` y persiste el resultado con `storage/`.
 - **`features/`** construye las pantallas con `state/`, `domain/` y `shared/`. No importa `storage/` directamente.
 - **`shared/`** contiene UI reutilizable y utilidades de formato. Solo importa tipos de `domain/` (por ejemplo, el tipo de estado para los badges).
@@ -41,6 +44,8 @@ src/
 ├── app/
 │   ├── routes.tsx          definición de rutas
 │   ├── Layout.tsx          header con navegación y contador de notificaciones
+│   ├── ErrorBoundary.tsx   captura errores de render y muestra una pantalla de respaldo
+│   ├── NotFoundPage.tsx    página para rutas que no existen
 │   └── providers.tsx       monta el Router y el StoreProvider
 ├── data/
 │   └── maintenance.json    catálogo: tareas, plan base, marcas y modelos
@@ -93,6 +98,7 @@ src/
 | `/vehicles/:id/services/new?task=:taskId` | Registrar mantenimiento (`task` es opcional: con él, la tarea viene marcada; sin él, el formulario abre sin tareas marcadas) |
 | `/vehicles/:id/services/:serviceId/edit` | Editar registro |
 | `/notifications` | Notificaciones |
+| `*` | Página no encontrada |
 
 ## Flujo de datos
 
