@@ -3,11 +3,16 @@ import { RouterProvider, createMemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ErrorBoundary } from './ErrorBoundary.tsx'
 import { Layout } from './Layout.tsx'
+import { StoreProvider } from '../state/index.ts'
 import { routes } from './routes.tsx'
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
-  render(<RouterProvider router={router} />)
+  render(
+    <StoreProvider>
+      <RouterProvider router={router} />
+    </StoreProvider>,
+  )
 }
 
 describe('app routes', () => {
@@ -57,12 +62,47 @@ describe('app routes', () => {
       },
     ])
 
-    render(<RouterProvider router={router} />)
+    render(
+    <StoreProvider>
+      <RouterProvider router={router} />
+    </StoreProvider>,
+  )
 
     expect(screen.getByRole('navigation', { name: 'Principal' })).toBeTruthy()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
       'No se pudo mostrar esta página',
     )
+  })
+
+  it('counts overdue and urgent tasks in the header', () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 8, 10, 0))
+    // Added at 44,600 km: the first oil change is due at 45,000, so it is urgent.
+    localStorage.setItem(
+      'service-track:data',
+      JSON.stringify({
+        version: 1,
+        vehicles: [
+          {
+            id: 'v1',
+            brandId: 'toyota',
+            modelId: 'hilux',
+            year: 2020,
+            initialKm: 44600,
+            currentKm: 44600,
+            createdAt: '2026-12-01',
+            disabledTaskIds: [],
+          },
+        ],
+        services: [],
+      }),
+    )
+
+    renderAt('/')
+
+    const notificationsLink = screen.getByRole('link', { name: /Notificaciones/ })
+    expect(notificationsLink.textContent).toContain('1 vencidas o urgentes')
+    vi.useRealTimers()
   })
 
   it('marks the active section in the navigation', () => {
