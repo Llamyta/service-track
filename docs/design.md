@@ -60,6 +60,7 @@ Los tonos vienen de `docs/requirements.md` → Estados de las notificaciones (ro
 
 - Mobile first, una sola columna en celular y un ancho máximo de lectura en computadora.
 - **Encabezado:** fondo `surface`, presente en todas las vistas, con el nombre de la app y la navegación: "Vehículos" y "Notificaciones", cada una con ícono y texto. "Notificaciones" lleva el contador de vencidos y urgentes en una píldora `status-overdue-soft` (RF-22). La pestaña activa se marca en `primary`.
+- **Navegación en celular:** el encabezado muestra solo el nombre de la app y un botón de menú, que lleva el mismo contador para que siga visible. El botón abre un menú lateral (drawer) desde la derecha con las dos opciones; se cierra con Esc, con su botón de cerrar, al tocar fuera o al elegir una opción. Desde el ancho de tablet, la navegación va visible en el encabezado.
 - **Detalle del vehículo:** arriba, un encabezado centrado con un ícono del auto en un círculo `primary-soft`, el apodo grande, debajo marca, modelo y año, y la placa (si tiene) en una píldora `surface` con borde `line`, como una pequeña placa. El resto de la pantalla va alineado a la izquierda.
 - **Listas:** cada vehículo, tarea, registro o aviso es una tarjeta. La tarjeta de un vehículo muestra también su placa, si tiene.
 
@@ -79,8 +80,7 @@ Es la pieza más llamativa de la app. Va arriba del detalle del vehículo, inspi
 
 ```
 ┌─────────────────────────────┐
-│ ServiceTrack                │  ← encabezado con la navegación
-│ 🚗 Vehículos  🔔 Notificac.(2)│
+│ ServiceTrack          [☰(2)]│  ← encabezado: menú con contador
 ├─────────────────────────────┤
 │          ( 🚗 )             │  ← ícono del auto en círculo suave
 │        La camioneta         │
