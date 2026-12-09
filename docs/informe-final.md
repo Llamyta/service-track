@@ -89,4 +89,3 @@ Se cumplieron los cuatro objetivos específicos: el flujo de agregar un vehícul
 **Mejoras pendientes:** exportar e importar los datos (hoy solo viven en un navegador), notificaciones reales por correo o push, y un backend con cuentas para usar la app en varios dispositivos.
 
 **Repositorio:** https://github.com/Llamyta/service-track
-**Versión en línea:** _completar si se publica (Netlify o Vercel)_
