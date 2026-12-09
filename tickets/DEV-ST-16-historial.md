@@ -2,7 +2,7 @@
 id: DEV-ST-16
 title: Construir el historial del vehículo
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,12 +13,12 @@ Depende de: DEV-ST-15.
 
 ## Tareas
 
-- [ ] Construir `VehicleHistoryPage` con el resumen: total gastado, cantidad de visitas y fecha de la última (RF-15).
-- [ ] Listar los registros del más reciente al más antiguo; con la misma fecha, primero el de mayor km (RF-14).
-- [ ] Cada registro muestra fecha, km, taller, costo y tareas (incluidas las de tipo "Otro"), y se expande para ver las notas y el detalle.
-- [ ] Las tareas que salieron del plan se muestran con su nombre del catálogo, o con su id si ya no existe.
-- [ ] Agregar el botón "Registrar mantenimiento" y un estado vacío que invita a registrar el primero.
-- [ ] Si el vehículo de la URL no existe, mostrar un mensaje con un enlace a Mis vehículos.
+- [x] Construir `VehicleHistoryPage` con el resumen: total gastado, cantidad de visitas y fecha de la última (RF-15).
+- [x] Listar los registros del más reciente al más antiguo; con la misma fecha, primero el de mayor km (RF-14).
+- [x] Cada registro muestra fecha, km, taller, costo y tareas (incluidas las de tipo "Otro"), y se expande para ver las notas y el detalle.
+- [x] Las tareas que salieron del plan se muestran con su nombre del catálogo, o con su id si ya no existe.
+- [x] Agregar el botón "Registrar mantenimiento" y un estado vacío que invita a registrar el primero.
+- [x] Si el vehículo de la URL no existe, mostrar un mensaje con un enlace a Mis vehículos.
 
 ## Criterios de aceptación
 
