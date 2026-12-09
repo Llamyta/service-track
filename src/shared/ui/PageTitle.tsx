@@ -5,5 +5,5 @@ type PageTitleProps = {
 }
 
 export function PageTitle({ children }: PageTitleProps) {
-  return <h1 className="text-display font-semibold">{children}</h1>
+  return <h1 className="text-display font-semibold text-balance break-words">{children}</h1>
 }

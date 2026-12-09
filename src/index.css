@@ -38,4 +38,13 @@
 
   /* Max content width on wide screens (docs/design.md → Layout) */
   --container-content: 1040px;
+
+  /* Mobile drawer entrance, only after the user opens it (docs/design.md → Movimiento) */
+  --animate-drawer-in: drawer-in 200ms ease-out;
+
+  @keyframes drawer-in {
+    from {
+      translate: 100% 0;
+    }
+  }
 }
