@@ -66,6 +66,7 @@ src/
 ├── state/
 │   ├── StoreProvider.tsx   contexto con vehículos y registros
 │   ├── useStore.ts         hook que expone los datos y las acciones
+│   ├── useToday.ts         fecha local de hoy; cambia a medianoche y al volver a la pestaña
 │   └── index.ts
 ├── features/
 │   ├── vehicles/
