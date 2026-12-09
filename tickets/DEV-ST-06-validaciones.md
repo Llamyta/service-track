@@ -2,7 +2,7 @@
 id: DEV-ST-06
 title: Definir las validaciones de vehículos y registros
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,14 +13,14 @@ Depende de: DEV-ST-02.
 
 ## Tareas
 
-- [ ] Escribir primero los tests.
-- [ ] Crear en `domain/validation.ts` los esquemas de estructura de `Vehicle`, `ServiceRecord` y de los datos guardados (`version`, `vehicles`, `services`), con `taskIds` y `disabledTaskIds` sin repetir.
-- [ ] Reglas del vehículo: marca y modelo del catálogo, año dentro del rango del modelo, km enteros ≥ 0, placa sin espacios al inicio ni al final, en mayúsculas y de 10 caracteres como máximo, sin validar su formato ni que sea única.
-- [ ] Reglas del km: el km actual no puede ser menor que `initialKm` ni que el km del registro más alto (RF-05); `initialKm` solo se puede editar si el vehículo no tiene registros y no puede ser mayor que el km actual (RF-04).
-- [ ] Reglas del registro: fecha no futura, costo obligatorio y ≥ 0, taller obligatorio, al menos una tarea (del plan o "Otro"), nombres de "Otro" no vacíos.
-- [ ] Tareas del registro: al crearlo, solo ids del plan efectivo; al editarlo, también los que el registro ya tenía.
-- [ ] Advertencia (no error) si el km no es coherente con registros de fecha anterior o posterior del mismo vehículo.
-- [ ] Mensajes de error en español y en lenguaje simple.
+- [x] Escribir primero los tests.
+- [x] Crear en `domain/validation.ts` los esquemas de estructura de `Vehicle`, `ServiceRecord` y de los datos guardados (`version`, `vehicles`, `services`), con `taskIds` y `disabledTaskIds` sin repetir.
+- [x] Reglas del vehículo: marca y modelo del catálogo, año dentro del rango del modelo, km enteros ≥ 0, placa sin espacios al inicio ni al final, en mayúsculas y de 10 caracteres como máximo, sin validar su formato ni que sea única.
+- [x] Reglas del km: el km actual no puede ser menor que `initialKm` ni que el km del registro más alto (RF-05); `initialKm` solo se puede editar si el vehículo no tiene registros y no puede ser mayor que el km actual (RF-04).
+- [x] Reglas del registro: fecha no futura, costo obligatorio y ≥ 0, taller obligatorio, al menos una tarea (del plan o "Otro"), nombres de "Otro" no vacíos.
+- [x] Tareas del registro: al crearlo, solo ids del plan efectivo; al editarlo, también los que el registro ya tenía.
+- [x] Advertencia (no error) si el km no es coherente con registros de fecha anterior o posterior del mismo vehículo.
+- [x] Mensajes de error en español y en lenguaje simple.
 
 ## Criterios de aceptación
 
