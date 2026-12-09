@@ -85,6 +85,52 @@ export type UserData = {
   services: ServiceRecord[]
 }
 
+// ── Form data ───────────────────────────────────────────────────────────
+
+/** Vehicle fields as the form holds them; `initialKm` only when editing. */
+export type VehicleFormValues = {
+  brandId: string
+  modelId: string
+  year: number
+  nickname: string
+  plate: string
+  currentKm: number
+  initialKm?: number
+}
+
+/** Validated and normalized vehicle data, ready for the operations. */
+export type VehicleInput = {
+  brandId: string
+  modelId: string
+  year: number
+  nickname?: string
+  plate?: string
+  currentKm: number
+  initialKm?: number
+}
+
+/** Service record fields as the form holds them; the cost already in cents. */
+export type ServiceFormValues = {
+  date: IsoDate
+  km: number
+  costCents: number
+  workshop: string
+  taskIds: TaskId[]
+  customTasks: string[]
+  notes: string
+}
+
+/** Validated and normalized service record data, ready for the operations. */
+export type ServiceInput = {
+  date: IsoDate
+  km: number
+  costCents: number
+  workshop: string
+  taskIds: TaskId[]
+  customTasks: string[]
+  notes?: string
+}
+
 // ── Calculated data (never stored) ──────────────────────────────────────
 
 /** When one task of a vehicle's effective plan is due, before its status. */
