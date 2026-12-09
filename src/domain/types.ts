@@ -177,3 +177,12 @@ export type FieldErrors = Record<string, string>
 
 /** An operation returns the new data, or the errors and leaves the data as it was. */
 export type OperationResult = { ok: true; data: UserData } | { ok: false; errors: FieldErrors }
+
+/** Summary of a vehicle's history (RF-15). */
+export type HistorySummary = {
+  /** Sum of every visit's cost, in cents. */
+  totalCents: number
+  visitCount: number
+  /** Absent while the vehicle has no records. */
+  lastVisitDate?: IsoDate
+}
