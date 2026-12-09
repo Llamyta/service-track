@@ -100,4 +100,4 @@ Los tests del dominio usan fechas fijas, así que dan el mismo resultado cualqui
 
 | Fecha | Navegador | Quién la hizo | Resultado | Observaciones |
 | --- | --- | --- | --- | --- |
-| _completar_ | _completar_ | _completar_ | _completar_ | _completar_ |
+| 2026-12-09 | Chrome (macOS) | Equipo | ✅ Pasa | `Tab` recorre las acciones en orden y `Enter` las ejecuta; el flujo principal se completa sin mouse. El foco se ve siempre con un borde violeta (`primary`). En la vista de celular, el menú se abre con `Enter` y el foco pasa al botón de cerrar. `Esc` no hace nada en las pantallas normales, como corresponde: solo cierra el diálogo de confirmación y el menú del celular (cubierto por `ConfirmDialog.test.tsx`) |

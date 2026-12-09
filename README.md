@@ -75,6 +75,9 @@ Los vehículos y el historial se guardan solo en el `localStorage` del navegador
 
 - Si cambias de navegador o de dispositivo, no vas a ver tus datos.
 - Si borras los datos del navegador, se pierden.
+- El `localStorage` no está cifrado: cualquiera con acceso a ese navegador puede leerlo. No guardes información sensible en las notas.
+
+El texto que escribes (apodos, talleres, notas) se muestra siempre como texto: React lo escapa y la app no usa `dangerouslySetInnerHTML`, así que no se puede inyectar HTML ni scripts.
 
 ## Requisitos
 
@@ -135,3 +138,5 @@ Vite, React y TypeScript (modo `strict`), React Router, Tailwind CSS, Vitest con
 ## Despliegue
 
 `pnpm build` genera un sitio estático en `dist/`, sin variables de entorno. Las rutas son URLs normales (`/vehicles/:id`), así que el hosting tiene que devolver `index.html` para cualquier ruta. Netlify y Vercel lo permiten con una regla de reescritura; GitHub Pages no lo permite de forma nativa. Más detalle en [docs/architecture.md](docs/architecture.md) → Despliegue.
+
+Abrir `dist/index.html` con doble clic no funciona: el navegador bloquea los módulos de JavaScript que se cargan desde `file://`. Para probar el build en tu computadora, usa `pnpm preview`.
