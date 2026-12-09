@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Button } from './Button.tsx'
+import { formFullRowClasses } from './fieldClasses.ts'
 
 type FormActionsProps = {
   /** An error that belongs to no field, such as a vehicle that no longer exists. */
@@ -9,10 +10,10 @@ type FormActionsProps = {
   cancel: ReactNode
 }
 
-/** "Guardar" (the screen's primary button) and its cancel link. */
+/** "Guardar" (the screen's primary button) and its cancel link, on a row of their own. */
 export function FormActions({ rootError, isSaving, cancel }: FormActionsProps) {
   return (
-    <>
+    <div className={`flex flex-col gap-5 ${formFullRowClasses}`}>
       {rootError && (
         <p role="alert" className="font-medium text-danger">
           {rootError}
@@ -24,6 +25,6 @@ export function FormActions({ rootError, isSaving, cancel }: FormActionsProps) {
         </Button>
         {cancel}
       </div>
-    </>
+    </div>
   )
 }

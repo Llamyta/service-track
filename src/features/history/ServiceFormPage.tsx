@@ -28,7 +28,7 @@ export function ServiceFormPage() {
       return <ServiceNotFound vehicleId={vehicle.id} />
     }
     return (
-      <section className="flex w-full max-w-form flex-col gap-6">
+      <section className="flex w-full flex-col gap-6">
         <PageTitle>Editar mantenimiento</PageTitle>
         <Card className="p-5 sm:p-6">
           <ServiceForm vehicle={vehicle} editing={editing} origin={origin} />
@@ -38,7 +38,7 @@ export function ServiceFormPage() {
   }
 
   return (
-    <section className="flex w-full max-w-form flex-col gap-6">
+    <section className="flex w-full flex-col gap-6">
       <PageTitle>Registrar mantenimiento</PageTitle>
       <Card className="p-5 sm:p-6">
         <ServiceForm

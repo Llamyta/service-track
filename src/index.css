@@ -41,9 +41,6 @@
   /* Max content width on wide screens (docs/design.md → Layout) */
   --container-content: 1040px;
 
-  /* Comfortable reading width of forms on wide screens (docs/design.md → Layout) */
-  --container-form: 560px;
-
   /* Mobile drawer entrance, only after the user opens it (docs/design.md → Movimiento) */
   --animate-drawer-in: drawer-in 200ms ease-out;
 

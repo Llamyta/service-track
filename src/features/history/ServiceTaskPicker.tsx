@@ -1,7 +1,12 @@
 import { useFormContext } from 'react-hook-form'
 import { getTaskName } from '../../domain/catalog.ts'
 import type { Catalog, TaskId } from '../../domain/types.ts'
-import { CheckboxField, TaskIcon } from '../../shared/ui/index.ts'
+import {
+  CheckboxField,
+  TaskIcon,
+  formChoiceGridClasses,
+  formFullRowClasses,
+} from '../../shared/ui/index.ts'
 import { CustomTaskList } from './CustomTaskList.tsx'
 import type { ServiceFormFields } from './serviceFormFields.ts'
 
@@ -23,22 +28,27 @@ export function ServiceTaskPicker({ catalog, taskIds }: ServiceTaskPickerProps) 
   const error = errors.taskIds?.message
 
   return (
-    <fieldset className="flex flex-col gap-2" aria-describedby={error ? 'task-error' : undefined}>
+    <fieldset
+      className={`flex flex-col gap-2 ${formFullRowClasses}`}
+      aria-describedby={error ? 'task-error' : undefined}
+    >
       <legend className="font-medium">Tareas realizadas</legend>
       <p className="mb-1 text-sm text-muted">Marca todo lo que se hizo en esta visita.</p>
-      {taskIds.map((taskId) => (
-        <CheckboxField
-          key={taskId}
-          value={taskId}
-          label={
-            <span className="flex items-center gap-3">
-              <TaskIcon taskId={taskId} />
-              <span>{getTaskName(catalog, taskId)}</span>
-            </span>
-          }
-          {...register('taskIds')}
-        />
-      ))}
+      <div className={formChoiceGridClasses}>
+        {taskIds.map((taskId) => (
+          <CheckboxField
+            key={taskId}
+            value={taskId}
+            label={
+              <span className="flex items-center gap-3">
+                <TaskIcon taskId={taskId} />
+                <span>{getTaskName(catalog, taskId)}</span>
+              </span>
+            }
+            {...register('taskIds')}
+          />
+        ))}
+      </div>
       <CustomTaskList />
       {error && (
         <p id="task-error" className="text-sm font-medium text-danger">

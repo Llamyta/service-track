@@ -2,6 +2,7 @@ import { useFormContext, useWatch } from 'react-hook-form'
 import { getServiceKmWarning } from '../../domain/validation.ts'
 import { useStore } from '../../state/index.ts'
 import { parseWholeNumber } from '../../shared/format.ts'
+import { formFullRowClasses } from '../../shared/ui/index.ts'
 import type { ServiceFormFields } from './serviceFormFields.ts'
 
 type KmWarningProps = {
@@ -27,7 +28,10 @@ export function KmWarning({ vehicleId, editingId }: KmWarningProps) {
     return null
   }
   return (
-    <p role="status" className="rounded-control bg-primary-soft p-3 text-sm text-pretty">
+    <p
+      role="status"
+      className={`rounded-control bg-primary-soft p-3 text-sm text-pretty ${formFullRowClasses}`}
+    >
       {warning}
     </p>
   )
