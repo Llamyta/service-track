@@ -13,6 +13,8 @@
   --color-line: #e3e5ec;
   --color-primary: #4f46e5;
   --color-primary-soft: #ecebfd;
+  --color-danger: #b71c1c;
+  --color-danger-soft: #fdecec;
 
   --color-status-overdue: #b71c1c;
   --color-status-overdue-soft: #fdecec;

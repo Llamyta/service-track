@@ -1,3 +1,5 @@
+import { ALERT_COUNT_CLASSES } from '../../shared/ui/index.ts'
+
 type NotificationBadgeProps = {
   count: number
 }
@@ -10,7 +12,7 @@ export function NotificationBadge({ count }: NotificationBadgeProps) {
   }
 
   return (
-    <span className="rounded-full bg-status-overdue-soft px-2 text-sm font-semibold tabular-nums text-status-overdue">
+    <span className={`rounded-full px-2 text-sm font-semibold tabular-nums ${ALERT_COUNT_CLASSES}`}>
       {count}
       <span className="sr-only"> vencidas o urgentes</span>
     </span>

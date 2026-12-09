@@ -2,7 +2,7 @@
 id: DEV-ST-10
 title: Crear la UI compartida y el formato de números
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,12 +13,12 @@ Depende de: DEV-ST-01.
 
 ## Tareas
 
-- [ ] Crear `shared/format.ts` con el formato `es-BO` de km (45.000 km), montos en Bs a partir de centavos (Bs 350,00) y fechas (RNF-06), con `Intl.NumberFormat` e `Intl.DateTimeFormat`.
-- [ ] Crear el mapeo único de estados en `shared/ui`: color, fondo suave y texto de cada estado ("Vencido", "Urgente", "Próximo", "Al día", "Sin registro"). Es el único lugar con las clases de los colores de estado.
-- [ ] Crear `StatusBadge` (píldora con el texto del estado sobre su fondo suave) y la barra lateral de estado de las tarjetas ("Próximo" usa `status-upcoming-accent`), siempre con texto (RNF-05).
-- [ ] Crear los componentes de tarjeta, botón principal y secundario, campos de formulario con label y error, diálogo de confirmación y estado vacío.
-- [ ] Crear los íconos de las tareas del plan y el de "Otro" como SVG (`docs/design.md` → Íconos).
-- [ ] Escribir tests de `shared/format.ts`.
+- [x] Crear `shared/format.ts` con el formato `es-BO` de km (45.000 km), montos en Bs a partir de centavos (Bs 350,00) y fechas (RNF-06), con `Intl.NumberFormat` e `Intl.DateTimeFormat`.
+- [x] Crear el mapeo único de estados en `shared/ui`: color, fondo suave y texto de cada estado ("Vencido", "Urgente", "Próximo", "Al día", "Sin registro"). Es el único lugar con las clases de los colores de estado.
+- [x] Crear `StatusBadge` (píldora con el texto del estado sobre su fondo suave) y la barra lateral de estado de las tarjetas ("Próximo" usa `status-upcoming-accent`), siempre con texto (RNF-05).
+- [x] Crear los componentes de tarjeta, botón principal y secundario, campos de formulario con label y error, diálogo de confirmación y estado vacío.
+- [x] Crear los íconos de las tareas del plan y el de "Otro" como SVG (`docs/design.md` → Íconos).
+- [x] Escribir tests de `shared/format.ts`.
 
 ## Criterios de aceptación
 
