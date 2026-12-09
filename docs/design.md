@@ -41,6 +41,7 @@ Los tonos vienen de `docs/requirements.md` → Estados de las notificaciones (ro
 - Todas las combinaciones de texto sobre su fondo suave, sobre blanco y sobre el fondo de la app cumplen el contraste AA (4,5:1). El blanco sobre `primary` también (6,3:1).
 - `danger` tiene el mismo tono que "Vencido", pero es otro token: los errores y las acciones destructivas no son un estado, así que no usan los colores de estado.
 - Los colores de estado se usan solo para estados, siempre acompañados de su texto ("Vencido", "Urgente", "Próximo", "Al día", "Sin registro"), como pide RNF-05. En el código salen de un único mapeo en `shared/ui`.
+- El estado que `docs/requirements.md` llama **Realizado** se muestra en la interfaz con el texto "Al día": la tarea tiene un registro y todavía no le toca. En los requerimientos y en este documento, "Realizado" y "Al día" son el mismo estado (`done`).
 
 ## Tipografía
 
