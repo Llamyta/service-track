@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { RouterProvider, createMemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ErrorBoundary } from './ErrorBoundary.tsx'
@@ -145,5 +145,14 @@ describe('app routes', () => {
 
     const vehiclesLink = screen.getByRole('link', { name: 'Vehículos' })
     expect(vehiclesLink.getAttribute('aria-current')).toBe('page')
+  })
+
+  it('goes back to "Mis vehículos" from the app name in the header', async () => {
+    storeSampleData()
+    renderAt('/notifications')
+
+    fireEvent.click(screen.getByRole('link', { name: 'ServiceTrack' }))
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Mis vehículos' })).toBeTruthy()
   })
 })
