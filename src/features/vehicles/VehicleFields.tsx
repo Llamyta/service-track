@@ -1,4 +1,4 @@
-import { useFormContext } from 'react-hook-form'
+import { useFormContext, useWatch } from 'react-hook-form'
 import { findModel, getModels, getModelYears } from '../../domain/catalog.ts'
 import { useStore } from '../../state/index.ts'
 import { SelectField, TextField } from '../../shared/ui/index.ts'
@@ -13,11 +13,11 @@ export function VehicleFields() {
   const {
     register,
     setValue,
-    watch,
     formState: { errors },
   } = useFormContext<VehicleFormFields>()
-  const brandId = watch('brandId')
-  const modelId = watch('modelId')
+  const [brandId, modelId] = useWatch<VehicleFormFields, ['brandId', 'modelId']>({
+    name: ['brandId', 'modelId'],
+  })
   const models = getModels(catalog, brandId)
   const model = findModel(catalog, brandId, modelId)
   // Newest first: most vehicles are recent.

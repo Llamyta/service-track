@@ -185,6 +185,31 @@ describe('calculateVehicleTasks', () => {
     ])
   })
 
+  it('calculates a re-enabled task from its last record, as if it was never disabled', () => {
+    const oilRecord = makeService({ date: '2026-10-15', km: 40000 })
+    const disabled = makeVehicle({ disabledTaskIds: ['oil'] })
+
+    const whileDisabled = calculateVehicleTasks({
+      catalog,
+      vehicle: disabled,
+      services: [oilRecord],
+      today: TODAY,
+    })
+    const reEnabled = calculateVehicleTasks({
+      catalog,
+      vehicle: { ...disabled, disabledTaskIds: [] },
+      services: [oilRecord],
+      today: TODAY,
+    })
+
+    expect(whileDisabled.map((task) => task.planItem.task)).not.toContain('oil')
+    expect(reEnabled.find((task) => task.planItem.task === 'oil')).toMatchObject({
+      lastService: oilRecord,
+      dueKm: 45000,
+      status: 'urgent',
+    })
+  })
+
   it('leaves out the tasks the user disabled for the vehicle', () => {
     const vehicle = makeVehicle({ disabledTaskIds: ['batteryCheck', 'oil'] })
 
