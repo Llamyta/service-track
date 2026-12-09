@@ -2,6 +2,7 @@ import { Outlet } from 'react-router'
 import { useHeaderAlertCount } from '../state/index.ts'
 import { MainNavLinks } from './MainNavLinks.tsx'
 import { MobileNav } from './MobileNav.tsx'
+import { NoticeBanner } from './NoticeBanner.tsx'
 import { SaveErrorBanner } from './SaveErrorBanner.tsx'
 
 export function Layout() {
@@ -19,6 +20,7 @@ export function Layout() {
         </div>
       </header>
       <SaveErrorBanner />
+      <NoticeBanner />
       <main className="mx-auto max-w-content px-4 py-6">
         <Outlet />
       </main>

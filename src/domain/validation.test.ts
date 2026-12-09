@@ -294,6 +294,13 @@ describe('service form', () => {
     ).toBe(true)
   })
 
+  it('reports a missing task together with the other errors', () => {
+    const errors = errorsOf(createSchema, { ...serviceValues, workshop: '', taskIds: [] })
+
+    expect(errors).toHaveProperty('workshop')
+    expect(errors).toHaveProperty('taskIds')
+  })
+
   it('does not accept an "Otro" task without a name', () => {
     expect(errorsOf(createSchema, { ...serviceValues, customTasks: ['  '] })).toHaveProperty(
       'customTasks.0',

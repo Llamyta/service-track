@@ -2,7 +2,7 @@
 id: DEV-ST-15
 title: Construir el formulario para registrar un mantenimiento
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,14 +13,14 @@ Depende de: DEV-ST-14.
 
 ## Tareas
 
-- [ ] Construir `ServiceFormPage` en modo alta con React Hook Form: fecha (hoy por defecto), km (el actual por defecto), costo total en Bs, taller, tareas del plan efectivo, tareas "Otro" con nombre libre y notas.
-- [ ] Si la URL trae `?task=`, esa tarea viene marcada (RF-11); sin `?task=`, ninguna tarea viene marcada (`docs/architecture.md` → Vistas y rutas).
-- [ ] Mostrar los errores junto a cada campo y la advertencia de km incoherente, que no bloquea el guardado.
-- [ ] Desactivar el botón mientras se guarda y evitar envíos dobles; "Cancelar" vuelve sin guardar.
-- [ ] Convertir el costo de Bs a centavos al leer el formulario.
-- [ ] Al guardar, volver a la pantalla de origen y mostrar "Mantenimiento registrado"; la tarea cambia de estado con una transición breve que respeta `prefers-reduced-motion` (`docs/design.md` → Movimiento).
-- [ ] Si el vehículo de la URL no existe, mostrar un mensaje con un enlace a Mis vehículos.
-- [ ] Escribir el test del flujo "registrar mantenimiento" (`CLAUDE.md` → Tests).
+- [x] Construir `ServiceFormPage` en modo alta con React Hook Form: fecha (hoy por defecto), km (el actual por defecto), costo total en Bs, taller, tareas del plan efectivo, tareas "Otro" con nombre libre y notas.
+- [x] Si la URL trae `?task=`, esa tarea viene marcada (RF-11); sin `?task=`, ninguna tarea viene marcada (`docs/architecture.md` → Vistas y rutas).
+- [x] Mostrar los errores junto a cada campo y la advertencia de km incoherente, que no bloquea el guardado.
+- [x] Desactivar el botón mientras se guarda y evitar envíos dobles; "Cancelar" vuelve sin guardar.
+- [x] Convertir el costo de Bs a centavos al leer el formulario.
+- [x] Al guardar, volver a la pantalla de origen y mostrar "Mantenimiento registrado"; la tarea cambia de estado con una transición breve que respeta `prefers-reduced-motion` (`docs/design.md` → Movimiento).
+- [x] Si el vehículo de la URL no existe, mostrar un mensaje con un enlace a Mis vehículos.
+- [x] Escribir el test del flujo "registrar mantenimiento" (`CLAUDE.md` → Tests).
 
 ## Criterios de aceptación
 

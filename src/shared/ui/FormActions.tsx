@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Button } from '../../shared/ui/index.ts'
+import { Button } from './Button.tsx'
 
 type FormActionsProps = {
   /** An error that belongs to no field, such as a vehicle that no longer exists. */

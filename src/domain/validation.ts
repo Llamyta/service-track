@@ -230,10 +230,20 @@ export function createServiceFormSchema({
       customTasks: z.array(z.string().trim().min(1, 'Escribe el nombre del mantenimiento')),
       notes: optionalText,
     })
-    .refine((values) => values.taskIds.length + values.customTasks.length > 0, {
-      path: ['taskIds'],
-      message: 'Elige al menos una tarea o agrega un mantenimiento "Otro"',
-    })
+    .refine(
+      (values) => {
+        const taskCount = Array.isArray(values.taskIds) ? values.taskIds.length : 0
+        const customCount = Array.isArray(values.customTasks) ? values.customTasks.length : 0
+        return taskCount + customCount > 0
+      },
+      {
+        path: ['taskIds'],
+        message: 'Elige al menos una tarea o agrega un mantenimiento "Otro"',
+        // Zod skips object checks when a field already failed; run it anyway
+        // so the form shows every error on the first try.
+        when: () => true,
+      },
+    )
 }
 
 type KmWarningParams = {

@@ -46,3 +46,23 @@ export function parseWholeNumber(text: string): number {
   const digits = text.replace(/[.\s]/g, '')
   return /^\d+$/.test(digits) ? Number(digits) : Number.NaN
 }
+
+/**
+ * Reads an amount in bolivianos as the user types it and returns cents:
+ * "350" → 35000, "1.500,50" → 150050. In es-BO the comma is the decimal
+ * mark; without a comma, a dot followed by one or two digits is read as
+ * decimals ("350.50"), and any other dot as a thousands separator.
+ * Anything else gives NaN, which the domain validation reports.
+ */
+export function parseBsToCents(text: string): number {
+  let normalized = text.replace(/\s/g, '')
+  if (normalized.includes(',')) {
+    normalized = normalized.replace(/\./g, '').replace(',', '.')
+  } else if (!/\.\d{1,2}$/.test(normalized)) {
+    normalized = normalized.replace(/\./g, '')
+  }
+  if (!/^\d+(\.\d{1,2})?$/.test(normalized)) {
+    return Number.NaN
+  }
+  return Math.round(Number(normalized) * CENTS_PER_BOLIVIANO)
+}

@@ -1,6 +1,7 @@
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { calculateVehicleTasks } from '../../domain/status.ts'
 import { useStore } from '../../state/index.ts'
+import { readNavigationNotice } from '../../shared/navigationNotice.ts'
 import { primaryButtonClasses, secondaryButtonClasses } from '../../shared/ui/index.ts'
 import { CurrentKmForm } from './CurrentKmForm.tsx'
 import { NextServiceSticker } from './NextServiceSticker.tsx'
@@ -15,6 +16,7 @@ import { VehicleNotFound } from './VehicleNotFound.tsx'
 export function VehicleDetailPage() {
   const { id } = useParams()
   const { vehicles, services, catalog, today } = useStore()
+  const updatedTaskIds = readNavigationNotice(useLocation().state)?.updatedTaskIds ?? []
   const vehicle = vehicles.find((candidate) => candidate.id === id)
 
   if (!vehicle) {
@@ -45,7 +47,12 @@ export function VehicleDetailPage() {
           <ul className="flex flex-col gap-3">
             {tasks.map((task) => (
               <li key={task.planItem.task}>
-                <TaskCard vehicleId={vehicle.id} catalog={catalog} task={task} />
+                <TaskCard
+                  vehicleId={vehicle.id}
+                  catalog={catalog}
+                  task={task}
+                  isJustUpdated={updatedTaskIds.includes(task.planItem.task)}
+                />
               </li>
             ))}
           </ul>

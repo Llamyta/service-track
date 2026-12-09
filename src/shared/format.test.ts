@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatBs, formatDate, formatKm, parseWholeNumber } from './format.ts'
+import { formatBs, formatDate, formatKm, parseBsToCents, parseWholeNumber } from './format.ts'
 
 describe('formatKm', () => {
   it('shows 45000 as "45.000 km"', () => {
@@ -50,5 +50,27 @@ describe('parseWholeNumber', () => {
     expect(parseWholeNumber('abc')).toBeNaN()
     expect(parseWholeNumber('10,5')).toBeNaN()
     expect(parseWholeNumber('-5')).toBeNaN()
+  })
+})
+
+describe('parseBsToCents', () => {
+  it('reads bolivianos in the es-BO format and stores them in cents', () => {
+    expect(parseBsToCents('350')).toBe(35000)
+    expect(parseBsToCents('350,5')).toBe(35050)
+    expect(parseBsToCents('1.500,50')).toBe(150050)
+    expect(parseBsToCents(' 1 500 ')).toBe(150000)
+    expect(parseBsToCents('0')).toBe(0)
+  })
+
+  it('also reads a dot followed by one or two digits as the decimal point', () => {
+    expect(parseBsToCents('350.50')).toBe(35050)
+    expect(parseBsToCents('1.500')).toBe(150000)
+  })
+
+  it('gives NaN for an empty field or something that is not an amount', () => {
+    expect(parseBsToCents('')).toBeNaN()
+    expect(parseBsToCents('abc')).toBeNaN()
+    expect(parseBsToCents('10,555')).toBeNaN()
+    expect(parseBsToCents('-50')).toBeNaN()
   })
 })
