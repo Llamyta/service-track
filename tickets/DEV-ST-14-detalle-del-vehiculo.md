@@ -2,7 +2,7 @@
 id: DEV-ST-14
 title: Construir el detalle del vehículo
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,14 +13,14 @@ Depende de: DEV-ST-11.
 
 ## Tareas
 
-- [ ] Construir el encabezado de `VehicleDetailPage`: ícono del auto en círculo `primary-soft`, apodo, marca, modelo y año (o "Modelo no disponible"), y la placa en su píldora.
-- [ ] Construir el sticker de próximo servicio con la tarea más urgente, su km o fecha, su estado y un botón para registrarla.
-- [ ] Listar las tareas activas con ícono, nombre, km y fecha en que tocan, lo que falta o el atraso en km y en días, y su estado; las tareas sin estado en gris como "Sin registro", al final (RF-09).
-- [ ] Agregar "Marcar como realizado" en cada tarea, que abre el formulario de registro con esa tarea marcada (`?task=`, RF-10 y RF-11).
-- [ ] Agregar "Actualizar km" con validación (RF-05); el botón se desactiva mientras se guarda.
-- [ ] Agregar los accesos a "Registrar mantenimiento" (botón principal), al historial y a editar el vehículo, que es donde se activan o desactivan tareas (`docs/requirements.md` → Vistas).
-- [ ] En computadora, encabezado y sticker en la columna izquierda y tareas a la derecha.
-- [ ] Si el id de la URL no existe, mostrar un mensaje con un enlace a Mis vehículos.
+- [x] Construir el encabezado de `VehicleDetailPage`: ícono del auto en círculo `primary-soft`, apodo, marca, modelo y año (o "Modelo no disponible"), y la placa en su píldora.
+- [x] Construir el sticker de próximo servicio con la tarea más urgente, su km o fecha, su estado y un botón para registrarla.
+- [x] Listar las tareas activas con ícono, nombre, km y fecha en que tocan, lo que falta o el atraso en km y en días, y su estado; las tareas sin estado en gris como "Sin registro", al final (RF-09).
+- [x] Agregar "Marcar como realizado" en cada tarea, que abre el formulario de registro con esa tarea marcada (`?task=`, RF-10 y RF-11).
+- [x] Agregar "Actualizar km" con validación (RF-05); el botón se desactiva mientras se guarda.
+- [x] Agregar los accesos a "Registrar mantenimiento" (botón principal), al historial y a editar el vehículo, que es donde se activan o desactivan tareas (`docs/requirements.md` → Vistas).
+- [x] En computadora, encabezado y sticker en la columna izquierda y tareas a la derecha.
+- [x] Si el id de la URL no existe, mostrar un mensaje con un enlace a Mis vehículos.
 
 ## Criterios de aceptación
 
