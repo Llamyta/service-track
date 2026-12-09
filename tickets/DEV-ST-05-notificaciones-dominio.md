@@ -2,7 +2,7 @@
 id: DEV-ST-05
 title: Calcular las notificaciones y los contadores
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,12 +13,12 @@ Depende de: DEV-ST-04.
 
 ## Tareas
 
-- [ ] Escribir primero los tests.
-- [ ] Crear `domain/notifications.ts` con una función que devuelva las notificaciones de todos los vehículos: cada tarea con su vehículo y su estado, sin las tareas `none` ni las desactivadas, ordenadas por estado y consumo.
-- [ ] Calcular la cantidad de notificaciones por estado (RF-20).
-- [ ] Calcular los pendientes de cada vehículo: cantidad de tareas vencidas, urgentes y próximas (RF-03).
-- [ ] Calcular el contador del encabezado: vencidas más urgentes de todos los vehículos (RF-22).
-- [ ] Las tareas de tipo "Otro" nunca generan notificaciones (RF-17).
+- [x] Escribir primero los tests.
+- [x] Crear `domain/notifications.ts` con una función que devuelva las notificaciones de todos los vehículos: cada tarea con su vehículo y su estado, sin las tareas `none` ni las desactivadas, ordenadas por estado y consumo.
+- [x] Calcular la cantidad de notificaciones por estado (RF-20).
+- [x] Calcular los pendientes de cada vehículo: cantidad de tareas vencidas, urgentes y próximas (RF-03).
+- [x] Calcular el contador del encabezado: vencidas más urgentes de todos los vehículos (RF-22).
+- [x] Las tareas de tipo "Otro" nunca generan notificaciones (RF-17).
 
 ## Criterios de aceptación
 

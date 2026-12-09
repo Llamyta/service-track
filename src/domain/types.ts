@@ -105,3 +105,18 @@ export type TaskDueDates = {
 export type TaskDue = TaskDueDates & {
   status: TaskStatus
 }
+
+/** Statuses shown as notifications: tasks without status are left out. */
+export type NotificationStatus = Exclude<TaskStatus, 'none'>
+
+/**
+ * One task of one vehicle in the notifications view (RF-18). Not named
+ * `Notification` so it does not clash with the browser's Notification type.
+ */
+export type TaskNotification = Omit<TaskDue, 'status'> & {
+  status: NotificationStatus
+  vehicle: Vehicle
+}
+
+/** Pending tasks of a vehicle, shown on its card (RF-03). */
+export type PendingCounts = Record<Extract<TaskStatus, 'overdue' | 'urgent' | 'upcoming'>, number>
