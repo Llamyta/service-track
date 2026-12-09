@@ -2,7 +2,7 @@
 id: DEV-ST-04
 title: Calcular el estado de cada tarea y su orden
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,11 +13,11 @@ Depende de: DEV-ST-03.
 
 ## Tareas
 
-- [ ] Escribir primero los tests con los umbrales exactos y los ejemplos de `docs/requirements.md`.
-- [ ] Crear `domain/status.ts` con una función que devuelva el estado de una tarea a partir de su vencimiento, usando los umbrales de `domain/config.ts`, evaluados en orden: vencido, urgente, próximo, realizado.
-- [ ] Si la tarea vence por km y por tiempo, tomar el estado más urgente de los dos.
-- [ ] Una tarea sin registros y a la que le faltan más de 2.000 km y más de 45 días queda en `none`.
-- [ ] Crear una función que calcule todas las tareas de un vehículo (vencimiento y estado) y las ordene por estado y, dentro de cada estado, por consumo de mayor a menor, con las `none` al final.
+- [x] Escribir primero los tests con los umbrales exactos y los ejemplos de `docs/requirements.md`.
+- [x] Crear `domain/status.ts` con una función que devuelva el estado de una tarea a partir de su vencimiento, usando los umbrales de `domain/config.ts`, evaluados en orden: vencido, urgente, próximo, realizado.
+- [x] Si la tarea vence por km y por tiempo, tomar el estado más urgente de los dos.
+- [x] Una tarea sin registros y a la que le faltan más de 2.000 km y más de 45 días queda en `none`.
+- [x] Crear una función que calcule todas las tareas de un vehículo (vencimiento y estado) y las ordene por estado y, dentro de cada estado, por consumo de mayor a menor, con las `none` al final.
 
 ## Criterios de aceptación
 
