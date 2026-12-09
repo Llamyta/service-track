@@ -2,7 +2,7 @@
 id: DEV-ST-11
 title: Construir la vista Mis vehículos
 assignee: -
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,11 +13,11 @@ Depende de: DEV-ST-09 y DEV-ST-10.
 
 ## Tareas
 
-- [ ] Construir `VehicleListPage` con una tarjeta por vehículo: apodo, marca y modelo, placa (si tiene), km actual y cantidad de tareas vencidas, urgentes y próximas, cada una con su texto.
-- [ ] Si el modelo ya no existe en el catálogo, mostrar "Modelo no disponible".
-- [ ] Cada tarjeta abre el detalle del vehículo y la vista tiene el botón "Agregar vehículo".
-- [ ] Estado vacío: "Agrega tu primer vehículo para ver qué mantenimientos le tocan", con su botón (`docs/design.md` → Textos).
-- [ ] Grilla de 2 o 3 columnas en computadora y una columna en celular.
+- [x] Construir `VehicleListPage` con una tarjeta por vehículo: apodo, marca y modelo, placa (si tiene), km actual y cantidad de tareas vencidas, urgentes y próximas, cada una con su texto.
+- [x] Si el modelo ya no existe en el catálogo, mostrar "Modelo no disponible".
+- [x] Cada tarjeta abre el detalle del vehículo y la vista tiene el botón "Agregar vehículo".
+- [x] Estado vacío: "Agrega tu primer vehículo para ver qué mantenimientos le tocan", con su botón (`docs/design.md` → Textos).
+- [x] Grilla de 2 o 3 columnas en computadora y una columna en celular.
 
 ## Criterios de aceptación
 
