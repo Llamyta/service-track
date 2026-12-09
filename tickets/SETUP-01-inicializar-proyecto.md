@@ -2,7 +2,7 @@
 id: SETUP-01
 title: Inicializar el proyecto con Vite, React y TypeScript
 assignee: Llamyta
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -11,12 +11,12 @@ Crear la base de la aplicación con Vite + React + TypeScript, usando pnpm como 
 
 ## Tareas
 
-- [ ] Crear el proyecto con la plantilla `react-ts` de Vite en la raíz del repo, sin borrar `CLAUDE.md`, `docs/` ni `tickets/`.
-- [ ] Verificar que `tsconfig` tenga `"strict": true`.
-- [ ] Cambiar el título de `index.html` a "ServiceTrack" y poner `lang="es"`.
-- [ ] Quitar el contenido de ejemplo de la plantilla (logos, contador, estilos de demo).
-- [ ] Confirmar que `.gitignore` ignora `node_modules/` y `dist/`.
-- [ ] Commitear `pnpm-lock.yaml`.
+- [x] Crear el proyecto con la plantilla `react-ts` de Vite en la raíz del repo, sin borrar `CLAUDE.md`, `docs/` ni `tickets/`.
+- [x] Verificar que `tsconfig` tenga `"strict": true`.
+- [x] Cambiar el título de `index.html` a "ServiceTrack" y poner `lang="es"`.
+- [x] Quitar el contenido de ejemplo de la plantilla (logos, contador, estilos de demo).
+- [x] Confirmar que `.gitignore` ignora `node_modules/` y `dist/`.
+- [x] Commitear `pnpm-lock.yaml`.
 
 ## Criterios de aceptación
 
