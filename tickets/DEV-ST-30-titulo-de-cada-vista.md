@@ -2,7 +2,7 @@
 id: DEV-ST-30
 title: Mostrar en la pestaña del navegador el título de cada vista
 assignee: Isabel
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -15,10 +15,10 @@ Depende de: DEV-ST-10 (UI compartida).
 
 ## Tareas
 
-- [ ] `docs/design.md` → Textos: el título de la pestaña es "<título de la vista> · ServiceTrack", y en "Mis vehículos" puede ser solo "ServiceTrack".
-- [ ] En `PageTitle`, renderizar también un `<title>` con ese formato. Si el título no es texto simple (por ejemplo, el detalle con el nombre del vehículo), recibir el texto para la pestaña en una prop aparte.
-- [ ] Revisar las vistas de "no encontrado" y la pantalla de error, que también necesitan su título.
-- [ ] Agregar un test: al entrar a una vista, `document.title` cambia al de esa vista.
+- [x] `docs/design.md` → Textos: el título de la pestaña es "<título de la vista> · ServiceTrack", y en "Mis vehículos" puede ser solo "ServiceTrack".
+- [x] En `PageTitle`, renderizar también un `<title>` con ese formato. Si el título no es texto simple (por ejemplo, el detalle con el nombre del vehículo), recibir el texto para la pestaña en una prop aparte.
+- [x] Revisar las vistas de "no encontrado" y la pantalla de error, que también necesitan su título.
+- [x] Agregar un test: al entrar a una vista, `document.title` cambia al de esa vista.
 
 ## Criterios de aceptación
 

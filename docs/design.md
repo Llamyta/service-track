@@ -173,6 +173,7 @@ Si al guardar un formulario hay errores, la página se desplaza con suavidad has
   - Vehículos: "Vehículo agregado", "Vehículo actualizado", "Vehículo eliminado" y "Km actualizado".
 - Los estados vacíos invitan a actuar, con un ícono amable y un botón: "Agrega tu primer vehículo para ver qué mantenimientos le tocan".
 - Los errores dicen qué pasó y cómo resolverlo, sin disculpas ni vaguedades: "No se pudo guardar: el almacenamiento del navegador está lleno".
+- Cada vista tiene su título en la pestaña del navegador (WCAG 2.4.2): "<título de la vista> · ServiceTrack", por ejemplo "Agregar vehículo · ServiceTrack" o "Suzuki Swift 2018 · ServiceTrack". Es el mismo texto del `<h1>`, también en "Mis vehículos", para que todas las vistas se anuncien igual. Las vistas de "no encontrado" y la pantalla de error también llevan el suyo.
 
 ## Qué evitar
 
