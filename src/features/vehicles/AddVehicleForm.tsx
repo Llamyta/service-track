@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 import { useStore } from '../../state/index.ts'
+import type { NavigationNotice } from '../../shared/navigationNotice.ts'
 import {
   FormActions,
   formGridClasses,
@@ -35,7 +36,8 @@ export function AddVehicleForm() {
   function handleSave(fields: VehicleFormFields) {
     const result = addVehicle(toVehicleFormValues(fields))
     if (result.ok) {
-      navigate(`/vehicles/${result.id}`)
+      const state: NavigationNotice = { notice: 'Vehículo agregado', updatedTaskIds: [] }
+      navigate(`/vehicles/${result.id}`, { state })
       return
     }
     for (const [field, message] of Object.entries(result.errors)) {

@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router'
 import { getModelPlan, isModelAvailable } from '../../domain/catalog.ts'
 import type { Vehicle } from '../../domain/types.ts'
 import { useStore } from '../../state/index.ts'
+import type { NavigationNotice } from '../../shared/navigationNotice.ts'
 import {
   FormActions,
   TextField,
@@ -60,7 +61,8 @@ export function EditVehicleForm({ vehicle }: EditVehicleFormProps) {
       .filter((task) => !fields.activeTaskIds.includes(task))
     const result = editVehicle(vehicle.id, toEditVehicleFormValues(fields), disabledTaskIds)
     if (result.ok) {
-      navigate(`/vehicles/${vehicle.id}`)
+      const state: NavigationNotice = { notice: 'Vehículo actualizado', updatedTaskIds: [] }
+      navigate(`/vehicles/${vehicle.id}`, { state })
       return
     }
     for (const [field, message] of Object.entries(result.errors)) {
