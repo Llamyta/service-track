@@ -2,7 +2,7 @@
 id: DEV-ST-28
 title: Confirmar con un aviso las acciones sobre los vehículos
 assignee: Isabel
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -15,12 +15,12 @@ Depende de: DEV-ST-12, DEV-ST-13, DEV-ST-14.
 
 ## Tareas
 
-- [ ] `docs/design.md` → Textos: agregar los avisos de vehículos a la lista de confirmaciones.
-- [ ] `AddVehicleForm.tsx`: al guardar, navegar al detalle con el aviso "Vehículo agregado".
-- [ ] `EditVehicleForm.tsx`: navegar con "Vehículo actualizado".
-- [ ] `DeleteVehicleButton.tsx`: volver a "Mis vehículos" con "Vehículo eliminado".
-- [ ] Actualizar el km desde el detalle (`CurrentKmForm`): confirmar con "Km actualizado". Como esa acción no cambia de pantalla, se puede navegar a la misma ruta con `replace` y el aviso en el `state`, para reutilizar `NoticeBanner` en lugar de crear otro componente.
-- [ ] Agregar a los tests de esos flujos que el aviso aparece.
+- [x] `docs/design.md` → Textos: agregar los avisos de vehículos a la lista de confirmaciones.
+- [x] `AddVehicleForm.tsx`: al guardar, navegar al detalle con el aviso "Vehículo agregado".
+- [x] `EditVehicleForm.tsx`: navegar con "Vehículo actualizado".
+- [x] `DeleteVehicleButton.tsx`: volver a "Mis vehículos" con "Vehículo eliminado".
+- [x] Actualizar el km desde el detalle (`CurrentKmForm`): confirmar con "Km actualizado". Como esa acción no cambia de pantalla, se puede navegar a la misma ruta con `replace` y el aviso en el `state`, para reutilizar `NoticeBanner` en lugar de crear otro componente.
+- [x] Agregar a los tests de esos flujos que el aviso aparece.
 
 ## Criterios de aceptación
 

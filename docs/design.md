@@ -167,7 +167,9 @@ Si al guardar un formulario hay errores, la página se desplaza con suavidad has
 ## Textos
 
 - Español simple, cercano, en voz activa y tipo oración.
-- Cada acción conserva su nombre en todo el flujo: el botón "Registrar mantenimiento" confirma con "Mantenimiento registrado".
+- Cada acción conserva su nombre en todo el flujo: el botón "Registrar mantenimiento" confirma con "Mantenimiento registrado". Cada acción que guarda confirma con un aviso:
+  - Mantenimientos: "Mantenimiento registrado", "Mantenimiento actualizado" y "Mantenimiento eliminado".
+  - Vehículos: "Vehículo agregado", "Vehículo actualizado", "Vehículo eliminado" y "Km actualizado".
 - Los estados vacíos invitan a actuar, con un ícono amable y un botón: "Agrega tu primer vehículo para ver qué mantenimientos le tocan".
 - Los errores dicen qué pasó y cómo resolverlo, sin disculpas ni vaguedades: "No se pudo guardar: el almacenamiento del navegador está lleno".
 

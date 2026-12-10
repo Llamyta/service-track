@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useStore } from '../../state/index.ts'
+import type { NavigationNotice } from '../../shared/navigationNotice.ts'
 import { Button, ConfirmDialog } from '../../shared/ui/index.ts'
 
 type DeleteVehicleButtonProps = {
@@ -18,7 +19,8 @@ export function DeleteVehicleButton({ vehicleId }: DeleteVehicleButtonProps) {
     const result = deleteVehicle(vehicleId)
     setIsConfirming(false)
     if (result.ok) {
-      navigate('/')
+      const state: NavigationNotice = { notice: 'Vehículo eliminado', updatedTaskIds: [] }
+      navigate('/', { state })
       return
     }
     setError(result.errors.root ?? 'No se pudo eliminar el vehículo.')

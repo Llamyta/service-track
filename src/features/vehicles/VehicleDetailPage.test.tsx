@@ -1,8 +1,9 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { RouterProvider, createMemoryRouter } from 'react-router'
+import { Outlet, RouterProvider, createMemoryRouter, useLocation } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ServiceRecord, UserData, Vehicle } from '../../domain/types.ts'
 import { StoreProvider } from '../../state/index.ts'
+import { readNavigationNotice } from '../../shared/navigationNotice.ts'
 import { VehicleDetailPage } from './VehicleDetailPage.tsx'
 
 // The example of docs/requirements.md: today 2026-12-08, a Hilux at 44,600 km
@@ -31,11 +32,29 @@ const oilChange: ServiceRecord = {
   customTasks: [],
 }
 
+// Stands in for the layout's NoticeBanner (app/ is out of reach of features):
+// shows the confirmation the save handed over in the navigation state.
+function NoticeLayout() {
+  const notice = readNavigationNotice(useLocation().state)?.notice
+  return (
+    <>
+      {notice && <p role="status">{notice}</p>}
+      <Outlet />
+    </>
+  )
+}
+
 function renderDetail(data: UserData, vehicleId = 'hilux') {
   localStorage.setItem('service-track:data', JSON.stringify(data))
-  const router = createMemoryRouter([{ path: '/vehicles/:id', element: <VehicleDetailPage /> }], {
-    initialEntries: [`/vehicles/${vehicleId}`],
-  })
+  const router = createMemoryRouter(
+    [
+      {
+        element: <NoticeLayout />,
+        children: [{ path: '/vehicles/:id', element: <VehicleDetailPage /> }],
+      },
+    ],
+    { initialEntries: [`/vehicles/${vehicleId}`] },
+  )
   render(
     <StoreProvider>
       <RouterProvider router={router} />
@@ -76,7 +95,7 @@ describe('vehicle detail', () => {
     expect(sticker?.textContent).toContain('Faltan 400 km')
   })
 
-  it('recalculates the statuses as soon as the km is updated', async () => {
+  it('confirms the new km and recalculates the statuses right away', async () => {
     renderDetail({ version: 1, vehicles: [hilux], services: [oilChange] })
 
     fireEvent.click(screen.getByRole('button', { name: 'Actualizar' }))
@@ -84,6 +103,7 @@ describe('vehicle detail', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Guardar km' }))
 
     expect(await screen.findByText('45.100 km')).toBeTruthy()
+    expect(screen.getByRole('status').textContent).toBe('Km actualizado')
     const oil = taskCard(/Cambio de aceite/)
     expect(within(oil).getByText('Vencido')).toBeTruthy()
     expect(within(oil).getByText('Atrasado por 100 km')).toBeTruthy()
@@ -99,6 +119,7 @@ describe('vehicle detail', () => {
     expect(await screen.findByText(/No puede ser menor que el km al registrar/)).toBeTruthy()
     const stored = JSON.parse(localStorage.getItem('service-track:data') ?? '{}')
     expect(stored.vehicles[0].currentKm).toBe(44600)
+    expect(screen.queryByRole('status')).toBeNull()
   })
 
   it('does not list the tasks the user turned off', () => {

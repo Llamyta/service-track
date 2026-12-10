@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { useLocation, useNavigate } from 'react-router'
 import type { Vehicle } from '../../domain/types.ts'
 import { useStore } from '../../state/index.ts'
 import { formatKm, parseWholeNumber } from '../../shared/format.ts'
+import type { NavigationNotice } from '../../shared/navigationNotice.ts'
 import { Button, TextField } from '../../shared/ui/index.ts'
 
 type CurrentKmFormProps = {
@@ -16,6 +18,8 @@ type CurrentKmFields = {
 /** "Km actual 44.600 [Actualizar]": update the km after using the vehicle (RF-05). */
 export function CurrentKmForm({ vehicle }: CurrentKmFormProps) {
   const { updateCurrentKm } = useStore()
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [isEditing, setIsEditing] = useState(false)
   const {
     register,
@@ -34,6 +38,11 @@ export function CurrentKmForm({ vehicle }: CurrentKmFormProps) {
     const result = updateCurrentKm(vehicle.id, parseWholeNumber(fields.currentKm))
     if (result.ok) {
       setIsEditing(false)
+      // The km is saved without leaving the detail. Navigating to the same
+      // route, in place, lets the layout's NoticeBanner confirm it like any
+      // other save, and a new navigation shows it again after being closed.
+      const state: NavigationNotice = { notice: 'Km actualizado', updatedTaskIds: [] }
+      navigate(pathname, { replace: true, state })
       return
     }
     setError('currentKm', { message: result.errors.currentKm ?? result.errors.root })
