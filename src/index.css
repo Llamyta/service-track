@@ -53,6 +53,15 @@
     }
   }
 
+  /* Tooltip of an icon-only button (docs/design.md → Tooltips) */
+  --animate-tooltip-in: tooltip-in 120ms ease-out;
+
+  @keyframes tooltip-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* A task that was just recorded, when the detail shows it again (docs/design.md → Movimiento) */
   --animate-task-updated: task-updated 1.2s ease-out;
 
