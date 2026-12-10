@@ -6,11 +6,19 @@ import { NoticeBanner } from './NoticeBanner.tsx'
 import { SaveErrorBanner } from './SaveErrorBanner.tsx'
 import { ThemeToggle } from './ThemeToggle.tsx'
 
+const MAIN_CONTENT_ID = 'main-content'
+
 export function Layout() {
   const alertCount = useHeaderAlertCount()
 
   return (
     <div className="min-h-screen bg-background font-sans text-ink">
+      <a
+        href={`#${MAIN_CONTENT_ID}`}
+        className="fixed top-2 left-2 z-50 inline-flex min-h-11 items-center rounded-control bg-surface px-4 font-medium text-primary shadow-card not-focus:sr-only focus-visible:outline-2 focus-visible:outline-primary"
+      >
+        Saltar al contenido
+      </a>
       <header className="bg-surface shadow-card">
         <div className="mx-auto flex max-w-content items-center justify-between gap-4 px-4 py-2">
           <Link
@@ -28,7 +36,12 @@ export function Layout() {
       </header>
       <SaveErrorBanner />
       <NoticeBanner />
-      <main className="mx-auto max-w-content px-4 py-6">
+      {/* tabIndex -1 lets the skip link move focus here; main is not a control, so it shows no outline. */}
+      <main
+        id={MAIN_CONTENT_ID}
+        tabIndex={-1}
+        className="mx-auto max-w-content px-4 py-6 focus:outline-none"
+      >
         <Outlet />
       </main>
     </div>

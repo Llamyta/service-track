@@ -147,6 +147,23 @@ describe('app routes', () => {
     expect(vehiclesLink.getAttribute('aria-current')).toBe('page')
   })
 
+  it('offers a skip link to the main content as the first Tab stop', () => {
+    renderAt('/')
+
+    const skipLink = screen.getByRole('link', { name: 'Saltar al contenido' })
+    expect(skipLink.getAttribute('href')).toBe('#main-content')
+
+    // No element uses a positive tabindex, so the Tab order is the document order.
+    const firstTabStop = document.querySelector(
+      'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])',
+    )
+    expect(firstTabStop).toBe(skipLink)
+
+    const main = screen.getByRole('main')
+    expect(main.id).toBe('main-content')
+    expect(main.getAttribute('tabindex')).toBe('-1')
+  })
+
   it('goes back to "Mis vehículos" from the app name in the header', async () => {
     storeSampleData()
     renderAt('/notifications')
