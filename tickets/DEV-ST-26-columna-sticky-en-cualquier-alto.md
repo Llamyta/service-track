@@ -2,7 +2,7 @@
 id: DEV-ST-26
 title: Fijar la columna izquierda del detalle del vehículo en cualquier alto de pantalla
 assignee: Isabel
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -17,11 +17,11 @@ Depende de: DEV-ST-14 (detalle del vehículo). Se relaciona con DEV-ST-27 (heade
 
 ## Tareas
 
-- [ ] `docs/design.md` → En computadora: cambiar "Solo se fija si entra entera en la pantalla; en pantallas bajas se desplaza con el resto" por la regla nueva (siempre fija; si no entra, se desplaza por dentro).
-- [ ] En `VehicleDetailPage.tsx`, quitar la condición de alto y usar `md:sticky md:top-6 md:self-start`.
-- [ ] Limitar su alto al de la pantalla (por ejemplo, `md:max-h-[calc(100dvh-3rem)]`) con `md:overflow-y-auto`, para que nunca quede contenido oculto.
-- [ ] Dejar un pequeño margen interno (por ejemplo, `md:p-1 md:-m-1`), porque el desplazamiento interno recorta los contornos de foco de los botones que tocan el borde.
-- [ ] Actualizar el comentario del código que explica la condición anterior.
+- [x] `docs/design.md` → En computadora: cambiar "Solo se fija si entra entera en la pantalla; en pantallas bajas se desplaza con el resto" por la regla nueva (siempre fija; si no entra, se desplaza por dentro).
+- [x] En `VehicleDetailPage.tsx`, quitar la condición de alto y usar `md:sticky md:top-6 md:self-start`.
+- [x] Limitar su alto al de la pantalla (por ejemplo, `md:max-h-[calc(100dvh-3rem)]`) con `md:overflow-y-auto`, para que nunca quede contenido oculto.
+- [x] Dejar un pequeño margen interno (por ejemplo, `md:p-1 md:-m-1`), porque el desplazamiento interno recorta los contornos de foco de los botones que tocan el borde.
+- [x] Actualizar el comentario del código que explica la condición anterior.
 
 ## Criterios de aceptación
 
