@@ -19,8 +19,10 @@ export function Layout() {
       >
         Saltar al contenido
       </a>
-      <header className="bg-surface shadow-card">
-        <div className="mx-auto flex max-w-content items-center justify-between gap-4 px-4 py-2">
+      {/* Sticky on every view and size; z-10 keeps the content below it. Its
+          height is a token so the scroll padding and sticky offsets match. */}
+      <header className="sticky top-0 z-10 bg-surface shadow-card">
+        <div className="mx-auto flex h-header max-w-content items-center justify-between gap-4 px-4">
           <Link
             to="/"
             className="-ml-2 inline-flex min-h-11 items-center rounded-control px-2 text-xl font-semibold hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"

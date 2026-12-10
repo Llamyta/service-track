@@ -44,6 +44,11 @@
   /* Max content width on wide screens (docs/design.md → Layout) */
   --container-content: 1040px;
 
+  /* Height of the sticky header (docs/design.md → Layout). The header,
+     the scroll padding below and the vehicle detail's sticky column all
+     read it, so nothing the page scrolls to ends up hidden under it. */
+  --spacing-header: 60px;
+
   /* Mobile drawer entrance, only after the user opens it (docs/design.md → Movimiento) */
   --animate-drawer-in: drawer-in 200ms ease-out;
 
@@ -87,6 +92,9 @@
   :root {
     color-scheme: light;
     background-color: var(--color-background);
+    /* The header stays over the content, so anchors, focused elements and
+       scrollIntoView stop below it, with the same gap as the page padding. */
+    scroll-padding-top: calc(var(--spacing-header) + --spacing(6));
   }
 
   :root[data-theme='dark'] {
