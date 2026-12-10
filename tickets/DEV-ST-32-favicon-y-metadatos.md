@@ -7,7 +7,7 @@ status: DONE
 
 ## Descripción
 
-`index.html` solo tiene el título. Falta el ícono de la pestaña (favicon), así que el navegador muestra uno genérico, y falta la `meta description`, que es el texto que aparece al compartir el enlace o en un buscador.
+`index.html` solo tiene el título. Falta el ícono de la pestaña (favicon), así que el navegador muestra uno genérico, y falta la `meta description`, que es el texto que aparece al compartir el enlace o en un buscador. Agregar el icono de un carrito.
 
 Depende de: SETUP-01.
 
