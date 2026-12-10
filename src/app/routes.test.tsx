@@ -71,6 +71,22 @@ describe('app routes', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(title)
   })
 
+  it.each([
+    ['/', 'Mis vehículos · ServiceTrack'],
+    ['/vehicles/new', 'Agregar vehículo · ServiceTrack'],
+    ['/vehicles/v1', 'Toyota Hilux 2020 · ServiceTrack'],
+    ['/vehicles/v1/history', 'Historial del vehículo · ServiceTrack'],
+    ['/notifications', 'Notificaciones · ServiceTrack'],
+    ['/vehicles/missing', 'No encontramos este vehículo · ServiceTrack'],
+    ['/vehicles/v1/services/missing/edit', 'No encontramos este mantenimiento · ServiceTrack'],
+    ['/unknown/address', 'No encontramos esta página · ServiceTrack'],
+  ])('names the browser tab after the view at %s', (path, tabTitle) => {
+    storeSampleData()
+    renderAt(path)
+
+    expect(document.title).toBe(tabTitle)
+  })
+
   it('shows the not found page for an unknown address', () => {
     renderAt('/unknown/address')
 
@@ -107,6 +123,7 @@ describe('app routes', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
       'No se pudo mostrar esta página',
     )
+    expect(document.title).toBe('No se pudo mostrar esta página · ServiceTrack')
   })
 
   it('counts overdue and urgent tasks in the header', () => {
