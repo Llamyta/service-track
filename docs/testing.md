@@ -78,15 +78,16 @@ Los tests del dominio usan fechas fijas, así que dan el mismo resultado cualqui
 
 | Paso | Acción con teclado | Qué comprobar |
 | --- | --- | --- |
-| 1 | `Tab` desde el inicio de la página | El foco recorre el header (nombre de la app, Mis vehículos, Notificaciones) con un borde visible en color `primary` |
-| 2 | Llegar a "Agregar vehículo" y pulsar `Enter` | Se abre el formulario |
-| 3 | Llenar el formulario: flechas en los `select`, escribir en los campos, `Tab` para avanzar | Cada campo tiene su label; el orden del foco sigue el orden visual |
-| 4 | Pulsar `Enter` en "Guardar" con un campo vacío | Aparece el error y el foco va al primer campo con error |
-| 5 | Completar y guardar | Se abre el detalle del vehículo |
-| 6 | Llegar a "Marcar como realizado" de una tarea, completar el formulario y guardar | Se registra el mantenimiento |
-| 7 | En el historial, abrir el detalle de un registro con `Enter` | Se expande y muestra las notas |
-| 8 | Pulsar "Eliminar" y, en el diálogo de confirmación, pulsar `Esc` | El diálogo se cierra sin borrar nada |
-| 9 | En celular (ventana angosta), abrir el menú con `Enter` | El menú se abre y se puede recorrer con `Tab` |
+| 1 | `Tab` desde el inicio de la página | Aparece "Saltar al contenido"; con `Enter` el foco pasa al contenido principal, sin recorrer el header |
+| 2 | Recargar y pulsar `Tab` dos veces o más | El foco recorre el header (nombre de la app, Mis vehículos, Notificaciones) con un borde visible en color `primary` |
+| 3 | Llegar a "Agregar vehículo" y pulsar `Enter` | Se abre el formulario |
+| 4 | Llenar el formulario: flechas en los `select`, escribir en los campos, `Tab` para avanzar | Cada campo tiene su label; el orden del foco sigue el orden visual |
+| 5 | Pulsar `Enter` en "Guardar" con un campo vacío | Aparece el error y el foco va al primer campo con error |
+| 6 | Completar y guardar | Se abre el detalle del vehículo |
+| 7 | Llegar a "Marcar como realizado" de una tarea, completar el formulario y guardar | Se registra el mantenimiento |
+| 8 | En el historial, abrir el detalle de un registro con `Enter` | Se expande y muestra las notas |
+| 9 | Pulsar "Eliminar" y, en el diálogo de confirmación, pulsar `Esc` | El diálogo se cierra sin borrar nada |
+| 10 | En celular (ventana angosta), abrir el menú con `Enter` | El menú se abre y se puede recorrer con `Tab` |
 
 **Contraste:** la paleta de `docs/design.md` cumple el nivel AA (4,5:1) en todas las combinaciones de texto y fondo; el blanco sobre `primary` llega a 6,3:1. Los estados nunca se comunican solo con color: siempre llevan texto (Vencido, Urgente, Próximo, Al día).
 
@@ -95,6 +96,7 @@ Los tests del dominio usan fechas fijas, así que dan el mismo resultado cualqui
 - `VehicleHistoryPage.test.tsx` → `expands the detail with the keyboard to show the notes`
 - `ServiceFormPage.test.tsx` → `scrolls smoothly to the first error and focuses it when saving fails`
 - `ConfirmDialog.test.tsx` y `MobileNav.test.tsx` → diálogo de confirmación y menú del celular
+- `routes.test.tsx` → `offers a skip link to the main content as the first Tab stop`
 
 **Resultado de la prueba manual:**
 

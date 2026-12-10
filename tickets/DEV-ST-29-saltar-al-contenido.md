@@ -2,7 +2,7 @@
 id: DEV-ST-29
 title: Agregar un enlace "Saltar al contenido" para el teclado
 assignee: Isabel
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,10 +13,10 @@ Depende de: SETUP-06 (layout). Se relaciona con DEV-ST-27: con el encabezado fij
 
 ## Tareas
 
-- [ ] `docs/design.md` → Layout: describir el enlace (primer elemento enfocable, oculto hasta recibir el foco, con el foco visible en `primary`).
-- [ ] En `src/app/Layout.tsx`, agregar como primer elemento un enlace a `#main-content`, con `sr-only` y `focus:not-sr-only` (o equivalente), con fondo `surface`, texto `primary` y al menos 44 px de alto.
-- [ ] Darle a `<main>` el `id="main-content"` y `tabIndex={-1}`, para que reciba el foco al saltar.
-- [ ] Agregar un test: el enlace existe, apunta a `#main-content` y es lo primero en el orden de `Tab`.
+- [x] `docs/design.md` → Layout: describir el enlace (primer elemento enfocable, oculto hasta recibir el foco, con el foco visible en `primary`).
+- [x] En `src/app/Layout.tsx`, agregar como primer elemento un enlace a `#main-content`, con `sr-only` y `focus:not-sr-only` (o equivalente), con fondo `surface`, texto `primary` y al menos 44 px de alto.
+- [x] Darle a `<main>` el `id="main-content"` y `tabIndex={-1}`, para que reciba el foco al saltar.
+- [x] Agregar un test: el enlace existe, apunta a `#main-content` y es lo primero en el orden de `Tab`.
 
 ## Criterios de aceptación
 
