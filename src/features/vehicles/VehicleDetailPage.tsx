@@ -27,12 +27,12 @@ export function VehicleDetailPage() {
 
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-8">
-      {/* Always sticky beside the task list on wide screens. Its height is
-          capped to the viewport and it scrolls on its own, so on short windows
-          the km and the buttons stay reachable instead of being hidden below
-          the fold. The inner scroll clips anything at its edge, so p-1/-m-1
+      {/* Always sticky beside the task list on wide screens, just below the
+          sticky header. Its height is capped to the viewport left under the
+          header and it scrolls on its own, so on short windows the km and the
+          buttons stay reachable instead of being hidden below the fold. The inner scroll clips anything at its edge, so p-1/-m-1
           leaves room for the buttons' focus rings without shifting the layout. */}
-      <div className="flex flex-col gap-4 md:sticky md:top-6 md:-m-1 md:max-h-[calc(100dvh-3rem)] md:self-start md:overflow-y-auto md:p-1">
+      <div className="flex flex-col gap-4 md:sticky md:top-[calc(var(--spacing-header)+--spacing(6))] md:-m-1 md:max-h-[calc(100dvh-var(--spacing-header)-3rem)] md:self-start md:overflow-y-auto md:p-1">
         <VehicleHeader vehicle={vehicle} catalog={catalog} />
         <NextServiceSticker vehicleId={vehicle.id} catalog={catalog} task={tasks[0]} />
         <CurrentKmForm key={vehicle.currentKm} vehicle={vehicle} />

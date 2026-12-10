@@ -2,7 +2,7 @@
 id: DEV-ST-27
 title: Dejar el encabezado siempre fijo arriba, en computadora y en celular
 assignee: Isabel
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -15,11 +15,11 @@ Depende de: SETUP-06 (layout), DEV-ST-23 (botón de tema). Se relaciona con DEV-
 
 ## Tareas
 
-- [ ] `docs/design.md` → Layout: agregar que el encabezado queda fijo arriba en todas las vistas y tamaños, sobre el contenido.
-- [ ] En `src/app/Layout.tsx`, hacer el `<header>` sticky (`sticky top-0`) con un `z-index` que lo deje sobre el contenido (por ejemplo, `z-10`). Mantener el fondo `surface` sólido para que el contenido no se vea a través, en tema claro y oscuro.
-- [ ] Revisar el detalle del vehículo: el `top` de la columna fija (`top-6` hoy) tiene que sumar el alto del encabezado para no quedar tapada.
-- [ ] Hacer que lo que la página enfoca o a lo que salta no quede debajo del encabezado. Por ejemplo, con `scroll-padding-top` en `<html>` igual al alto del encabezado. Revisar el salto al primer error de los formularios (`useScrollToFirstError`) y el foco de teclado al recorrer la página con `Tab`.
-- [ ] Comprobar que el menú del celular (el drawer) y el diálogo de confirmación se siguen abriendo por encima de todo. Al ser `<dialog>` modales, van en la capa superior del navegador y no deberían cambiar.
+- [x] `docs/design.md` → Layout: agregar que el encabezado queda fijo arriba en todas las vistas y tamaños, sobre el contenido.
+- [x] En `src/app/Layout.tsx`, hacer el `<header>` sticky (`sticky top-0`) con un `z-index` que lo deje sobre el contenido (por ejemplo, `z-10`). Mantener el fondo `surface` sólido para que el contenido no se vea a través, en tema claro y oscuro.
+- [x] Revisar el detalle del vehículo: el `top` de la columna fija (`top-6` hoy) tiene que sumar el alto del encabezado para no quedar tapada.
+- [x] Hacer que lo que la página enfoca o a lo que salta no quede debajo del encabezado. Por ejemplo, con `scroll-padding-top` en `<html>` igual al alto del encabezado. Revisar el salto al primer error de los formularios (`useScrollToFirstError`) y el foco de teclado al recorrer la página con `Tab`.
+- [x] Comprobar que el menú del celular (el drawer) y el diálogo de confirmación se siguen abriendo por encima de todo. Al ser `<dialog>` modales, van en la capa superior del navegador y no deberían cambiar.
 
 ## Criterios de aceptación
 
