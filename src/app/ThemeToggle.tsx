@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTheme } from '../state/index.ts'
-import { MoonIcon, SunIcon } from '../shared/ui/index.ts'
+import { MoonIcon, SunIcon, Tooltip } from '../shared/ui/index.ts'
 
 type ThemeToggleProps = {
   /** The mobile menu shows the text in a full row; the header row shows only the control. */
@@ -68,13 +68,15 @@ export function ThemeToggle({ hasVisibleLabel = false }: ThemeToggleProps) {
   }
 
   return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      className={`inline-flex min-h-11 items-center rounded-control px-1.5 ${focusClasses}`}
-    >
-      <ThemePill isDark={isDark} />
-      <span className="sr-only">{label}</span>
-    </button>
+    <Tooltip label={label}>
+      <button
+        type="button"
+        onClick={toggleTheme}
+        className={`inline-flex min-h-11 items-center rounded-control px-1.5 ${focusClasses}`}
+      >
+        <ThemePill isDark={isDark} />
+        <span className="sr-only">{label}</span>
+      </button>
+    </Tooltip>
   )
 }

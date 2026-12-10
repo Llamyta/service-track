@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { NotificationBadge } from '../features/notifications/index.ts'
-import { CloseIcon, MenuIcon } from '../shared/ui/index.ts'
+import { CloseIcon, MenuIcon, Tooltip } from '../shared/ui/index.ts'
 import { MainNavLinks } from './MainNavLinks.tsx'
 import { ThemeToggle } from './ThemeToggle.tsx'
 
@@ -51,19 +51,21 @@ export function MobileNav({ notificationCount }: MobileNavProps) {
 
   return (
     <div className="sm:hidden">
-      <button
-        type="button"
-        onClick={handleOpen}
-        aria-haspopup="dialog"
-        aria-expanded={isOpen}
-        className={iconButtonClasses}
-      >
-        <MenuIcon className="size-6" />
-        <span className="sr-only">Abrir menú</span>
-        <span className="absolute -top-0.5 -right-0.5">
-          <NotificationBadge count={notificationCount} />
-        </span>
-      </button>
+      <Tooltip label="Abrir menú">
+        <button
+          type="button"
+          onClick={handleOpen}
+          aria-haspopup="dialog"
+          aria-expanded={isOpen}
+          className={iconButtonClasses}
+        >
+          <MenuIcon className="size-6" />
+          <span className="sr-only">Abrir menú</span>
+          <span className="absolute -top-0.5 -right-0.5">
+            <NotificationBadge count={notificationCount} />
+          </span>
+        </button>
+      </Tooltip>
       <dialog
         ref={dialogRef}
         aria-labelledby="mobile-nav-title"
@@ -76,14 +78,16 @@ export function MobileNav({ notificationCount }: MobileNavProps) {
             <h2 id="mobile-nav-title" className="text-xl font-semibold">
               Menú
             </h2>
-            <button
-              type="button"
-              onClick={handleClose}
-              className={iconButtonClasses}
-            >
-              <CloseIcon className="size-6" />
-              <span className="sr-only">Cerrar menú</span>
-            </button>
+            <Tooltip label="Cerrar menú">
+              <button
+                type="button"
+                onClick={handleClose}
+                className={iconButtonClasses}
+              >
+                <CloseIcon className="size-6" />
+                <span className="sr-only">Cerrar menú</span>
+              </button>
+            </Tooltip>
           </div>
           {isOpen && (
             <>

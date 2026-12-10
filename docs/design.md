@@ -148,6 +148,16 @@ Los emojis del boceto solo marcan dónde va cada ícono; los íconos reales son 
 - Íconos de trazo simple, del mismo grosor y en color `primary` o `ink`. Nunca reemplazan al texto: lo acompañan.
 - Se dibujan como SVG dentro del proyecto. Usar una librería de íconos es una dependencia nueva y hay que preguntar antes (`CLAUDE.md` → Dependencias).
 
+## Tooltips
+
+Los botones que son **solo un ícono**, sin texto visible, muestran su descripción en un tooltip: el menú (☰), cerrar menú y cerrar aviso (✕), el control de tema del encabezado y la flecha del sticker. Los botones con texto visible no llevan tooltip: repetirían lo que ya se lee.
+
+- **Aspecto:** una etiqueta pequeña debajo del ícono, alineada a su borde derecho para no salirse de la pantalla en los botones pegados al borde: fondo `ink`, texto `surface` de 14 px, radio de 8 px y la sombra de las tarjetas. En el tema oscuro, `ink` es claro, así que el tooltip se invierte y sigue destacando.
+- **Texto:** el mismo nombre que el botón ya tiene para los lectores de pantalla ("Cerrar aviso", "Abrir menú", "Registrar Cambio de aceite"). Por eso el tooltip no se anuncia: los lectores de pantalla no lo leen dos veces.
+- **Cuándo aparece:** en computadora, al dejar el mouse sobre el ícono un momento (400 ms, para que no salte al cruzar la pantalla) y al recibir el foco con el teclado. En celular, al mantener el dedo presionado (500 ms); un toque normal hace la acción de siempre, y mantener presionado no la ejecuta.
+- **Cuándo se oculta:** al quitar el mouse, al perder el foco, al levantar el dedo o con `Esc`. Se puede pasar el mouse por encima del tooltip sin que desaparezca.
+- **Movimiento:** aparece con un fundido breve, sin animación con `prefers-reduced-motion`.
+
 ## Movimiento
 
 Solo en respuesta a una acción del usuario: al registrar un mantenimiento, la tarjeta de la tarea cambia de estado con una transición breve. Sin animaciones al cargar la página. Se respeta `prefers-reduced-motion`.

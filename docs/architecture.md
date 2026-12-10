@@ -87,7 +87,7 @@ src/
 │       ├── NotificationBadge.tsx
 │       └── index.ts
 └── shared/
-    ├── ui/                 botones, tarjetas, badges de estado, diálogos de confirmación
+    ├── ui/                 botones, tarjetas, badges de estado, diálogos de confirmación, tooltips
     └── format.ts           formato de km, Bs y fechas en es-BO
 ```
 

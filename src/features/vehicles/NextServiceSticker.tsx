@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { getTaskName } from '../../domain/catalog.ts'
 import type { Catalog, TaskDue } from '../../domain/types.ts'
-import { ArrowRightIcon, StatusBadge, secondaryButtonClasses } from '../../shared/ui/index.ts'
+import { ArrowRightIcon, StatusBadge, Tooltip, secondaryButtonClasses } from '../../shared/ui/index.ts'
 import { getClosestDueLine } from './dueLabels.ts'
 
 type NextServiceStickerProps = {
@@ -43,13 +43,15 @@ export function NextServiceSticker({ vehicleId, catalog, task }: NextServiceStic
           </div>
           {due && <p className="tabular-nums">{due.remaining}</p>}
         </div>
-        <Link
-          to={`/vehicles/${vehicleId}/services/new?task=${encodeURIComponent(task.planItem.task)}`}
-          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-surface text-primary hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          <ArrowRightIcon className="size-6" />
-          <span className="sr-only">Registrar {name}</span>
-        </Link>
+        <Tooltip label={`Registrar ${name}`} className="shrink-0">
+          <Link
+            to={`/vehicles/${vehicleId}/services/new?task=${encodeURIComponent(task.planItem.task)}`}
+            className="flex size-12 items-center justify-center rounded-full bg-surface text-primary hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <ArrowRightIcon className="size-6" />
+            <span className="sr-only">Registrar {name}</span>
+          </Link>
+        </Tooltip>
       </div>
     </section>
   )
