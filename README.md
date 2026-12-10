@@ -79,7 +79,7 @@ Los vehículos y el historial se guardan solo en el `localStorage` del navegador
 - Si borras los datos del navegador, se pierden.
 - El `localStorage` no está cifrado: cualquiera con acceso a ese navegador puede leerlo. No guardes información sensible en las notas.
 
-El texto que escribes (apodos, talleres, notas) se muestra siempre como texto: React lo escapa y la app no usa `dangerouslySetInnerHTML`, así que no se puede inyectar HTML ni scripts.
+El texto que escribes (nombres de vehículos, talleres, notas) se muestra siempre como texto: React lo escapa y la app no usa `dangerouslySetInnerHTML`, así que no se puede inyectar HTML ni scripts.
 
 ## Requisitos
 

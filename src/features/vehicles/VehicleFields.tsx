@@ -73,7 +73,7 @@ export function VehicleFields() {
       </SelectField>
 
       <TextField
-        label="Apodo"
+        label="Nombre del vehículo"
         hint="Opcional. Por ejemplo, La camioneta."
         autoComplete="off"
         error={errors.nickname?.message}

@@ -30,7 +30,7 @@ El sistema tiene un solo tipo de usuario: el dueño de los vehículos. No hay lo
 
 ### Gestión de vehículos
 
-- **RF-01** El usuario puede registrar varios vehículos indicando marca, modelo, año, apodo (opcional), placa (opcional) y kilometraje actual.
+- **RF-01** El usuario puede registrar varios vehículos indicando marca, modelo, año, nombre del vehículo (opcional), placa (opcional) y kilometraje actual.
 - **RF-02** La marca, el modelo y el año se eligen del catálogo definido en el JSON.
 - **RF-03** El usuario puede ver la lista de sus vehículos con un indicador de mantenimientos pendientes: la cantidad de tareas vencidas, urgentes y próximas de cada vehículo.
 - **RF-04** El usuario puede editar y eliminar un vehículo. Eliminar pide confirmación y borra también su historial. Al editar, el km actual sigue las mismas reglas que RF-05. Además, el formulario de edición muestra un campo aparte, "Km al registrar en la app" (el punto de partida de RF-08), que se puede editar solo mientras el vehículo no tenga registros en su historial y no puede ser mayor que el km actual. Sirve para corregir un km mal escrito al registrar el vehículo.
@@ -172,8 +172,8 @@ Suzuki, Toyota y Nissan son históricamente las marcas líderes en Bolivia; la H
 
 | Vista | Contenido | Acciones |
 | --- | --- | --- |
-| Mis vehículos | Tarjetas con apodo, marca y modelo, placa (si tiene), km actual e indicador de pendientes | Agregar vehículo, abrir detalle |
-| Agregar / editar vehículo | Formulario: marca, modelo, año, apodo, placa, km actual. Al editar, también "Km al registrar en la app" (solo editable si el vehículo no tiene registros) y la lista de tareas del plan para activarlas o desactivarlas (RF-23) | Guardar, cancelar, eliminar |
+| Mis vehículos | Tarjetas con nombre del vehículo, marca y modelo, placa (si tiene), km actual e indicador de pendientes | Agregar vehículo, abrir detalle |
+| Agregar / editar vehículo | Formulario: marca, modelo, año, nombre del vehículo, placa, km actual. Al editar, también "Km al registrar en la app" (solo editable si el vehículo no tiene registros) y la lista de tareas del plan para activarlas o desactivarlas (RF-23) | Guardar, cancelar, eliminar |
 | Detalle del vehículo | Datos del vehículo (incluida la placa, si tiene) y lista de tareas activas con estado, km y fecha en que tocan, y lo que falta | Actualizar km, marcar como realizado, registrar mantenimiento, activar o desactivar tareas (lleva al formulario de edición), ver historial |
 | Registrar / editar mantenimiento | Formulario: fecha, km, costo total, taller, tareas realizadas (incluido "Otro"), notas | Guardar, cancelar |
 | Historial del vehículo | Resumen (total gastado, cantidad de visitas, última visita) y lista de registros | Registrar mantenimiento, ver detalle (se expande en la lista), editar, eliminar |

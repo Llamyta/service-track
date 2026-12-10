@@ -28,7 +28,7 @@ Los tests del dominio usan fechas fijas, así que dan el mismo resultado cualqui
 | Paso | Acción | Resultado esperado |
 | --- | --- | --- |
 | 1 | En "Mis vehículos", pulsar "Agregar vehículo" | Se abre el formulario |
-| 2 | Elegir Toyota → Hilux → 2020, apodo "La camioneta", placa `2345abc`, km actual `44.600`, y guardar | Se abre el detalle del vehículo. La placa se guarda en mayúsculas (`2345ABC`) |
+| 2 | Elegir Toyota → Hilux → 2020, nombre del vehículo "La camioneta", placa `2345abc`, km actual `44.600`, y guardar | Se abre el detalle del vehículo. La placa se guarda en mayúsculas (`2345ABC`) |
 | 3 | Revisar la tarea "Cambio de aceite" (cada 5.000 km) | Toca a los **45.000 km** (primer múltiplo mayor que 44.600). Faltan 400 km: estado **Urgente** (naranja, con texto) |
 | 4 | Pulsar "Marcar como realizado" en esa tarea, completar costo y taller, y guardar | La tarea pasa a **Al día** y su próximo vencimiento se calcula desde ese registro |
 | 5 | Abrir "Historial" | Aparece la visita con fecha, km, taller, costo y tareas, y el resumen con el total gastado |
