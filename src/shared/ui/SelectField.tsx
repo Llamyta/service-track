@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react'
+import { ChevronDownIcon } from './ChevronDownIcon.tsx'
 import { controlClasses } from './fieldClasses.ts'
 import { FieldMessages } from './FieldMessages.tsx'
 import { useFieldIds } from './useFieldIds.ts'
@@ -9,7 +10,12 @@ type SelectFieldProps = ComponentProps<'select'> & {
   error?: string
 }
 
-/** Native select with its label, hint and error; options go as children. */
+/**
+ * Native select with its label, hint and error; options go as children.
+ * The browser's arrow ignores the padding and looks different in each browser,
+ * so it is hidden and replaced by our own, inset like the text (px-3). The
+ * icon lets clicks through so they still open the select.
+ */
 export function SelectField({
   label,
   hint,
@@ -25,15 +31,18 @@ export function SelectField({
       <label htmlFor={inputId} className="font-medium">
         {label}
       </label>
-      <select
-        id={inputId}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy}
-        className={controlClasses}
-        {...props}
-      >
-        {children}
-      </select>
+      <div className="relative">
+        <select
+          id={inputId}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          className={`${controlClasses} appearance-none pr-10`}
+          {...props}
+        >
+          {children}
+        </select>
+        <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted" />
+      </div>
       <FieldMessages hintId={hintId} errorId={errorId} hint={hint} error={error} />
     </div>
   )
