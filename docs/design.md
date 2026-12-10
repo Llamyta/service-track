@@ -85,7 +85,7 @@ El tema oscuro (RF-24) es el mismo sistema de tokens con otros valores: los comp
 - **Tarjetas:** fondo `surface` sobre `background`, radio de 16 px, sin borde y con una sombra muy suave (`0 1px 3px` de `ink` al 6 %) solo para separarlas del fondo.
 - **Botón principal:** `primary` con texto blanco, ancho completo en celular, radio de 12 px y al menos 48 px de alto, como el botón "Guardar" de un formulario. Un solo botón principal por pantalla.
 - **Botones secundarios:** texto `primary` sobre `primary-soft`, mismo radio.
-- **Campos de formulario:** fondo `surface`, borde `line` y radio de 12 px; con foco, borde `primary`.
+- **Campos de formulario:** fondo `surface`, borde `line` y radio de 12 px; con foco, borde `primary`. Los desplegables ocultan la flecha del navegador y muestran una propia (un chevron de trazo, en `muted`) a 12 px del borde derecho, el mismo margen que el texto a la izquierda; el texto de la opción nunca queda debajo de ella.
 - **Etiquetas de estado:** texto del estado sobre su fondo suave, con forma de píldora.
 - Espaciado generoso: 16 px de margen lateral en celular y 12–16 px entre tarjetas.
 

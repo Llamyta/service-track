@@ -2,7 +2,7 @@
 id: DEV-ST-24
 title: Alinear la flecha de los campos desplegables con el padding del campo
 assignee: Isabel
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -17,11 +17,11 @@ Depende de: DEV-ST-10 (UI compartida).
 
 ## Tareas
 
-- [ ] Ocultar la flecha nativa del `select` con `appearance-none` y dejar espacio a la derecha para la nueva (por ejemplo, `pr-10`).
-- [ ] Crear `ChevronDownIcon` en `src/shared/ui/`, en SVG y con el mismo trazo que los demás íconos (ver `MenuIcon.tsx`), y exportarlo desde `src/shared/ui/index.ts`.
-- [ ] Mostrar el ícono dentro de `SelectField`, a la derecha y centrado en vertical, con el mismo margen que el texto (unos 12 px, como `px-3`). Tiene que ser `pointer-events-none` y `aria-hidden`, para que al hacer clic se abra el `select` y los lectores de pantalla no lo anuncien.
-- [ ] Usar el color `muted` en la flecha. Cuando el campo está desactivado ("Primero elige la marca"), se tiene que ver igual de apagada que el texto.
-- [ ] Revisar que se vea bien en el tema claro y en el oscuro (DEV-ST-23) y en celular.
+- [x] Ocultar la flecha nativa del `select` con `appearance-none` y dejar espacio a la derecha para la nueva (por ejemplo, `pr-10`).
+- [x] Crear `ChevronDownIcon` en `src/shared/ui/`, en SVG y con el mismo trazo que los demás íconos (ver `MenuIcon.tsx`), y exportarlo desde `src/shared/ui/index.ts`.
+- [x] Mostrar el ícono dentro de `SelectField`, a la derecha y centrado en vertical, con el mismo margen que el texto (unos 12 px, como `px-3`). Tiene que ser `pointer-events-none` y `aria-hidden`, para que al hacer clic se abra el `select` y los lectores de pantalla no lo anuncien.
+- [x] Usar el color `muted` en la flecha. Cuando el campo está desactivado ("Primero elige la marca"), se tiene que ver igual de apagada que el texto.
+- [x] Revisar que se vea bien en el tema claro y en el oscuro (DEV-ST-23) y en celular.
 
 ## Criterios de aceptación
 
