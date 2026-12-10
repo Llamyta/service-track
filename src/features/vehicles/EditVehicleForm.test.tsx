@@ -85,7 +85,7 @@ describe('edit a vehicle', () => {
   it('saves the changes and the tasks turned off, then opens the detail', async () => {
     renderEdit({ version: 1, vehicles: [hilux], services: [] })
 
-    fireEvent.change(screen.getByLabelText('Apodo'), { target: { value: 'La roja' } })
+    fireEvent.change(screen.getByLabelText('Nombre del vehículo'), { target: { value: 'La roja' } })
     fireEvent.click(screen.getByRole('checkbox', { name: /Bujías/ }))
     save()
 

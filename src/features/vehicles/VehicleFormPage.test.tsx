@@ -63,7 +63,7 @@ describe('add a vehicle', () => {
     select('Marca', 'toyota')
     select('Modelo', 'hilux')
     select('Año', '2020')
-    type('Apodo', 'La camioneta')
+    type('Nombre del vehículo', 'La camioneta')
     type('Placa', '2345abc')
     type('Km actual', '44.600')
     save()
