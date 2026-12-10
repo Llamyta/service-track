@@ -2,7 +2,7 @@
 id: DEV-ST-32
 title: Agregar el favicon y la descripción de la página
 assignee: Isabel
-status: TODO
+status: DONE
 ---
 
 ## Descripción
@@ -13,10 +13,10 @@ Depende de: SETUP-01.
 
 ## Tareas
 
-- [ ] Dibujar el favicon como SVG, con el ícono del auto de la app (`src/shared/ui/CarIcon.tsx`) en `primary` sobre un cuadrado redondeado `primary-soft`, y guardarlo en `public/favicon.svg`.
-- [ ] En `index.html`, agregar `<link rel="icon" type="image/svg+xml" href="/favicon.svg" />` y una `meta description` en español, por ejemplo: "Lleva el mantenimiento de tus vehículos: qué te toca, cuánto falta y qué ya se hizo."
-- [ ] Agregar `<meta name="theme-color">` con el color `surface`, para la barra del navegador en celular.
-- [ ] `docs/design.md` → Íconos: mencionar el favicon.
+- [x] Dibujar el favicon como SVG, con el ícono del auto de la app (`src/shared/ui/CarIcon.tsx`) en `primary` sobre un cuadrado redondeado `primary-soft`, y guardarlo en `public/favicon.svg`.
+- [x] En `index.html`, agregar `<link rel="icon" type="image/svg+xml" href="/favicon.svg" />` y una `meta description` en español, por ejemplo: "Lleva el mantenimiento de tus vehículos: qué te toca, cuánto falta y qué ya se hizo."
+- [x] Agregar `<meta name="theme-color">` con el color `surface`, para la barra del navegador en celular.
+- [x] `docs/design.md` → Íconos: mencionar el favicon.
 
 ## Criterios de aceptación
 

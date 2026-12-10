@@ -147,6 +147,7 @@ Los emojis del boceto solo marcan dónde va cada ícono; los íconos reales son 
 
 - Cada tarea del plan tiene su ícono (aceite, llanta, filtro, frenos, refrigerante, bujía, correa, batería) dentro de un cuadrado redondeado `primary-soft`, para reconocerla de un vistazo. Los mantenimientos "Otro" usan un ícono genérico de herramienta.
 - Íconos de trazo simple, del mismo grosor y en color `primary` o `ink`. Nunca reemplazan al texto: lo acompañan.
+- El favicon (`public/favicon.svg`) es el ícono del auto en `primary` sobre un cuadrado redondeado `primary-soft`, con el trazo más grueso para que se lea a 16 px. El fondo claro lo separa de la barra de pestañas tanto en el tema claro como en el oscuro del navegador. `index.html` lleva además la `meta description` y `theme-color` con `surface`.
 - Se dibujan como SVG dentro del proyecto. Usar una librería de íconos es una dependencia nueva y hay que preguntar antes (`CLAUDE.md` → Dependencias).
 
 ## Tooltips
